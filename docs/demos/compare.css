@@ -105,7 +105,7 @@ a:focus-visible {
 
 .demo-modes a:last-child { justify-self: end; }
 
-.demo-modes a:hover {
+:where(.demo-modes) a:hover {
   border-color: #ded6ec;
   background: #fff;
   color: var(--accent);
