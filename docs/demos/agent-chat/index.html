@@ -1,17 +1,34 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-mode="compare">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Agent Chat · Before and after · Bruh! Take notes</title>
-<link rel="stylesheet" href="../compare.css"><script defer src="../compare.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Agent Chat · Before and after · Bruh! Take notes</title>
+  <link rel="stylesheet" href="../compare.css">
+  <script src="../compare.js"></script>
 </head>
 <body>
-<header>
-  <h1>Agent Chat</h1>
-  <nav aria-label="Demo version"><a data-version="before" href="before.html">Before</a><a data-version="after" href="after.html" aria-current="page">After</a></nav>
-  <div class="links"><a href="https://claude.com/features/artifacts">Claude Artifacts ↗</a><a href="../dashboard/index.html">Dashboard →</a></div>
-</header>
-<iframe id="before-app" title="Agent Chat before refinement" hidden></iframe>
-<iframe id="after-app" title="Agent Chat after refinement" src="after.html"></iframe>
+  <header class="demo-header">
+    <div class="demo-heading">
+      <h1>Agent Chat</h1>
+      <div class="demo-links">
+        <a href="https://claude.com/features/artifacts">Claude Artifacts ↗</a>
+        <a href="../dashboard/index.html">Dashboard →</a>
+      </div>
+    </div>
+    <nav class="demo-modes" aria-label="Demo version">
+      <a data-version="before" href="#before">Before</a>
+      <a data-version="compare" href="#compare" aria-current="page">Compare</a>
+      <a data-version="after" href="#after">After</a>
+    </nav>
+  </header>
+  <main class="compare-viewport" aria-label="Agent Chat preview">
+    <iframe id="before-app" title="Agent Chat before refinement" src="before.html" inert tabindex="-1" aria-hidden="true"></iframe>
+    <iframe id="after-app" title="Agent Chat after refinement" src="after.html" inert tabindex="-1" aria-hidden="true"></iframe>
+    <p id="wipe-instructions" hidden>Drag or use the arrow keys to move the divider. Hold Shift to take larger steps. Choose Before or After to use that version.</p>
+    <div class="wipe-line" aria-hidden="true"></div>
+    <div class="wipe-handle" role="slider" tabindex="0" title="Drag to compare" aria-label="Before and after divider"
+      aria-describedby="wipe-instructions" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="50% Before, 50% After"></div>
+  </main>
 </body>
 </html>
