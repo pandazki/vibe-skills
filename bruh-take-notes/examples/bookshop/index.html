@@ -31,9 +31,33 @@ section>h2{margin-bottom:14px}
 .warning{background:#fff6df;border:1px solid #e4d7ad;padding:12px 16px;margin-top:10px;border-radius:10px}
 .warning h2,.warning summary{font-size:15px}
 .warning ul{margin-top:8px;overflow-wrap:anywhere}
-.filter{display:grid;grid-template-columns:minmax(160px,2fr) minmax(130px,1fr) minmax(130px,1fr);gap:10px;margin-bottom:8px}
-.filter label{display:grid;gap:3px;font-size:13px;color:var(--muted);min-width:0}
-input,select{min-width:0;width:100%;padding:8px 10px;background:white;color:var(--ink);border:1px solid #a7b4af;border-radius:7px;font:inherit;font-size:15px}
+.filter{display:grid;grid-template-columns:minmax(160px,2fr) minmax(130px,1fr) minmax(130px,1fr);gap:10px;margin-bottom:8px;-webkit-tap-highlight-color:transparent}
+.filter-field{display:grid;gap:5px;min-width:0}
+.filter label{font-size:13px;color:var(--muted)}
+.search-box,.picker,.filter select{min-width:0;min-height:44px;width:100%;border:1px solid #a7b4af;border-radius:8px;background:#fff;color:var(--ink);font:inherit}
+.search-box,.picker{display:flex;align-items:center;gap:9px;padding:0 12px}
+.search-box:focus-within,.picker:focus-visible,.picker[aria-expanded=true]{border-color:var(--accent);outline:2px solid var(--accent);outline-offset:2px}
+.search-box svg{width:17px;height:17px;flex:none;stroke:var(--muted);fill:none;stroke-width:1.7}
+.search-box input{appearance:none;min-width:0;flex:1;height:42px;margin:0;padding:0;background:transparent;color:var(--ink);font:inherit;font-size:16px;border:0;outline:0}
+.search-box input::placeholder{color:#607069}
+.search-box input::-webkit-search-cancel-button,.search-box input::-webkit-search-decoration,.search-box input::-webkit-search-results-button{appearance:none;display:none}
+.search-clear,.picker{appearance:none;cursor:pointer}
+.search-clear{display:grid;place-items:center;flex:none;width:44px;align-self:stretch;margin-right:-12px;padding:0;border:0;border-radius:7px;background:transparent;color:var(--muted)}
+.search-clear:hover,.search-clear:focus-visible{color:var(--accent);background:#eef4ef}
+.search-clear:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
+.search-clear svg{width:14px;height:14px;stroke:currentColor}
+.picker{justify-content:space-between;text-align:start}
+.picker:hover,.search-box:hover{border-color:var(--accent)}
+.picker:active,.search-clear:active{background:#eef4ef}
+.picker span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.picker::after{content:"";flex:none;width:7px;height:7px;margin:0 2px 3px;border:solid var(--accent);border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
+.picker[aria-expanded=true]::after{margin:3px 2px 0;transform:rotate(225deg)}
+.filter-options{position:fixed;z-index:3;overflow-y:auto;overscroll-behavior:contain;margin:0;padding:4px;list-style:none;border:1px solid #a7b4af;border-radius:9px;background:#fff;box-shadow:0 4px 14px #18252c1c}
+.filter-option{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:40px;padding:7px 9px;border-radius:5px;line-height:1.4;overflow-wrap:anywhere;cursor:pointer}
+.filter-option.active{background:#e9f0eb;color:var(--accent);outline:1px solid var(--accent);outline-offset:-1px}
+.filter-option[aria-selected=true]::after{content:"";width:6px;height:11px;flex:none;margin:0 5px;border:solid var(--accent);border-width:0 2px 2px 0;transform:rotate(45deg)}
+.filter [hidden]{display:none}
+@media(pointer:coarse){.filter-option{min-height:44px}}
 .entry,.cases>li{background:white;border:1px solid var(--line);border-radius:12px;padding:clamp(12px,2.4vw,24px);scroll-margin-top:16px}
 .entry:target,.cases>li:target{outline:2px solid var(--accent);outline-offset:3px}
 .stack,.cases{display:grid;gap:16px}
@@ -70,7 +94,8 @@ summary{cursor:pointer;font-weight:650}
 .entry ol,.entry ul{white-space:normal}
 .history>ol>li{padding-top:10px}
 @media(max-width:800px){.comparison.with-reference{grid-template-columns:repeat(2,minmax(0,1fr))}.with-reference>.reference{grid-column:1/-1}}
-@media(max-width:560px){.filter{grid-template-columns:repeat(2,minmax(0,1fr))}.filter label:first-child{grid-column:1/-1}.comparison,.comparison.with-reference{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:560px){.filter{grid-template-columns:repeat(2,minmax(0,1fr))}.filter-field:first-child{grid-column:1/-1}.comparison,.comparison.with-reference{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:380px){.filter{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}}
 </style>
 </head>
 <body>
@@ -83,13 +108,19 @@ summary{cursor:pointer;font-weight:650}
   <dl class="metrics" aria-label="走查进度"><div><dt>已复核 / 全部条目</dt><dd>2 / 2</dd></div><div><dt>已验收变更</dt><dd>1</dd></div><div><dt>保留</dt><dd>1</dd></div><div><dt>待处理</dt><dd>0</dd></div><div><dt>已实现待验收</dt><dd>0</dd></div><div><dt>阻塞</dt><dd>0</dd></div><div><dt>通过的用户故事</dt><dd>1</dd></div></dl>
 
 </header>
-
+<section><h2>输入控件状态</h2><article class="entry"><h3>Chromium 760 × 590</h3><p>打开书目并输入未收录的书名</p><details><summary>铅蓝书目的行内输入与查找参考的恢复焦点</summary><div class="comparison"><div><strong>rest</strong><p>输入框沿用铅蓝细线与纸底。</p><figure><a href="evidence/filter-rest.png" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="evidence/filter-rest.png" alt="rest"></a><figcaption><a href="evidence/filter-rest.png" target="_blank" rel="noopener noreferrer">打开原图</a></figcaption></figure></div><div><strong>focus</strong><p>Tab 到达时出现向外留白的铅蓝焦点线。</p><figure><a href="evidence/filter-focus.png" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="evidence/filter-focus.png" alt="focus"></a><figcaption><a href="evidence/filter-focus.png" target="_blank" rel="noopener noreferrer">打开原图</a></figcaption></figure></div><div><strong>editing</strong><p>查找月亮后焦点仍在原框，未匹配状态下方有清除入口。</p><figure><a href="evidence/filter-editing.png" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="evidence/filter-editing.png" alt="editing"></a><figcaption><a href="evidence/filter-editing.png" target="_blank" rel="noopener noreferrer">打开原图</a></figcaption></figure></div></div></details></article></section>
 <section id="entries" aria-labelledby="entries-title">
   <h2 id="entries-title">证据条目</h2>
-  <div class="filter" aria-label="筛选证据条目">
-    <label>搜索<input type="search" id="search" placeholder="条目、参考、操作或结论"></label>
-    <label>状态<select id="status"><option value="">全部状态</option><option value="open">待处理</option><option value="implemented">待验收</option><option value="accepted">已验收</option><option value="keep">保留</option><option value="blocked">受阻</option></select></label>
-    <label>界面与状态<select id="surface"><option value="">全部界面与状态</option><option value="catalog">铅蓝书目 · 全部书目、匹配、无匹配、清除恢复</option></select></label>
+  <div class="filter" role="group" aria-label="筛选证据条目">
+    <div class="filter-field"><label for="search">搜索</label>
+      <div class="search-box">
+        <svg aria-hidden="true" viewBox="0 0 20 20"><circle cx="8.5" cy="8.5" r="5.5"/><path d="m13 13 4 4"/></svg>
+        <input type="search" id="search" placeholder="条目、参考、操作或结论" autocomplete="off">
+        <button class="search-clear" type="button" tabindex="0" aria-label="清除搜索" hidden><svg aria-hidden="true" viewBox="0 0 16 16"><path d="m3 3 10 10m0-10L3 13"/></svg></button>
+      </div>
+    </div>
+    <div class="filter-field"><label for="status" id="status-label">状态</label><select id="status"><option value="">全部状态</option><option value="open">待处理</option><option value="implemented">待验收</option><option value="accepted">已验收</option><option value="keep">保留</option><option value="blocked">受阻</option></select></div>
+    <div class="filter-field"><label for="surface" id="surface-label">界面与状态</label><select id="surface"><option value="">全部界面与状态</option><option value="catalog">铅蓝书目 · 全部书目、匹配、无匹配、清除恢复</option></select></div>
   </div>
   <p id="visible-count" role="status"></p>
   <div class="stack"><article class="entry" id="entry-empty-recovery" data-status="accepted" data-case="catalog"><div class="entry-heading"><div><p class="eyebrow">铅蓝书目 · 全部书目、匹配、无匹配、清除恢复</p><h3><a href="#entry-empty-recovery">搜索不到时说明原因并提供原处恢复</a></h3><p class="entry-id">empty-recovery · 版本 2</p></div><span class="tag accepted">已验收</span></div><div class="comparison with-reference"><div class="evidence reference"><h4>参考画面</h4><figure><a href="evidence/replay-reference.png" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="evidence/replay-reference.png" alt="设计参考"></a><figcaption><a href="evidence/replay-reference.png" target="_blank" rel="noopener noreferrer">打开原图</a></figcaption></figure><figure><video controls preload="metadata" src="evidence/replay-reference.webm" aria-label="设计参考"></video><figcaption><a href="evidence/replay-reference.webm" target="_blank" rel="noopener noreferrer">打开录像</a></figcaption></figure></div><div class="evidence"><h4>变更前</h4><figure><a href="evidence/replay-before.png" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="evidence/replay-before.png" alt="变更前截图"></a><figcaption><a href="evidence/replay-before.png" target="_blank" rel="noopener noreferrer">打开原图</a></figcaption></figure><figure><video controls preload="metadata" src="evidence/replay-before.webm" aria-label="变更前录像"></video><figcaption><a href="evidence/replay-before.webm" target="_blank" rel="noopener noreferrer">打开录像</a></figcaption></figure><p class="observation"><strong>初次对齐</strong> 原版输入“月亮”后仅余空白和页脚，读者没有可见的恢复入口。</p></div><div class="evidence"><h4>变更后</h4><figure><a href="evidence/replay-after.png" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="evidence/replay-after.png" alt="变更后截图"></a><figcaption><a href="evidence/replay-after.png" target="_blank" rel="noopener noreferrer">打开原图</a></figcaption></figure><figure><video controls preload="metadata" src="evidence/replay-after.webm" aria-label="变更后录像"></video><figcaption><a href="evidence/replay-after.webm" target="_blank" rel="noopener noreferrer">打开录像</a></figcaption></figure><p class="observation"><strong>二次对齐</strong> 清除后回到搜索词位置，与参考的恢复落点一致；书目保留原先字色和布局，操作放在无结果说明下方。</p></div></div><details class="entry-details" open><summary>操作与验收记录</summary><dl><dt>参考原件</dt><dd>离线交互样例《搜索与空结果》</dd><dt>原件定位</dt><dd>free-patterns.html#search，#search-query 输入天气后，点击 #search-clear</dd><dt>参考原文</dt><dd>searchQuery.focus();</dd><dt>亲眼观察到的机制</dt><dd>未匹配时输入框仍显示原词；点击清除后重新列出结果，键盘焦点回到搜索框。</dd><dt>这一项具体怎么借</dt><dd>保留蓝墨色衬线书目；只在未匹配提示旁加与原正文一致的下划线清除动作。</dd><dt>预期可见结果</dt><dd>用键盘清除“月亮”后，三本书同时恢复且插入点回查找框；直接输入“潮”应只剩潮汐图谱。</dd><dt>操作步骤</dt><dd><ol><li>输入月亮，确认原词与空结果提示</li><li>Tab 到清除动作，Enter 激活</li><li>确认三本书恢复、焦点回到查找书名</li><li>输入潮确认一条匹配，390px 窄屏复测</li></ol></dd><dt>结论</dt><dd>在原版副本上重放既有改动，验证新协议的实际开工与回读顺序。此凭据只覆盖这次复演。</dd><dt>验收人</dt><dd>协调者 · 复演</dd><dt>验收版本</dt><dd>2</dd><dt>验收结论</dt><dd>键盘从无结果操作回到输入框后，能直接再搜到单本书，原场景中的字体、底色与页首仍连续。</dd></dl></details><details class="history"><summary>历史版本</summary><ol><li><h4>版本 1</h4><p>同条件前后图已亲自打开。原本空白现为安静的文字说明和同色下划线动作；没有新增卡片、图标或浮层。键盘恢复实跑通过，焦点回 filter。</p><dl><dt>验收人</dt><dd>trial_bookshop 浏览器复走</dd><dt>验收版本</dt><dd>1</dd><dt>验收结论</dt><dd>视觉对照通过；键盘恢复实测通过；视频经浏览器播放核对。</dd></dl><div class="comparison"><div class="evidence"><h4>历史版本 · 变更前</h4><figure><a href="evidence/before-empty.png" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="evidence/before-empty.png" alt="变更前截图"></a><figcaption><a href="evidence/before-empty.png" target="_blank" rel="noopener noreferrer">打开原图</a></figcaption></figure><figure><video controls preload="metadata" src="evidence/before-keyboard.webm" aria-label="变更前录像"></video><figcaption><a href="evidence/before-keyboard.webm" target="_blank" rel="noopener noreferrer">打开录像</a></figcaption></figure></div><div class="evidence"><h4>历史版本 · 变更后</h4><figure><a href="evidence/after-empty.png" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="evidence/after-empty.png" alt="变更后截图"></a><figcaption><a href="evidence/after-empty.png" target="_blank" rel="noopener noreferrer">打开原图</a></figcaption></figure><figure><video controls preload="metadata" src="evidence/after-keyboard.webm" aria-label="变更后录像"></video><figcaption><a href="evidence/after-keyboard.webm" target="_blank" rel="noopener noreferrer">打开录像</a></figcaption></figure></div></div></li></ol></details></article><article class="entry" id="entry-bookshop-language" data-status="keep" data-case="catalog"><div class="entry-heading"><div><p class="eyebrow">铅蓝书目 · 全部书目、匹配、无匹配、清除恢复</p><h3><a href="#entry-bookshop-language">保留书名、纸白铅蓝与细点线</a></h3><p class="entry-id">bookshop-language · 版本 1</p></div><span class="tag keep">保留</span></div><div class="comparison"><div class="evidence reference"><h4>参考画面</h4><figure><a href="evidence/replay-reference.png" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="evidence/replay-reference.png" alt="设计参考"></a><figcaption><a href="evidence/replay-reference.png" target="_blank" rel="noopener noreferrer">打开原图</a></figcaption></figure><figure><video controls preload="metadata" src="evidence/replay-reference.webm" aria-label="设计参考"></video><figcaption><a href="evidence/replay-reference.webm" target="_blank" rel="noopener noreferrer">打开录像</a></figcaption></figure></div><div class="evidence"><h4>当前界面</h4><figure><a href="evidence/replay-recovered.png" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="evidence/replay-recovered.png" alt="当前界面截图"></a><figcaption><a href="evidence/replay-recovered.png" target="_blank" rel="noopener noreferrer">打开原图</a></figcaption></figure></div></div><details class="entry-details" open><summary>操作与验收记录</summary><dl><dt>参考原件</dt><dd>离线交互样例《搜索与空结果》</dd><dt>原件定位</dt><dd>free-patterns.html#search，#search-query 输入天气后，点击 #search-clear</dd><dt>参考原文</dt><dd>searchQuery.focus();</dd><dt>亲眼观察到的机制</dt><dd>未匹配时输入框仍显示原词；点击清除后重新列出结果，键盘焦点回到搜索框。</dd><dt>这一项具体怎么借</dt><dd>书目与空状态属于同一阅读位置，保存纸白、铅蓝和点线，不引入样例里的控制面板容器。</dd><dt>操作步骤</dt><dd><ol><li>查看全部三本书</li><li>与原书目截图对照</li></ol></dd><dt>结论</dt><dd>纸白、铅蓝、衬线书名、双线页眉和细点线均保留；计数说明复用 quiet 文本。</dd><dt>设计参考</dt><dd>免费交互参考集 · 搜索与空结果（free-patterns.html#search）</dd><dt>选用理由</dt><dd>实际输入通知、天气并清除；借用无匹配说明、编辑原词及清除后返回焦点；保持书店衬线、纸白与铅蓝。</dd><dt>验收人</dt><dd>trial_bookshop</dd><dt>验收版本</dt><dd>1</dd><dt>验收结论</dt><dd>相邻列表与空结果仍是同一书店。</dd></dl></details></article></div>
@@ -110,7 +141,156 @@ summary{cursor:pointer;font-weight:650}
   const status = document.getElementById('status');
   const surface = document.getElementById('surface');
   const count = document.getElementById('visible-count');
+  const clear = document.querySelector('.search-clear');
+
+  function makePicker(select) {
+    const label = select.labels[0];
+    const button = document.createElement('button');
+    button.type = 'button';
+    button.tabIndex = 0;
+    button.className = 'picker';
+    button.id = select.id + '-button';
+    button.setAttribute('role', 'combobox');
+    button.setAttribute('aria-expanded', 'false');
+    button.setAttribute('aria-labelledby', label.id);
+    const caption = document.createElement('span');
+    button.append(caption);
+
+    const list = document.createElement('ul');
+    list.className = 'filter-options';
+    list.id = select.id + '-options';
+    list.setAttribute('role', 'listbox');
+    list.setAttribute('aria-labelledby', label.id);
+    list.hidden = true;
+    button.setAttribute('aria-controls', list.id);
+    const items = Array.from(select.options, (option, index) => {
+      const item = document.createElement('li');
+      item.id = select.id + '-option-' + index;
+      item.className = 'filter-option';
+      item.setAttribute('role', 'option');
+      item.setAttribute('aria-selected', 'false');
+      item.textContent = option.text;
+      list.append(item);
+      return item;
+    });
+    select.after(button, list);
+    select.hidden = true;
+    label.htmlFor = button.id;
+
+    let selected = 0, active = 0;
+    let prefix = '', lastTyped = 0;
+    function sync() {
+      items[selected].setAttribute('aria-selected', 'false');
+      selected = select.selectedIndex;
+      items[selected].setAttribute('aria-selected', 'true');
+      caption.textContent = items[selected].textContent;
+    }
+    function close() {
+      list.hidden = true;
+      button.setAttribute('aria-expanded', 'false');
+      button.removeAttribute('aria-activedescendant');
+      prefix = '';
+    }
+    function place() {
+      if (list.hidden) return;
+      const box = button.getBoundingClientRect();
+      const viewport = document.documentElement;
+      if (box.bottom <= 0 || box.top >= viewport.clientHeight) return close();
+      const gap = 5, margin = 8;
+      const width = Math.min(viewport.clientWidth - 2 * margin, Math.max(216, box.width));
+      list.style.width = width + 'px';
+      list.style.left = Math.max(margin, Math.min(box.left, viewport.clientWidth - margin - width)) + 'px';
+      const above = box.top - gap - margin;
+      const below = viewport.clientHeight - box.bottom - gap - margin;
+      const height = Math.min(300, list.scrollHeight + 2);
+      const up = below < height && above > below;
+      list.style.maxHeight = Math.min(height, up ? above : below) + 'px';
+      list.style.top = (up ? box.top - gap - list.offsetHeight : box.bottom + gap) + 'px';
+    }
+    function highlight(index) {
+      items[active].classList.remove('active');
+      active = index;
+      const item = items[active];
+      item.classList.add('active');
+      button.setAttribute('aria-activedescendant', item.id);
+      if (item.offsetTop < list.scrollTop) list.scrollTop = item.offsetTop;
+      if (item.offsetTop + item.offsetHeight > list.scrollTop + list.clientHeight) {
+        list.scrollTop = item.offsetTop + item.offsetHeight - list.clientHeight;
+      }
+    }
+    function open() {
+      button.focus({preventScroll:true});
+      list.hidden = false;
+      button.setAttribute('aria-expanded', 'true');
+      place();
+      highlight(selected);
+    }
+    function choose(index) {
+      select.selectedIndex = index;
+      close();
+      select.dispatchEvent(new Event('input', {bubbles:true}));
+    }
+    button.addEventListener('click', () => list.hidden ? open() : close());
+    button.addEventListener('keydown', event => {
+      const key = event.key;
+      if (key === 'Tab') {
+        if (!list.hidden) choose(active);
+        return;
+      }
+      if (key === 'Escape' && !list.hidden) close();
+      else if (key === 'Enter' || key === ' ') {
+        if (list.hidden) open();
+        else choose(active);
+      } else if (['ArrowDown','ArrowUp','Home','End'].includes(key)) {
+        const wasClosed = list.hidden;
+        if (wasClosed) open();
+        if (key === 'Home') highlight(0);
+        else if (key === 'End') highlight(items.length - 1);
+        else if (!wasClosed) highlight(Math.max(0, Math.min(items.length - 1, active + (key === 'ArrowDown' ? 1 : -1))));
+      } else if (key.length === 1 && !event.ctrlKey && !event.metaKey && !event.altKey && !event.isComposing) {
+        if (list.hidden) open();
+        const char = key.toLocaleLowerCase();
+        const now = performance.now();
+        const fresh = !prefix || now - lastTyped > 650 || prefix === char;
+        prefix = fresh ? char : prefix + char;
+        lastTyped = now;
+        for (let n = 0; n < items.length; n++) {
+          const index = (active + n + Number(fresh)) % items.length;
+          if (items[index].textContent.toLocaleLowerCase().startsWith(prefix)) {
+            highlight(index);
+            break;
+          }
+        }
+      } else return;
+      event.preventDefault();
+    });
+    list.addEventListener('mousedown', event => event.preventDefault());
+    list.addEventListener('pointermove', event => {
+      const index = items.indexOf(event.target);
+      if (event.pointerType === 'mouse' && index >= 0 && index !== active) highlight(index);
+    });
+    list.addEventListener('click', event => {
+      const index = items.indexOf(event.target);
+      if (index >= 0) {
+        choose(index);
+        button.focus({preventScroll:true});
+      }
+    });
+    const dismissOutside = event => {
+      if (!list.hidden && !select.parentElement.contains(event.target)) close();
+    };
+    document.addEventListener('pointerdown', dismissOutside);
+    document.addEventListener('focusin', dismissOutside);
+    window.addEventListener('resize', place);
+    window.addEventListener('scroll', place);
+    select.addEventListener('input', sync);
+    sync();
+    return sync;
+  }
+  const syncStatus = makePicker(status);
+  const syncSurface = makePicker(surface);
   const visibility = () => {
+    clear.hidden = !search.value;
     const words = search.value.trim().toLocaleLowerCase().split(/\s+/);
     let visible = 0;
     for (const entry of entries) {
@@ -129,12 +309,26 @@ summary{cursor:pointer;font-weight:650}
     if (!entry) return;
     if (entry.hidden) {
       search.value = status.value = surface.value = '';
+      syncStatus();
+      syncSurface();
       visibility();
     }
     const details = entry.querySelector('.entry-details');
     if (details) details.open = true;
   };
   for (const control of [search, status, surface]) control.addEventListener('input', visibility);
+  function clearSearch() {
+    search.value = '';
+    visibility();
+    search.focus();
+  }
+  clear.addEventListener('click', clearSearch);
+  search.addEventListener('keydown', event => {
+    if (event.key === 'Escape' && search.value) {
+      event.preventDefault();
+      clearSearch();
+    }
+  });
   document.addEventListener('click', event => {
     const link = event.target.closest('a[href^="#entry-"]');
     if (link) reveal(link.hash);

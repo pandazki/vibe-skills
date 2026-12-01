@@ -59,6 +59,8 @@ def fixture():
                  dict(id='inbox', locator='Open primary inbox', cases=['inbox']),
                  dict(id='settings', locator='Open preferences from the menu', cases=['settings'])]),
     ]
+    data['controlSurfaces'] = [dict(host=capture['host'], entry='Read the two static fixture views', revisions={'inbox':1, 'settings':1}, cases=['inbox', 'settings'], method='native', inventory='controls.json', hostImage='media/fixture.png', emptyReason='These synthetic views contain text only.')]
+    data['controlPlan'] = [{k:s[k] for k in ('host','entry','cases')} for s in data['controlSurfaces']]
     return data
 
 
@@ -67,6 +69,7 @@ class ProductLedgerTests(unittest.TestCase):
         self.temp = tempfile.TemporaryDirectory()
         self.addCleanup(self.temp.cleanup)
         self.root = Path(self.temp.name)
+        (self.root / 'controls.json').write_text(json.dumps({'schema': 1, 'controls': []}))
         (self.root / 'media').mkdir()
         (self.root / 'media/fixture.png').write_bytes(base64.b64decode(
             'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aRZkAAAAASUVORK5CYII='))

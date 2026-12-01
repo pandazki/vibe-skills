@@ -17,6 +17,7 @@ class InventoryTests(unittest.TestCase):
         temporary = tempfile.TemporaryDirectory()
         self.addCleanup(temporary.cleanup)
         self.root = Path(temporary.name)
+        (self.root / 'controls.json').write_text(json.dumps({'schema': 1, 'controls': []}))
         (self.root / 'media').mkdir()
         (self.root / 'media/fixture.png').write_bytes(base64.b64decode(
             'iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mP8/x8AAwMCAO+aRZkAAAAASUVORK5CYII='))

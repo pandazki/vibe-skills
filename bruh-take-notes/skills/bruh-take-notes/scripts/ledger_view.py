@@ -290,6 +290,28 @@ def render_product(data, media):
             + '</div></section>')
 
 
+def render_controls(data, media):
+    sections = []
+    for surface in rows(data.get("controlSurfaces")):
+        groups = []
+        for group in rows(surface.get("groups")):
+            states = group.get("states")
+            if not isinstance(states, dict):
+                continue
+            captures = []
+            for name, record in states.items():
+                if isinstance(record, dict):
+                    captures.append('<div><strong>' + html(name) + '</strong><p>' +
+                                    html(record.get("observed")) + '</p>' +
+                                    asset(record.get("image"), media, name) + '</div>')
+            groups.append('<details><summary>' + html(group.get("primitive")) +
+                          '</summary><div class="comparison">' + ''.join(captures) + '</div></details>')
+        sections.append('<article class="entry"><h3>' + html(surface.get("host")) +
+                        '</h3><p>' + html(surface.get("entry")) + '</p>' +
+                        html(surface.get("emptyReason")) + ''.join(groups) + '</article>')
+    return ('<section><h2>输入控件状态</h2>' + ''.join(sections) + '</section>') if sections else ''
+
+
 def write_dashboard(root, data, media, errors, finish_issues, fields):
     entries, cases, stories = (rows(data.get(key)) for key in ("entries", "index", "stories"))
     notes = {n["id"]: n for n in rows(data.get("takeNotes")) if isinstance(n.get("id"), str)}
@@ -310,7 +332,7 @@ def write_dashboard(root, data, media, errors, finish_issues, fields):
     view = Template(TEMPLATE.read_text(encoding="utf-8")).substitute(
         title=html(data.get("title")) or "界面走查",
         metadata=f'<dl class="hero-details">{metadata}</dl>' if metadata else "",
-        product=inventory_panel(data, root=root) + render_product(data, media),
+        product=inventory_panel(data, root=root) + render_product(data, media) + render_controls(data, media),
         state="终验通过" if not (errors or finish_issues) else "走查进行中",
         metrics=metrics(entries, stories),
         status_options=status_options,

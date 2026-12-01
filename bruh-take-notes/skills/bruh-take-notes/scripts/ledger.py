@@ -9,6 +9,7 @@ from collections import Counter
 from pathlib import Path
 
 from ledger_batch import SECTIONS, apply_batch, select_record, write_json, ledger_lock
+from ledger_controls import control_issues
 from ledger_inventory import coverage_for_case, inventory_issues, next_work
 from ledger_notes import note_issues, prepare_note, receipt_path
 from ledger_media import evidence_path, media_kind
@@ -271,6 +272,7 @@ class Ledger:
         if not self._checked_all_notes:
             reported = set(self.errors)
             issues.extend(msg for msg in note_issues(self, finishing=True) if msg not in reported)
+        issues.extend(control_issues(self))
         return issues
 
 
@@ -309,6 +311,7 @@ def initialize(root, scope=None, *, target=None, mode=None, style_reference=None
             original = json.dumps(data, sort_keys=True, ensure_ascii=False)
         else:
             data = {"title": "界面走查", "index": [], "entries": [], "stories": [], "takeNotes": [],
+                    "controlProtocol": 1, "controlPlan": [],
                     "referencePolicy": {"mode": "undecided", "sources": {}}, "intakeConfirmed": False}
             original = None
         confirm_intake(data, scope, target, mode, style_reference)
@@ -389,9 +392,9 @@ def run(command, root, scope=None, *, key=None, section=None, batch_file=None, l
     if command == "plan" and scope == "interaction":
         raise ValueError("plan 用于产品路线；单项走查使用 check")
     if command == "next":
-        # Queue reads are metadata-only. Re-hashing every movie here would penalize
-        # every small batch; finish verifies all notes and media before closure.
+        # Leave full reference and video validation to finish.
         def unprepared():
+            yield from control_issues(ledger, check_images=False)
             for row in object_rows(ledger.data.get("entries")):
                 if row.get("status") in CHANGED:
                     try:
