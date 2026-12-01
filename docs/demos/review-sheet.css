@@ -512,12 +512,15 @@
   justify-items: center;
   padding: clamp(8px, 1.15vw, 15px);
 }
-.review-mat img, .review-zoom-image img {
+.review-crop {
+  position: relative;
   display: block;
-  width: auto;
-  max-width: 100%;
+  width: min(100%, var(--crop-width), calc(var(--crop-ratio) * var(--crop-max-height, 320px)));
+}
+.review-crop img {
+  display: block;
+  width: 100%;
   height: auto;
-  max-height: 320px;
   border-radius: 2px;
   object-fit: contain;
   box-shadow: 0 2px 6px #10152375, 0 0 0 1px #eff7ff59;
@@ -615,7 +618,7 @@
 }
 .review-zoom-figure { margin: 0; }
 .review-zoom-image { display: grid; place-items: center; padding: clamp(7px, 2vw, 20px); }
-.review-zoom-image img { max-height: 59vh; max-height: 59dvh; }
+.review-zoom-image { --crop-max-height: 59vh; --crop-max-height: 59dvh; }
 .review-zoom-figure figcaption { margin-top: 11px; }
 
 @media (min-width: 850px) {
@@ -686,7 +689,6 @@
 .review-ink-toggle > span::before { width: 6px; height: 6px; border-radius: 100%; background: #c8cbd5; content: ""; }
 .review-ink-toggle[aria-pressed="true"] > span { justify-content: end; border-color: #ffd2b1; background: #ffc59661; }
 .review-ink-toggle[aria-pressed="true"] > span::before { background: #ffe3ca; }
-.review-pair, .review-zoom-figure { position: relative; }
 .review-pair { row-gap: 5px; }
 .review-figure { grid-row: span 3; }
 .review-ink-layer {
@@ -696,14 +698,12 @@
   display: block;
   width: 100%;
   height: 100%;
-  overflow: visible;
+  overflow: hidden;
   pointer-events: none;
 }
 .review-ink-layer path { fill: none; stroke-linecap: round; stroke-linejoin: round; vector-effect: non-scaling-stroke; }
-.review-ink-mark, .review-ink-arrow { stroke: #b94327; filter: drop-shadow(0 0 .7px #fff8e4); }
-.review-ink-mark { stroke-width: 1.8; }
-.review-ink-arrow { stroke-width: 1.25; }
-.review-ink-bridge { stroke: #ffd4af; stroke-width: 1.1; opacity: .84; }
+.review-ink-mark { stroke: #b94327; stroke-width: 2.1; }
+.review-ink-layer.on-dark .review-ink-mark { stroke: #ffda97; }
 .review-margin-note {
   display: block;
   padding: 1px 2px 0;
@@ -713,8 +713,6 @@
 }
 .review-zoom-figure { display: flex; flex-direction: column; }
 .review-zoom-figure .review-margin-note { padding-top: 7px; }
-.review-zoom-figure[data-note-above] .review-margin-note { order: -1; padding: 0 2px 5px; }
-.review-zoom-figure[data-note-right] .review-margin-note { text-align: right; }
 .review-zoom-figure figcaption { margin-top: 5px; }
 body[data-hide-ink] :is(.review-ink-layer,.review-margin-note) { visibility: hidden; }
 @media (max-width: 620px) {
@@ -724,6 +722,5 @@ body[data-hide-ink] :is(.review-ink-layer,.review-margin-note) { visibility: hid
   .review-tools { gap: 6px; }
   .review-margin-note { font-size: 16px; line-height: 1.2; }
   .review-ink-mark { stroke-width: 1.3; }
-  .review-ink-arrow, .review-ink-bridge { stroke-width: 1; }
   #review-zoom .review-ink-mark { stroke-width: 1.75; }
 }
