@@ -1,78 +1,79 @@
-# Vibe Skills
+# Bruh! Take notes.
 
-**Bruh, Take Notes.** Give your coding agent a reference and a real user task. It compares the same interaction in both products, works out what is worth borrowing, and checks the result in your app. Your product keeps its own visual language unless you ask for a redesign.
-
-## See what changed
-
-### What changed in my draft?
-
-A second editor changed the exhibition date and meeting place. The old conflict view showed the server copy. To decide what to keep, you had to remember what you had written. The refined view puts both versions above the same two actions and marks the changed words. You can see **29 vs. 28** and **South Hall vs. East Hall** before you commit to either version.
-
-![Refined conflict view. The current version and my draft are side by side with the date, hall and wording differences marked.](docs/showcase/refine-compare-after.png)
-
-<details>
-<summary>See the original conflict view</summary>
-
-![Original conflict view. Only the current server text is visible above the decision buttons.](docs/showcase/refine-compare-before.png)
-
-</details>
-
-### Which question needs my answer?
-
-The original inbox mixed request type, task, topic and age on one line. The refined queue gives the question its own line, moves age to a consistent position on the right, and keeps the irreversible-action warning beside the approval it belongs to. Same three requests, same paper palette.
-
-![Refined inbox. Each question leads its row, the age is aligned on the right, and the irreversible approval carries its warning.](docs/showcase/refine-inbox-after.png)
-
-<details>
-<summary>See the original inbox</summary>
-
-![Original inbox. Each request has a single metadata line beneath its title.](docs/showcase/refine-inbox-before.png)
-
-</details>
-
-Both pairs are desktop application captures using synthetic records. For a small runnable example, the [bookshop audit](bruh-take-notes/examples/bookshop/) includes the original page, the refined page, keyboard recordings and a local report. Open `index.html` in a clone to compare them.
-
-## Run it
-
-**Claude Code** — register the marketplace and install the featured plugin:
-
-```text
-/plugin marketplace add pandazki/vibe-skills
-/plugin install bruh-take-notes@vibe-skills
-```
-
-**Codex** — from the terminal:
+Install in your project for Codex and Claude Code:
 
 ```sh
-codex plugin marketplace add pandazki/vibe-skills
-codex plugin add bruh-take-notes@vibe-skills
+npx skills add pandazki/vibe-skills -a codex claude-code -y
 ```
 
-Try this in a project:
+Then say it.
 
-> Use bruh-take-notes on the message composer only. Refine it in our existing style. Compare adding and removing an attachment with the attached recording. Show me the before and after, including what happens when the upload fails.
+## Agent Chat · bring a webpage
 
-| Skill in the plugin | When to use it |
-| --- | --- |
-| [bruh-take-notes](bruh-take-notes/skills/bruh-take-notes/SKILL.md) | Bring a recording, screenshot, prototype, spec or another product. Choose a module or the whole system, then refinement or redesign. Refinement can start from your existing design. |
-| [bruh-take-notes-affectui](bruh-take-notes/skills/bruh-take-notes-affectui/SKILL.md) | Use affectUI as the interaction reference. Glance over the accessible catalog, narrow it by user task and open the actual component. Free works without a key. A verified key adds Pro. [Browse the task index](bruh-take-notes/skills/bruh-take-notes-affectui/references/index.md). |
+> **Bruh! Take notes, refine our agent chat like [this one](https://elements.ai-sdk.dev/examples/chatbot). Give me the answer first. Why is my attachment telling me it’s ready twice?!**
 
-For a larger pass, the agent saves a searchable audit page with stable entries, before/after captures, reference notes and progress. It resumes from that list and replays the main user journeys on the integrated build. `take-a-cue` is an alternate name for the general workflow.
+<picture>
+  <source media="(max-width: 960px)" srcset="docs/showcase/chat-stack.webp">
+  <img src="docs/showcase/chat-wide.webp" alt="The same Relay chat before and after. Before, the reply sits in a card and the attachment repeats Ready to send. After, the two decisions lead, with a separate source disclosure and removable draft attachment.">
+</picture>
 
-## Contextual Illustrator
+Two decisions, two deadlines. **Priya by Thursday at 3. Alex by Friday at 10.** Open the source without losing the answer. Remove the draft PDF without removing the source.
 
-[Contextual Illustrator](contextual-illustrator/skills/contextual-illustrator/README.md) makes images for the content around them. It reads nearby examples and their style notes, so a new diagram or illustration belongs with its neighbors. GPT Image 2.6 Sunburst is the default across OpenAI, fal.ai and OpenRouter. Select Flare for quick drafts, or explicitly choose a supported older model to reproduce earlier work.
+**[Try the Agent Chat before and after →](https://pandazki.im/vibe-skills/demos/agent-chat/)**
 
-Install `contextual-illustrator@vibe-skills` with the same client command as above. Web Explorer has been retired from this marketplace.
+## Dashboard · bring nothing
 
-## Development
+> **Bruh! Take notes, use affectUI to refine this dashboard. Eight runs failed. Why am I scrolling past a donut to find out what needs me?!**
 
-Each plugin owns its portable manifest, Claude Code manifest and `skills/<name>/SKILL.md` entry points. Detailed instructions, examples and executable checks live beside the relevant skill. To run the repository checks:
+<picture>
+  <source media="(max-width: 960px)" srcset="docs/showcase/dashboard-stack.webp">
+  <img src="docs/showcase/dashboard-wide.webp" alt="The same dashboard before and after. Four KPI cards and a donut used to push incidents below the charts. After refinement the two incidents and their actions appear above the trend.">
+</picture>
+
+**Payments sync accounts for five failures. Search indexing accounts for three.** Resolve one and watch the open count drop. The agent found its own reference in affectUI’s free catalog. [See the Decision Inbox it borrowed from](https://www.affectui.com/components/decision-inbox).
+
+**[Try the Dashboard before and after →](https://pandazki.im/vibe-skills/demos/dashboard/)**
+
+Both demos use ordinary agent-built starting pages and the same fixture data before and after. You can play with them in your browser without an account.
+
+## Try it on your own app
+
+Use [bruh-take-notes](bruh-take-notes/skills/bruh-take-notes/SKILL.md) with a screenshot, webpage or recording. Use [bruh-take-notes-affectui](bruh-take-notes/skills/bruh-take-notes-affectui/SKILL.md) when you want the agent to pick references itself. Free works out of the box; a verified key adds Pro. Pick a module or the whole app, then **refine** the existing design or **redesign** it. A full pass leaves a searchable audit with screenshots, progress and replayable user journeys.
+
+More real captures: version conflict [before](docs/showcase/refine-compare-before.png) / [after](docs/showcase/refine-compare-after.png), decision queue [before](docs/showcase/refine-inbox-before.png) / [after](docs/showcase/refine-inbox-after.png), and the [runnable bookshop audit](bruh-take-notes/examples/bookshop/).
+
+## Also in the box
+
+[Contextual Illustrator](contextual-illustrator/skills/contextual-illustrator/README.md) generates and edits illustrations in the style of the surrounding content. GPT Image 2.6 Sunburst is the default on OpenAI, fal.ai and OpenRouter; choose Flare for quick drafts. Web Explorer is retired.
+
+<details>
+<summary>Install through the native plugin marketplace</summary>
+
+Claude Code:
+
+```sh
+claude plugin marketplace add pandazki/vibe-skills && claude plugin install bruh-take-notes@vibe-skills
+```
+
+Codex:
+
+```sh
+codex plugin marketplace add pandazki/vibe-skills && codex plugin add bruh-take-notes@vibe-skills
+```
+
+The Bruh plugin includes both editions and the `take-a-cue` alias. For the image plugin, install `contextual-illustrator@vibe-skills`.
+
+</details>
+
+<details>
+<summary>Run the repository checks</summary>
 
 ```sh
 python3 tools/check_catalog.py
 python3 -m unittest discover -s bruh-take-notes/tests
 node --test contextual-illustrator/skills/contextual-illustrator/tests/generate_image.test.mjs
 ```
+
+</details>
 
 MIT

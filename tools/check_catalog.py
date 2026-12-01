@@ -34,7 +34,11 @@ def main():
             assert re.search(r"^name: " + re.escape(skill.parent.name) + r"$", sections[1], re.M), skill
             assert re.search(r"^description: \S", sections[1], re.M), skill
             print(f"{name}/{skill.parent.name}")
-    for link in re.findall(r"!?\[[^\]]*\]\(([^)]+)\)", (ROOT / "README.md").read_text()):
+    readme = (ROOT / "README.md").read_text(encoding="utf-8")
+    links = re.findall(r"!?\[[^\]]*\]\(([^)]+)\)", readme)
+    for attr in re.findall(r'<(?:img|source)\b[^>]*?\b(?:src|srcset)="([^"]+)"', readme):
+        links.extend(candidate.strip().split()[0] for candidate in attr.split(",") if candidate.strip())
+    for link in links:
         if "://" not in link and not link.startswith("#"):
             assert (ROOT / link.split("#", 1)[0]).exists(), link
 

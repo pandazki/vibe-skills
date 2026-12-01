@@ -1,0 +1,729 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Relay · Friday handoff</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-synthesis: none;
+      color: #25232b;
+      background: #fcfbf8;
+      --muted: #66636c;
+      --border: #e5e1db;
+      --purple: #6d43d7;
+      --purple-dark: #5831b3;
+      --rail: 740px;
+    }
+
+    * { box-sizing: border-box; }
+    body { margin: 0; }
+    button, textarea { font: inherit; }
+    button { color: inherit; cursor: pointer; }
+    button:disabled { cursor: default; }
+    :focus-visible { outline: 2px solid var(--purple); outline-offset: 2px; }
+    [hidden], .symbols { display: none !important; }
+    .icon { width: 18px; height: 18px; flex-shrink: 0; vertical-align: middle; }
+
+    .layout {
+      display: grid;
+      grid-template-columns: 232px minmax(0, 1fr);
+      height: 100vh;
+      height: 100dvh;
+    }
+
+    .sidebar {
+      display: flex;
+      flex-direction: column;
+      gap: 26px;
+      min-width: 0;
+      min-height: 0;
+      padding: 29px 18px 22px;
+      background: #f3f1ed;
+      border-right: 1px solid var(--border);
+    }
+
+    .brand { display: flex; align-items: center; gap: 10px; padding-left: 4px; }
+    .brand strong { font-size: 24px; font-weight: 730; letter-spacing: -.045em; }
+    .brand-icon, .avatar {
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .brand-icon {
+      width: 32px;
+      height: 32px;
+      border-radius: 9px;
+      background: var(--purple);
+      color: white;
+    }
+    .brand-icon .icon { width: 19px; height: 19px; }
+    .new-chat, .send {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 40px;
+      padding: 0 11px;
+      border-radius: 8px;
+      font-size: 14px;
+      font-weight: 640;
+    }
+    .new-chat { border: 1px solid #ddd8d0; background: #fcfbf8; }
+    .new-chat .icon { color: var(--purple-dark); }
+    .new-chat:hover { border-color: #baa6e5; background: #faf6ff; }
+    .sidebar nav { min-height: 0; overflow-y: auto; }
+    .nav-label {
+      margin: 0 10px 9px;
+      color: var(--muted);
+      font-size: 11px;
+      font-weight: 680;
+      letter-spacing: .035em;
+      text-transform: uppercase;
+    }
+
+    #conversation-list { display: grid; gap: 3px; }
+    .conversation-button {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-height: 38px;
+      min-width: 0;
+      padding: 7px 10px;
+      border: 0;
+      border-radius: 7px;
+      background: transparent;
+      color: #524e58;
+      text-align: left;
+      font-size: 13px;
+    }
+    .conversation-button .icon { width: 16px; height: 16px; }
+    .conversation-button span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+    .conversation-button:hover { background: #ebe7e1; }
+    .conversation-button:focus-visible { outline-offset: -2px; }
+    .conversation-button[aria-current="true"] {
+      background: #eae2f6;
+      color: #53319f;
+      font-weight: 660;
+    }
+    .sidebar-footer {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      margin-top: auto;
+      padding: 15px 3px 0;
+      border-top: 1px solid var(--border);
+    }
+    .sidebar-footer strong, .sidebar-footer small { display: block; }
+    .sidebar-footer strong { margin-bottom: 3px; font-size: 13px; }
+    .sidebar-footer small { color: var(--muted); font-size: 11px; }
+
+    main {
+      display: grid;
+      grid-template-rows: auto minmax(0, 1fr) auto;
+      min-width: 0;
+      min-height: 0;
+    }
+    .topbar, .thread, .composer-shell { width: min(var(--rail), calc(100% - 64px)); margin-inline: auto; }
+    .topbar {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      min-height: 109px;
+      padding: 9px 0 0;
+      border-bottom: 1px solid var(--border);
+    }
+    .topbar-start { display: flex; align-items: center; gap: 10px; min-width: 0; }
+    .topbar h1 {
+      min-width: 0;
+      overflow: hidden;
+      margin: 0;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-size: clamp(24px, 3vw, 34px);
+      font-weight: 710;
+      letter-spacing: -.045em;
+      line-height: 1.15;
+    }
+    .mobile-menu { display: none !important; }
+
+    .thread-viewport { overflow-y: auto; scrollbar-color: #d9d1c6 transparent; }
+    .thread-viewport:focus-visible { outline-offset: -2px; }
+    .thread { padding-block: 29px 27px; }
+    .message {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 37px;
+    }
+    .message:last-child { margin-bottom: 0; }
+    .message.user { flex-direction: row-reverse; }
+    .avatar {
+      width: 31px;
+      height: 31px;
+      border-radius: 50%;
+      background: #e8e3dc;
+      color: #554c54;
+      font-size: 10px;
+      font-weight: 700;
+    }
+    .avatar.agent { border-radius: 8px; background: #eee6f8; color: var(--purple-dark); }
+    .avatar.agent .icon { width: 19px; height: 19px; }
+    .message-content { min-width: 0; }
+    .message.assistant .message-content { width: min(610px, 100%); }
+    .message-label {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      min-height: 18px;
+      margin: 0 0 7px;
+      font-size: 13px;
+      font-weight: 670;
+    }
+    .user .message-label { justify-content: flex-end; }
+    .message-label time { color: var(--muted); font-size: 11px; font-weight: 400; }
+    .bubble { font-size: 15px; line-height: 1.6; overflow-wrap: anywhere; }
+    .bubble p { margin: 0; white-space: pre-wrap; }
+    .user .bubble {
+      max-width: 540px;
+      padding: 12px 16px;
+      border: 1px solid #ebe6df;
+      border-radius: 13px 4px 13px 13px;
+      background: #f1eee9;
+    }
+
+    .answer-heading {
+      margin: 0 0 18px;
+      font-size: clamp(28px, 3.5vw, 40px);
+      font-weight: 730;
+      letter-spacing: -.045em;
+      line-height: 1.16;
+      text-wrap: balance;
+    }
+    .decisions {
+      margin: 0;
+      padding: 0;
+      border-block-start: 1px solid var(--border);
+      list-style: none;
+    }
+    .decision {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 100px 88px;
+      align-items: baseline;
+      gap: 15px;
+      padding: 14px 0;
+      border-block-end: 1px solid var(--border);
+    }
+    .decision strong { font-size: 15px; font-weight: 660; }
+    .decision-owner { color: #4b4653; }
+    .decision-due { color: #4b4653; white-space: nowrap; font-variant-numeric: tabular-nums; }
+    .bubble .answer-status {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      margin: 17px 0 0;
+      color: #46434b;
+      font-size: 13px;
+    }
+    .answer-status .icon { width: 16px; height: 16px; color: #32704f; }
+
+    .source { margin-top: 15px; }
+    .source summary {
+      display: flex;
+      align-items: center;
+      gap: 7px;
+      width: fit-content;
+      max-width: 100%;
+      min-height: 31px;
+      padding: 3px 8px;
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      color: #514b59;
+      cursor: pointer;
+      list-style: none;
+      font-size: 12px;
+      font-weight: 610;
+    }
+    .source summary::-webkit-details-marker { display: none; }
+    .source summary:hover { border-color: #cfbbed; background: #f7f2fb; color: var(--purple-dark); }
+    .source summary .icon { width: 14px; height: 14px; }
+    .source summary .icon:last-child { margin-left: 3px; }
+    .source[open] summary .icon:last-child { transform: rotate(180deg); }
+    .source-content {
+      max-width: 480px;
+      margin-top: 10px;
+      padding: 2px 0 2px 12px;
+      border-left: 2px solid #ddd2ef;
+      color: #514b59;
+      font-size: 13px;
+    }
+    .source-meta { display: block; margin-bottom: 3px; color: var(--muted); font-size: 11px; }
+    .empty { margin: 46px auto; color: var(--muted); text-align: center; font-size: 14px; }
+
+    .composer-shell { padding-bottom: 21px; }
+    .composer {
+      padding: 12px;
+      border: 1px solid #ded9d2;
+      border-radius: 13px;
+      background: white;
+      box-shadow: 0 2px 6px #3d332208;
+    }
+    .composer:focus-within { border-color: #a987e8; }
+    .composer textarea {
+      display: block;
+      width: 100%;
+      min-height: 50px;
+      max-height: min(160px, 24dvh);
+      padding: 3px 3px 4px;
+      resize: vertical;
+      border: 0;
+      outline: none;
+      background: transparent;
+      color: inherit;
+      font-size: 14px;
+      line-height: 1.55;
+    }
+    .composer textarea::placeholder { color: #6e6875; }
+    .attachments {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 7px;
+      max-height: 108px;
+      overflow-y: auto;
+    }
+    .composer .attachments:not(:empty) { margin-bottom: 11px; }
+    .bubble .attachments:not(:first-child) { margin-top: 9px; }
+    .attachment {
+      display: flex;
+      align-items: center;
+      gap: 5px;
+      max-width: 100%;
+      min-width: 0;
+      padding: 2px 4px 2px 8px;
+      border: 1px solid #e4ded8;
+      border-radius: 7px;
+      background: #f8f6f2;
+      color: #45404a;
+    }
+    .attachment > .icon { width: 15px; height: 15px; color: #655477; }
+    .attachment-name {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+      font-size: 12px;
+      font-weight: 600;
+    }
+    .attachment:not(:has(.remove)) { padding: 5px 8px; }
+    .icon-button {
+      display: grid;
+      place-items: center;
+      width: 36px;
+      height: 36px;
+      flex-shrink: 0;
+      padding: 0;
+      border: 1px solid #e5e0da;
+      border-radius: 7px;
+      background: white;
+      color: #62596b;
+    }
+    .icon-button:hover { background: #f2ebfb; color: var(--purple-dark); }
+    .remove { width: 27px; height: 27px; border: 0; background: transparent; }
+    .remove:focus-visible { outline-offset: -2px; }
+    .remove .icon { width: 14px; height: 14px; }
+    .composer-actions { display: flex; align-items: center; justify-content: space-between; gap: 9px; }
+    .send {
+      justify-content: center;
+      min-height: 36px;
+      padding-inline: 13px;
+      border: 1px solid transparent;
+      background: var(--purple);
+      color: white;
+      font-size: 13px;
+    }
+    .send:not(:disabled):hover { background: var(--purple-dark); }
+    .send:disabled { background: #f0eaf7; color: #766a83; }
+    .send .icon { width: 15px; height: 15px; }
+    .shortcut { margin: 8px 1px 0; color: var(--muted); text-align: right; font-size: 11px; }
+
+    @media (max-width: 740px) {
+      .layout { display: block; --mobile-header: 72px; }
+      main { height: 100%; }
+      .sidebar {
+        display: none;
+        position: absolute;
+        z-index: 2;
+        top: var(--mobile-header);
+        bottom: 0;
+        left: 0;
+        width: min(274px, 85vw);
+        padding-top: 18px;
+        box-shadow: 5px 0 18px #322b2222;
+      }
+      .sidebar[data-open="true"] { display: flex; }
+      .mobile-menu { display: grid !important; }
+      .topbar, .thread, .composer-shell { width: calc(100% - 32px); }
+      .topbar { min-height: var(--mobile-header); padding: 0; }
+      .topbar h1 { font-size: 24px; }
+      .thread { padding-top: 22px; }
+      .composer-shell { padding-bottom: 12px; }
+      .message { gap: 8px; margin-bottom: 25px; }
+      .avatar { width: 27px; height: 27px; }
+      .composer textarea { font-size: 16px; }
+      .shortcut { display: none; }
+    }
+
+    @media (max-width: 520px) {
+      .topbar h1 { font-size: clamp(18px, 5vw, 24px); }
+      .decision {
+        grid-template-columns: 54px minmax(0, 1fr);
+        gap: 3px 14px;
+        padding: 11px 0;
+        font-size: 13px;
+      }
+      .decision strong { grid-column: 1 / -1; }
+      .answer-heading { margin-bottom: 14px; }
+      .user .bubble { padding: 9px 11px; }
+    }
+  </style>
+</head>
+<body>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="spark" viewBox="0 0 24 24"><path d="M12 2.5 14.4 9.6 21.5 12l-7.1 2.4-2.4 7.1-2.4-7.1L2.5 12l7.1-2.4L12 2.5Z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.6"/></symbol>
+    <symbol id="check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/></symbol>
+    <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.7"/></symbol>
+    <symbol id="chat" viewBox="0 0 24 24"><path d="M5 4.5h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-8l-5 3v-3H5a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2Z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.6"/></symbol>
+    <symbol id="file" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6V3Zm8 0v5h4M9 12h6m-6 4h6" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.6"/></symbol>
+    <symbol id="down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.7"/></symbol>
+    <symbol id="clip" viewBox="0 0 24 24"><path d="m8 12 6.2-6.2a3.5 3.5 0 0 1 5 5l-8.7 8.7a5 5 0 1 1-7-7l8.1-8.1m4.8 4.8-7.2 7.2a2 2 0 0 1-2.8-2.8" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.6"/></symbol>
+    <symbol id="close" viewBox="0 0 24 24"><path d="m7 7 10 10M17 7 7 17" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.8"/></symbol>
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="m5 11 7-7 7 7m-7-7v16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" stroke-width="1.8"/></symbol>
+    <symbol id="menu" viewBox="0 0 24 24"><path d="M4 6h16M4 12h16M4 18h16" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.7"/></symbol>
+  </svg>
+
+  <div class="layout">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <span class="brand-icon"><svg class="icon" aria-hidden="true"><use href="#spark"/></svg></span>
+        <strong>Relay</strong>
+      </div>
+      <button class="new-chat" id="new-chat" type="button">
+        <svg class="icon" aria-hidden="true"><use href="#plus"/></svg> New chat
+      </button>
+      <nav aria-label="Conversations">
+        <p class="nav-label">Recent conversations</p>
+        <div id="conversation-list"></div>
+      </nav>
+      <div class="sidebar-footer">
+        <span class="avatar" aria-hidden="true">MR</span>
+        <div><strong>Morgan Reed</strong><small>Personal workspace</small></div>
+      </div>
+    </aside>
+
+    <main>
+      <header class="topbar">
+        <div class="topbar-start">
+          <button class="icon-button mobile-menu" id="mobile-menu" type="button" aria-label="Conversations" aria-controls="sidebar" aria-expanded="false">
+            <svg class="icon" aria-hidden="true"><use href="#menu"/></svg>
+          </button>
+          <h1 id="conversation-title">Friday handoff</h1>
+        </div>
+      </header>
+
+      <div class="thread-viewport" id="thread-viewport" tabindex="0" aria-label="Conversation">
+        <div class="thread" id="thread" role="log" aria-label="Messages"></div>
+      </div>
+
+      <div class="composer-shell">
+        <form class="composer" id="composer" aria-label="Send a message">
+          <textarea id="draft" aria-label="Message" placeholder="Message Relay..." rows="2"></textarea>
+          <div class="attachments" id="pending-attachments" aria-label="Pending attachments"></div>
+          <div class="composer-actions">
+            <input id="file-input" type="file" multiple hidden>
+            <button class="icon-button" id="attach" type="button" aria-label="Attach files" title="Attach files">
+              <svg class="icon" aria-hidden="true"><use href="#clip"/></svg>
+            </button>
+            <button class="send" id="send" type="submit">
+              Send <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg>
+            </button>
+          </div>
+        </form>
+        <p class="shortcut">Enter to send · Shift + Enter for a new line</p>
+      </div>
+    </main>
+  </div>
+
+  <script>
+    const launchSource = {
+      name: "Launch brief.pdf",
+      meta: "PDF · Page 4",
+      excerpt: "Release notes approval: Priya, Thu at 3 PM. Rollout window confirmation: Alex, Fri at 10 AM. QA sign-off: complete."
+    };
+
+    const conversations = [
+      {
+        id: "friday-handoff",
+        title: "Friday handoff",
+        messages: [
+          { author: "user", time: "10:21 AM", text: "What still needs a decision before Friday?" },
+          {
+            author: "assistant",
+            time: "10:21 AM",
+            heading: "Two decisions before Friday",
+            decisions: [
+              { action: "Approve release notes", owner: "Priya", due: "Thu 3 PM" },
+              { action: "Confirm the rollout window", owner: "Alex", due: "Fri 10 AM" }
+            ],
+            closing: "QA sign-off is complete.",
+            source: launchSource
+          }
+        ],
+        draft: "",
+        pending: [{ name: "Rollout checklist.pdf" }]
+      },
+      {
+        id: "release-notes",
+        title: "Release notes draft",
+        messages: [
+          { author: "user", time: "9:12 AM", text: "Who is reviewing the release notes?" },
+          { author: "assistant", time: "9:12 AM", text: "Priya is reviewing the release notes. Approval is due Thu at 3 PM.", source: launchSource }
+        ],
+        draft: "",
+        pending: []
+      },
+      {
+        id: "customer-feedback",
+        title: "Customer feedback",
+        messages: [
+          { author: "user", time: "4:45 PM", text: "What came up in the onboarding interviews?" },
+          { author: "assistant", time: "4:45 PM", text: "Two participants asked for a clearer way to invite teammates during setup." }
+        ],
+        draft: "",
+        pending: []
+      }
+    ];
+
+    const conversationList = document.getElementById("conversation-list");
+    const conversationTitle = document.getElementById("conversation-title");
+    const threadViewport = document.getElementById("thread-viewport");
+    const thread = document.getElementById("thread");
+    const sidebar = document.getElementById("sidebar");
+    const menu = document.getElementById("mobile-menu");
+    const composer = document.getElementById("composer");
+    const draft = document.getElementById("draft");
+    const pendingAttachments = document.getElementById("pending-attachments");
+    const fileInput = document.getElementById("file-input");
+    const attach = document.getElementById("attach");
+    const send = document.getElementById("send");
+    let active = conversations[0];
+    let nextChatId = 1;
+
+    function element(tag, className, content) {
+      const node = document.createElement(tag);
+      if (className) node.className = className;
+      if (content !== undefined) node.textContent = content;
+      return node;
+    }
+
+    function icon(name) {
+      const node = document.createElementNS("http://www.w3.org/2000/svg", "svg");
+      const use = document.createElementNS("http://www.w3.org/2000/svg", "use");
+      node.setAttribute("class", "icon");
+      node.setAttribute("aria-hidden", "true");
+      use.setAttribute("href", "#" + name);
+      node.append(use);
+      return node;
+    }
+
+    function setMenu(open) {
+      sidebar.dataset.open = String(open);
+      menu.setAttribute("aria-expanded", String(open));
+    }
+
+    function renderNavigation() {
+      conversationTitle.textContent = active.title;
+      document.title = "Relay · " + active.title;
+      conversationList.replaceChildren(...conversations.map(conversation => {
+        const button = element("button", "conversation-button");
+        button.type = "button";
+        button.dataset.conversation = conversation.id;
+        if (conversation === active) button.setAttribute("aria-current", "true");
+        button.append(icon("chat"), element("span", "", conversation.title));
+        button.addEventListener("click", () => selectConversation(conversation));
+        return button;
+      }));
+    }
+
+    function renderSource(source) {
+      const details = element("details", "source");
+      const summary = element("summary");
+      summary.append(icon("file"), element("span", "", source.name), icon("down"));
+      const content = element("div", "source-content");
+      content.append(element("span", "source-meta", source.meta), element("p", "", source.excerpt));
+      details.append(summary, content);
+      return details;
+    }
+
+    function renderAttachment(file, onRemove) {
+      const card = element("div", "attachment");
+      const name = element("strong", "attachment-name", file.name);
+      name.title = file.name;
+      card.append(icon("file"), name);
+      if (onRemove) {
+        const remove = element("button", "icon-button remove");
+        remove.type = "button";
+        remove.setAttribute("aria-label", "Remove " + file.name);
+        remove.title = "Remove " + file.name;
+        remove.append(icon("close"));
+        remove.addEventListener("click", onRemove);
+        card.append(remove);
+      }
+      return card;
+    }
+
+    function renderMessage(message) {
+      const userMessage = message.author === "user";
+      const row = element("article", "message " + message.author);
+      const avatar = element("span", userMessage ? "avatar" : "avatar agent");
+      avatar.setAttribute("aria-hidden", "true");
+      avatar.append(userMessage ? "MR" : icon("spark"));
+      const content = element("div", "message-content");
+      const label = element("div", "message-label", userMessage ? "You" : "Relay");
+      label.append(element("time", "", message.time));
+      const bubble = element("div", "bubble");
+      if (message.text) bubble.append(element("p", "", message.text));
+      if (message.decisions) {
+        const list = element("ul", "decisions");
+        list.setAttribute("role", "list");
+        for (const decision of message.decisions) {
+          const item = element("li", "decision");
+          item.append(
+            element("strong", "", decision.action),
+            element("span", "decision-owner", decision.owner),
+            element("span", "decision-due", decision.due)
+          );
+          list.append(item);
+        }
+        const status = element("p", "answer-status");
+        status.append(icon("check"), message.closing);
+        bubble.append(element("h2", "answer-heading", message.heading), list, status);
+      }
+      if (message.source) bubble.append(renderSource(message.source));
+      if (message.files?.length) {
+        const attachments = element("div", "attachments");
+        attachments.append(...message.files.map(file => renderAttachment(file)));
+        bubble.append(attachments);
+      }
+      content.append(label, bubble);
+      row.append(avatar, content);
+      return row;
+    }
+
+    function renderThread() {
+      if (active.messages.length) {
+        thread.replaceChildren(...active.messages.map(renderMessage));
+      } else {
+        thread.replaceChildren(element("p", "empty", "Send a message to start this conversation."));
+      }
+    }
+
+    function updateComposer() {
+      send.disabled = !active.draft.trim() && !active.pending.length;
+    }
+
+    function renderPending() {
+      pendingAttachments.replaceChildren(...active.pending.map((file, index) => renderAttachment(file, () => {
+        active.pending.splice(index, 1);
+        renderPending();
+        const nextRemove = pendingAttachments.querySelectorAll(".remove")[index];
+        (nextRemove || attach).focus();
+      })));
+      updateComposer();
+    }
+
+    function selectConversation(conversation) {
+      const menuWasOpen = sidebar.dataset.open === "true";
+      active = conversation;
+      draft.value = active.draft;
+      renderNavigation();
+      renderThread();
+      renderPending();
+      threadViewport.scrollTop = threadViewport.scrollHeight;
+      setMenu(false);
+      if (menuWasOpen) {
+        menu.focus();
+      } else {
+        conversationList.querySelector('[aria-current="true"]').focus();
+      }
+    }
+
+    menu.addEventListener("click", () => {
+      const open = sidebar.dataset.open !== "true";
+      setMenu(open);
+      if (open) conversationList.querySelector('[aria-current="true"]').focus();
+    });
+
+    document.addEventListener("keydown", event => {
+      if (event.key === "Escape" && sidebar.dataset.open === "true") {
+        setMenu(false);
+        menu.focus();
+      }
+    });
+
+    document.getElementById("new-chat").addEventListener("click", () => {
+      const conversation = { id: "new-" + nextChatId++, title: "New chat", messages: [], draft: "", pending: [] };
+      conversations.unshift(conversation);
+      selectConversation(conversation);
+      draft.focus();
+    });
+
+    attach.addEventListener("click", () => fileInput.click());
+    fileInput.addEventListener("change", () => {
+      active.pending.push(...Array.from(fileInput.files, file => ({ name: file.name })));
+      fileInput.value = "";
+      renderPending();
+    });
+
+    draft.addEventListener("input", () => {
+      active.draft = draft.value;
+      updateComposer();
+    });
+
+    draft.addEventListener("keydown", event => {
+      if (event.key === "Enter" && !event.shiftKey && !event.isComposing) {
+        event.preventDefault();
+        if (!send.disabled) composer.requestSubmit();
+      }
+    });
+
+    composer.addEventListener("submit", event => {
+      event.preventDefault();
+      const text = active.draft.trim();
+      if (!text && !active.pending.length) return;
+      const firstMessage = active.messages.length === 0;
+      const time = new Date().toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" });
+      const message = { author: "user", text, time, files: active.pending };
+      active.messages.push(message);
+      active.draft = "";
+      active.pending = [];
+      draft.value = "";
+      if (firstMessage) {
+        const title = text.replace(/\s+/g, " ") || message.files[0].name;
+        active.title = title.length > 42 ? title.slice(0, 39) + "..." : title;
+        renderNavigation();
+        thread.replaceChildren();
+      }
+      thread.append(renderMessage(message));
+      threadViewport.scrollTop = threadViewport.scrollHeight;
+      renderPending();
+      draft.focus();
+    });
+
+    renderNavigation();
+    renderThread();
+    renderPending();
+  </script>
+</body>
+</html>
