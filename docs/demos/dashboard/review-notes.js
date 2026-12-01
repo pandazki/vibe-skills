@@ -3,7 +3,7 @@ window.reviewNotes = {
   featured: [
     {
       id: "next-incident",
-      title: "Open the next incident after resolving one",
+      title: "Fold the resolved incident back into the queue",
       before: {
         src: "review-media/next-incident-before.webp",
         width: 724,
@@ -11,8 +11,8 @@ window.reviewNotes = {
         alt: "After resolution, the Payments sync dialog stays open with a Resolved badge, two activity entries and a close button.",
         caption: "Payments stays open in its resolved dialog. Reaching Search indexing takes a close and another View.",
         markup: {
-          label: "Still on Payments",
-          strokes: [{ kind: "underline", from: [8, 16.3], to: [34.8, 16.3] }]
+          label: "Payments fills the dialog",
+          strokes: [{ kind: "underline", from: [8.15, 15.34], to: [49.03, 15.34] }]
         }
       },
       after: {
@@ -22,8 +22,8 @@ window.reviewNotes = {
         alt: "The queue shows one open incident. Payments is collapsed and marked Resolved. Search indexing is expanded with owner Theo and three failed runs.",
         caption: "Payments folds into a resolved row. Search indexing opens beneath it, with one incident left.",
         markup: {
-          label: "Open Search next",
-          strokes: [{ kind: "underline", from: [18.5, 50], to: [48.7, 50] }]
+          label: "Payments folds to one row",
+          strokes: [{ kind: "underline", from: [18.52, 26.74], to: [47.35, 26.74] }]
         }
       },
       strategy: "Advance to the next open case after confirmation. Keep the finished row available for activity and undo."
