@@ -36,7 +36,7 @@
         <button type="button" data-side="after">After</button>
       </div>${inkControl}</div>
       <figure class="review-zoom-figure">
-        <div class="review-zoom-image"><img alt=""></div>
+        <div class="review-zoom-image"></div>
         <span class="review-margin-note"></span>
         <figcaption></figcaption>
       </figure>
@@ -61,130 +61,46 @@
     img.src = crop.src;
   }
 
-  function annotationLayer(surface, getCrops) {
+  function markedCrop(crop, eager) {
+    const frame = element("span", "review-crop");
+    frame.style.setProperty("--crop-width", crop.width + "px");
+    frame.style.setProperty("--crop-ratio", crop.width / crop.height);
+    const img = document.createElement("img");
+    img.loading = eager ? "eager" : "lazy";
+    setImage(img, crop);
     const ns = "http://www.w3.org/2000/svg";
-    const svg = document.createElementNS(ns, "svg");
-    svg.classList.add("review-ink-layer");
-    svg.setAttribute("aria-hidden", "true");
-    surface.append(svg);
-    const images = [...surface.querySelectorAll("img")];
-    const plates = [...surface.querySelectorAll(".review-plate, .review-zoom-image")];
-
-    function stroke(className, d) {
-      const path = document.createElementNS(ns, "path");
-      path.classList.add(className);
-      path.setAttribute("d", d);
-      svg.append(path);
-    }
-
-    function draw() {
-      const base = surface.getBoundingClientRect();
-      const crops = getCrops();
-      if (!base.width || !base.height || !crops.every(crop => crop?.markup)) return;
-      svg.setAttribute("viewBox", `0 0 ${base.width} ${base.height}`);
-      svg.replaceChildren();
-      const routes = crops.map((crop, index) => {
-        const img = images[index].getBoundingClientRect();
-        const left = img.left - base.left, top = img.top - base.top;
-        const right = left + img.width, bottom = top + img.height;
-        const x = percent => left + img.width * percent / 100;
-        const y = percent => top + img.height * percent / 100;
-        const mark = crop.markup;
-        const [tx, ty, tw, th] = mark.target;
-        const l = x(tx), r = x(tx + tw), t = y(ty), b = y(ty + th);
-        const ax = x(mark.anchor[0]), ay = y(mark.anchor[1]);
-        const clamp = (value, lo, hi) => Math.min(hi, Math.max(lo, value));
-        let endX = clamp(ax, l, r), endY = clamp(ay, t, b);
-        const nearLeft = ax < (l + r) / 2;
-        if (mark.shape === "bracket") {
-          const edge = nearLeft ? l - 1 : r + 1;
-          const hook = nearLeft ? 1 : -1;
-          const len = Math.min(7, (r - l) * .2) * hook;
-          stroke("review-ink-mark", `M${edge+len},${t} Q${edge},${t-1.2} ${edge},${t+1} Q${edge-hook},${(t+b)/2} ${edge},${b} l${len},-.6`);
-          endX = edge;
-        } else if (mark.shape === "oval") {
-          const cx = (l + r) / 2, cy = (t + b) / 2;
-          const rx = (r - l) / 2 + 2, ry = (b - t) / 2 + 1;
-          const angle = Math.atan2((ay - cy) / ry, (ax - cx) / rx);
-          endX = cx + Math.cos(angle) * rx;
-          endY = cy + Math.sin(angle) * ry;
-          stroke("review-ink-mark", `M${cx+rx*.22},${cy-ry} C${cx+rx*1.25},${cy-ry*.94} ${cx+rx*1.18},${cy+ry*.7} ${cx+rx*.17},${cy+ry} S${cx-rx*1.28},${cy+ry*.47} ${cx-rx},${cy-ry*.2} S${cx-rx*.28},${cy-ry*1.12} ${cx+rx*.33},${cy-ry*.95}`);
-        } else {
-          underline(l, r, b);
-          endY = b + 1;
-        }
-        function underline(start, stop, baseline) {
-          stroke("review-ink-mark", `M${start},${baseline+1} Q${(start+stop)/2},${baseline+2.6} ${stop},${baseline+.5}`);
-        }
-        if (mark.echo) {
-          const [ex, ey, ew, eh] = mark.echo;
-          underline(x(ex), x(ex + ew), y(ey + eh));
-        }
-
-        // Go through the nearest free margin, so the long part of the leader
-        // travels around the evidence. Only its short pen tip enters the UI.
-        const exits = [[left, ay], [right, ay], [ax, top], [ax, bottom]];
-        const [exitX, exitY] = exits.reduce((nearest, cur) =>
-          Math.hypot(cur[0]-ax, cur[1]-ay) < Math.hypot(nearest[0]-ax, nearest[1]-ay) ? cur : nearest
-        );
-        const shoulderX = ax - (endY - ay) * .13;
-        const shoulderY = ay + (endX - ax) * .13;
-        const angle = Math.atan2(endY - shoulderY, endX - shoulderX);
-        const tip = Math.max(2, Math.min(5.5, Math.hypot(endX - ax, endY - ay) * .24));
-        const barb = a => [endX-tip*Math.cos(a), endY-tip*Math.sin(a)].join(",");
-        stroke("review-ink-arrow", `M${exitX},${exitY} Q${ax},${ay} ${shoulderX},${shoulderY} T${endX},${endY} M${barb(angle-.5)} L${endX},${endY} ${barb(angle+.5)}`);
-
-        const plate = plates[index].getBoundingClientRect();
-        const header = plates[index].querySelector(".review-plate-bar");
-        const upperLimit = (header?.getBoundingClientRect().bottom ?? plate.top) - base.top;
-        const plateBottom = plate.bottom - base.top;
-        const upper = top - Math.max(2, Math.min(30, (top - upperLimit) * .52));
-        const lower = bottom + Math.max(2, Math.min(30, (plateBottom - bottom) * .52));
-        const gutterX = index ? plate.left - base.left - 1 : plate.right - base.left + 1;
-        const edge = [exitX, exitY];
-        const curves = [];
-        if (crops.length === 1) {
-          const noteY = surface.hasAttribute("data-note-above") ? plate.top - base.top + 1 : plateBottom - 1;
-          const lane = exitX === left ? left - 3 : exitX === right ? right + 3 : exitX;
-          curves.push([edge, [lane, exitY], [lane, noteY], [exitX, noteY]]);
-        } else if ((index === 0 && exitX === right) || (index === 1 && exitX === left)) {
-          curves.push([edge, [exitX, exitY], [gutterX, exitY + 1], [gutterX, exitY]]);
-        } else {
-          const above = exitY === top || (exitY !== bottom && ay < (top + bottom) / 2);
-          const band = above ? upper : lower;
-          let start = edge;
-          if (exitX === left || exitX === right) {
-            const lane = exitX === left ? left - 4 : right + 4;
-            start = [exitX, band];
-            curves.push([edge, [lane, exitY], [lane, band], start]);
-          }
-          const direction = gutterX > exitX ? 1 : -1;
-          curves.push([start, [exitX + direction * 3, band], [(exitX + gutterX) / 2, band], [gutterX, band]]);
-        }
-        return curves;
-      });
-      const curves = routes[0];
-      if (routes.length === 2) {
-        const a = curves.at(-1)[3], b = routes[1].at(-1)[3];
-        const middle = (a[0] + b[0]) / 2;
-        curves.push([a, [middle, a[1]], [middle, b[1]], b]);
-        for (const segment of routes[1].reverse()) curves.push(segment.reverse());
+    const ink = document.createElementNS(ns, "svg");
+    ink.classList.add("review-ink-layer");
+    if (crop.markup.onDark) ink.classList.add("on-dark");
+    ink.setAttribute("aria-hidden", "true");
+    ink.setAttribute("viewBox", `0 0 ${crop.width} ${crop.height}`);
+    for (const stroke of crop.markup.strokes) {
+      const x1 = stroke.from[0] * crop.width / 100;
+      const y1 = stroke.from[1] * crop.height / 100;
+      const x2 = stroke.to[0] * crop.width / 100;
+      const y2 = stroke.to[1] * crop.height / 100;
+      let d = `M ${x1} ${y1}`;
+      if (stroke.kind === "arrow") {
+        const angle = Math.atan2(y2 - y1, x2 - x1);
+        const nib = Math.min(14, Math.hypot(x2 - x1, y2 - y1) * .3);
+        const wing = a => `${x2 - nib * Math.cos(a)} ${y2 - nib * Math.sin(a)}`;
+        d += ` L ${x2} ${y2} M ${wing(angle - .52)} L ${x2} ${y2} ${wing(angle + .52)}`;
+      } else {
+        const midX = (x1 + x2) / 2;
+        const midY = (y1 + y2) / 2 + Math.min(3, Math.abs(x2 - x1) * .025);
+        d += ` Q ${midX} ${midY} ${x2} ${y2}`;
       }
-      let bridge = "M" + curves[0][0].join(",");
-      for (const [, a, b, end] of curves) bridge += ` C${a} ${b} ${end}`;
-      stroke("review-ink-bridge", bridge);
+      const path = document.createElementNS(ns, "path");
+      path.classList.add("review-ink-mark");
+      path.setAttribute("d", d);
+      ink.append(path);
     }
-
-    const observer = new ResizeObserver(draw);
-    for (const node of [surface, ...images, ...plates]) observer.observe(node);
-    return draw;
+    frame.append(img, ink);
+    return frame;
   }
 
   let inspected;
-  let inspectedSide;
   let inspectedButton;
-  const zoomFigure = zoom.querySelector(".review-zoom-figure");
-  const redrawZoom = annotationLayer(zoomFigure, () => [inspected?.[inspectedSide]]);
   for (const toggle of document.querySelectorAll(".review-ink-toggle")) {
     toggle.addEventListener("click", () => {
       const visible = toggle.getAttribute("aria-pressed") !== "true";
@@ -195,15 +111,12 @@
     });
   }
   function showSide(side) {
-    inspectedSide = side;
     const crop = inspected[side];
-    setImage(zoom.querySelector("img"), crop);
+    const image = zoom.querySelector(".review-zoom-image");
+    image.dataset.side = side;
+    image.replaceChildren(markedCrop(crop, true));
     zoom.querySelector("figcaption").textContent = crop.caption;
     zoom.querySelector(".review-margin-note").textContent = crop.markup.label;
-    zoomFigure.toggleAttribute("data-note-above", crop.markup.anchor[1] < 50);
-    zoomFigure.toggleAttribute("data-note-right", crop.markup.anchor[0] > 50);
-    redrawZoom();
-    zoom.querySelector(".review-zoom-image").dataset.side = side;
     for (const option of zoom.querySelectorAll(".review-switch button")) {
       option.setAttribute("aria-pressed", String(option.dataset.side === side));
     }
@@ -229,10 +142,7 @@
       magnifier.setAttribute("aria-hidden", "true");
       bar.append(magnifier);
       const mat = element("span", "review-mat");
-      const img = document.createElement("img");
-      img.loading = eager ? "eager" : "lazy";
-      setImage(img, crop);
-      mat.append(img);
+      mat.append(markedCrop(crop, eager));
       button.append(bar, mat);
       button.addEventListener("click", () => {
         inspected = note;
@@ -244,7 +154,6 @@
       figure.append(button, element("span", "review-margin-note", crop.markup.label), element("figcaption", "review-caption", crop.caption));
       pair.append(figure);
     }
-    annotationLayer(pair, () => [note.before, note.after]);
     return pair;
   }
 
