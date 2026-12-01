@@ -1,56 +1,41 @@
 # Contextual Illustrator
 
-![Five-stage workflow: Scan sidecars, Analyze context, Craft prompt, Generate image, Capture spec — with a feedback loop from Capture back to Scan that carries style across sessions.](images/workflow-overview.png)
+![Five-stage workflow: Scan sidecars, Analyze context, Craft prompt, Generate image, Capture spec — with a feedback loop that carries style across sessions.](images/workflow-overview.png)
 
-Context-aware image generation skill supporting two models with fal.ai and OpenRouter backends:
+Create and edit images that fit the surrounding document, webpage, presentation, or UI concept. The skill reads nearby text and visuals, respects exact labels and text-density preferences, and carries project style across sessions through optional `.ctxillu.md` sidecars.
 
-- **OpenAI GPT-Image-2** (default) — general use, plus fine-grained typography, legible text, signage, UI mockups, and precise mask-based edits. fal.ai only.
-- **Gemini 3 Pro Image** — painterly/artistic illustrations, broad stylistic range. fal.ai or OpenRouter. Opt in with `--model gemini-3-pro`.
+## Models and setup
 
-Analyzes surrounding content (text, tone, existing visuals, audience) to produce images that fit naturally into documents, blog posts, presentations, and more — rather than generating generic results from bare prompts.
+| Use | Model | Provider |
+| --- | --- | --- |
+| Detailed final images, exact text, careful edits | GPT Image 2.6 Sunburst | OpenAI directly, fal.ai, or OpenRouter |
+| Fast exploration and iteration | GPT Image 2.6 Flare | OpenAI directly, fal.ai, or OpenRouter |
+| Existing GPT Image integration | GPT Image 2 | fal.ai |
+| Painterly aesthetic or existing Gemini integration | Gemini 3 Pro Image | fal.ai or OpenRouter |
 
-## Configuration
+Use Node.js 18+, Bun, or Python 3.10+; the JavaScript and Python implementations need no extra packages. The shell launcher chooses Node, then Python, and retains bash + curl + jq as a fallback for fal/OpenRouter workflows, including GPT Image 2.6. The direct OpenAI 2.6 path requires Node or Python. Configure credentials in your local environment or a private `.env` file; do not paste keys into chat or commit them. Copy `.env.example` for variable names.
 
-Create `.env` in this directory (copy from `.env.example`), configure at least one backend:
+Automatic selection prefers `OPENAI_API_KEY` → OpenAI/Sunburst, then `FAL_KEY` → fal/Sunburst, then `OPENROUTER_API_KEY` → OpenRouter/Sunburst. Explicit `--backend` and `--model` options override automatic selection; unsupported combinations fail clearly.
 
-```env
-# fal.ai (recommended; required for the default gpt-image-2 model)
-FAL_KEY=xxxx
-
-# OpenRouter (fallback, Gemini 3 Pro only, no extra Python deps)
-OPENROUTER_API_KEY=sk-or-v1-xxxx
+```bash
+node scripts/generate_image.mjs \
+  "A clean architectural illustration of interconnected service nodes, soft muted blue and gray, thin lines, generous whitespace" \
+  --backend openai --model gpt-image-2.6-sunburst \
+  --aspect-ratio 16:9 --quality high \
+  --output-dir /absolute/project/images --filename-prefix hero-microservices
 ```
 
-Get your keys:
-- fal.ai: https://fal.ai/dashboard/keys
-- OpenRouter: https://openrouter.ai/keys
+Choose `gpt-image-2.6-flare` for a faster draft. For editing, supply `--image-urls` and optionally `--mask-url`. See [runtime commands and parameters](references/runtime.md).
 
-## Runtimes
+## Workflow and style continuity
 
-Three interchangeable scripts live under `scripts/` — same flags, same JSON output. Pick whichever matches the host:
+The agent scans sidecars, analyzes purpose and placement, drafts a precise prompt, chooses a model, generates and inspects the image, and integrates it with alt text. Style priority is current user instructions → nearby sidecars → existing visuals or brand context → elegant minimal. Information-carrying images spell out exact strings and values; decorative images can stay text-free.
 
-- `scripts/generate_image.py` — Python 3.10+ with `fal-client` (set up via `uv venv && uv pip install fal-client`)
-- `scripts/generate_image.mjs` — Node ≥ 18 or Bun, zero npm deps
-- `scripts/generate_image.sh` — bash + `curl` + `jq`, no language runtime needed
+Sidecars are skipped for one-off scratch images. For a long-lived project, image series, saved preferences, or repeated edits, `<image-stem>.ctxillu.md` records reusable style descriptors, exact text, the prompt, and standing user preferences. Future images read those decisions first; regeneration preserves preferences and appends iteration notes.
 
-The shell version uses fal.ai's sync mode (`https://fal.run/<endpoint>`) for one-shot HTTP — no queue polling.
+- [Agent entry point](SKILL.md)
+- [Prompting, text density, and examples](references/prompting.md)
+- [Sidecar format and lifecycle](references/sidecars.md)
+- [Runtime, providers, and troubleshooting](references/runtime.md)
 
-## How It Works
-
-1. Scans nearby `.ctxillu.md` sidecars for any project-specific style or preferences from prior generations
-2. Analyzes the surrounding context — purpose, content, tone, existing visuals
-3. Determines appropriate style (explicit → sidecars → inferred → "elegant minimal" default)
-4. Crafts a detailed generation prompt incorporating all context, with exact text strings when the image carries text
-5. Chooses parameters (aspect ratio, resolution, format) based on placement
-6. Generates via `scripts/generate_image.py` and integrates into content
-7. For long-lived projects, optionally writes a `.ctxillu.md` sidecar so future images can match
-
-## Style Continuity Across Sessions
-
-For projects with multiple illustrations over time (a repo, blog, doc site, design system), the skill can drop a small `.ctxillu.md` sidecar next to each generated image. The sidecar captures the style descriptors, exact text strings, user preferences, and the prompt used.
-
-Future generations in the same directory pick these up automatically and produce visually consistent companions — solving the "next session starts from scratch" drift problem.
-
-Sidecars are **off by default** — most asks are one-off and don't need the bookkeeping. The skill turns them on by judgment when the work looks long-lived (existing sibling sidecars, expressed preferences, image series, project repo, etc.) and asks once when uncertain.
-
-See `SKILL.md` for the full workflow instructions that Claude follows.
+The bundled [workflow sidecar](images/workflow-overview.ctxillu.md) and [text-density example sidecar](images/text-density-regimes.ctxillu.md) remain examples of earlier generations; their recorded models describe those original images.

@@ -1,0 +1,11 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "contextual-illustrator",
+  "version": "2.0.0",
+  "description": "Create and edit illustrations that match the surrounding content with GPT Image 2.6 Sunburst or Flare. Includes fal.ai and OpenRouter compatibility.",
+  "author": {
+    "name": "Pandazki"
+  },
+  "homepage": "https://github.com/pandazki/vibe-skills",
+  "license": "MIT"
+}

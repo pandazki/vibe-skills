@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>周末书店 · 空搜索结果验收</title>
+<style>
+:root{color-scheme:light;--ink:#18252c;--muted:#495a61;--line:#dae0dd;--ground:#f3f5f2;--accent:#235b49}
+*{box-sizing:border-box}
+body{margin:0;background:var(--ground);color:var(--ink);font:15px/1.55 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
+main{max-width:1440px;margin:auto;padding:0 clamp(16px,4vw,56px) 64px}
+a{color:var(--accent);text-underline-offset:.2em}
+h1,h2,h3,h4,p,figure,dl,ul,ol{margin:0}
+ul,ol{padding-left:1.4em}
+h1{font-size:clamp(30px,5vw,54px);line-height:1.16;overflow-wrap:anywhere}
+h2{font-size:23px;line-height:1.3}
+h3{font-size:20px;line-height:1.35;overflow-wrap:anywhere}
+h4{font-size:15px}
+.hero{padding:clamp(26px,6vw,65px) 0 32px;border-bottom:1px solid var(--line)}
+.hero>p{color:var(--accent);font-weight:650;margin-bottom:9px}
+.hero-details{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 10px;margin:11px 0;overflow-wrap:anywhere}
+.hero-details dt{color:var(--muted)}
+.hero-details dd{margin:0}
+nav{display:flex;flex-wrap:wrap;gap:8px 20px;margin:14px 0 24px}
+.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:9px}
+.metrics>div{padding:12px;background:white;border:1px solid var(--line);border-radius:10px}
+.metrics dt{color:var(--muted);font-size:13px}
+.metrics dd{margin:4px 0 0;font-size:26px;font-weight:670;font-variant-numeric:tabular-nums}
+section{margin-top:34px;scroll-margin-top:16px}
+section>h2{margin-bottom:14px}
+.warning{background:#fff6df;border:1px solid #e4d7ad;padding:12px 16px;margin-top:10px;border-radius:10px}
+.warning h2,.warning summary{font-size:15px}
+.warning ul{margin-top:8px;overflow-wrap:anywhere}
+.filter{display:grid;grid-template-columns:minmax(160px,2fr) minmax(130px,1fr) minmax(130px,1fr);gap:10px;margin-bottom:8px}
+.filter label{display:grid;gap:3px;font-size:13px;color:var(--muted);min-width:0}
+input,select{min-width:0;width:100%;padding:8px 10px;background:white;color:var(--ink);border:1px solid #a7b4af;border-radius:7px;font:inherit;font-size:15px}
+.entry,.cases>li{background:white;border:1px solid var(--line);border-radius:12px;padding:clamp(12px,2.4vw,24px);scroll-margin-top:16px}
+.entry:target,.cases>li:target{outline:2px solid var(--accent);outline-offset:3px}
+.stack,.cases{display:grid;gap:16px}
+.cases{list-style:none;padding:0;grid-template-columns:repeat(auto-fit,minmax(min(100%,265px),1fr))}
+.cases>li>ul{margin-top:8px}
+.cases .entry-id{display:block}
+.entry-heading{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;margin-bottom:12px}
+.entry-heading a{color:inherit;text-decoration:none}
+.entry-heading a:hover,.entry-heading a:focus-visible{text-decoration:underline}
+.eyebrow,.entry-id,#visible-count{font-size:13px;color:var(--muted);overflow-wrap:anywhere}
+#visible-count{margin:0 0 14px}
+.eyebrow{margin-bottom:2px}
+.tag{flex:none;display:inline-block;border-radius:5px;background:#e9eeed;color:#34474b;padding:2px 7px;font-size:12px;font-weight:650}
+.tag.accepted,.tag.passed{background:#dceee3;color:#1c583f}
+.tag.blocked,.tag.failed{background:#f9e3df;color:#853426}
+.tag.implemented{background:#fff0d0;color:#744b10}
+.comparison{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
+.comparison.with-reference{grid-template-columns:repeat(3,minmax(0,1fr))}
+.comparison>*:only-child{grid-column:1/-1}
+.evidence,.comparison>figure{min-width:0;border:1px solid var(--line);border-radius:8px;background:#f6f8f6;padding:9px}
+.evidence.reference{background:#f0f5f1}
+.evidence h4{margin-bottom:6px}
+figure+figure{margin-top:8px}
+.comparison>figure+figure{margin-top:0}
+figure img,figure video{display:block;width:100%;max-height:520px;object-fit:contain;background:#dce2df;border-radius:4px}
+figcaption{padding-top:4px;font-size:13px}
+.observation,.missing{margin-top:8px;overflow-wrap:anywhere}
+.missing{color:#853426}
+.entry-details,.history{border-top:1px solid var(--line);margin-top:14px;padding-top:10px}
+summary{cursor:pointer;font-weight:650}
+.entry dl,.cases dl{display:grid;grid-template-columns:minmax(64px,110px) minmax(0,1fr);gap:6px 10px;margin:7px 0;overflow-wrap:anywhere}
+.entry dt,.cases dt{color:var(--muted)}
+.entry dd,.cases dd{margin:0;white-space:pre-line}
+.entry ol,.entry ul{white-space:normal}
+.history>ol>li{padding-top:10px}
+@media(max-width:800px){.comparison.with-reference{grid-template-columns:repeat(2,minmax(0,1fr))}.with-reference>.reference{grid-column:1/-1}}
+@media(max-width:560px){.filter{grid-template-columns:repeat(2,minmax(0,1fr))}.filter label:first-child{grid-column:1/-1}.comparison,.comparison.with-reference{grid-template-columns:minmax(0,1fr)}}
+</style>
+</head>
+<body>
+<main>
+<header class="hero">
+  <p>终验通过</p>
+  <h1>周末书店 · 空搜索结果验收</h1>
+<dl class="hero-details"><dt>构建版本</dt><dd>书目示例 · 在原版上重新应用已知补丁并实跑</dd></dl>
+  <nav aria-label="台账目录"><a href="#entries">证据条目</a><a href="#inventory">走查清单</a><a href="#stories">最终用户故事</a></nav>
+  <dl class="metrics" aria-label="走查进度"><div><dt>已复核 / 全部条目</dt><dd>2 / 2</dd></div><div><dt>已验收变更</dt><dd>1</dd></div><div><dt>保留</dt><dd>1</dd></div><div><dt>待处理</dt><dd>0</dd></div><div><dt>已实现待验收</dt><dd>0</dd></div><div><dt>阻塞</dt><dd>0</dd></div><div><dt>通过的用户故事</dt><dd>1</dd></div></dl>
+
+</header>
+
+<section id="entries" aria-labelledby="entries-title">
+  <h2 id="entries-title">证据条目</h2>
+  <div class="filter" aria-label="筛选证据条目">
+    <label>搜索<input type="search" id="search" placeholder="条目、参考、操作或结论"></label>
+    <label>状态<select id="status"><option value="">全部状态</option><option value="open">待处理</option><option value="implemented">待验收</option><option value="accepted">已验收</option><option value="keep">保留</option><option value="blocked">受阻</option></select></label>
+    <label>界面与状态<select id="surface"><option value="">全部界面与状态</option><option value="catalog">铅蓝书目 · 全部书目、匹配、无匹配、清除恢复</option></select></label>
+  </div>
+  <p id="visible-count" role="status"></p>
+  <div class="stack"><article class="entry" id="entry-empty-recovery" data-status="accepted" data-case="catalog"><div class="entry-heading"><div><p class="eyebrow">铅蓝书目 · 全部书目、匹配、无匹配、清除恢复</p><h3><a href="#entry-empty-recovery">搜索不到时说明原因并提供原处恢复</a></h3><p class="entry-id">empty-recovery · 版本 2</p></div><span class="tag accepted">已验收</span></div><div class="comparison with-reference"><div class="evidence reference"><h4>参考画面</h4><figure><a href="evidence/replay-reference.png" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="evidence/replay-reference.png" alt="设计参考"></a><figcaption><a href="evidence/replay-reference.png" target="_blank" rel="noopener noreferrer">打开原图</a></figcaption></figure><figure><video controls preload="metadata" src="evidence/replay-reference.webm" aria-label="设计参考"></video><figcaption><a href="evidence/replay-reference.webm" target="_blank" rel="noopener noreferrer">打开录像</a></figcaption></figure></div><div class="evidence"><h4>变更前</h4><figure><a href="evidence/replay-before.png" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="evidence/replay-before.png" alt="变更前截图"></a><figcaption><a href="evidence/replay-before.png" target="_blank" rel="noopener noreferrer">打开原图</a></figcaption></figure><figure><video controls preload="metadata" src="evidence/replay-before.webm" aria-label="变更前录像"></video><figcaption><a href="evidence/replay-before.webm" target="_blank" rel="noopener noreferrer">打开录像</a></figcaption></figure><p class="observation"><strong>初次对齐</strong> 原版输入“月亮”后仅余空白和页脚，读者没有可见的恢复入口。</p></div><div class="evidence"><h4>变更后</h4><figure><a href="evidence/replay-after.png" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="evidence/replay-after.png" alt="变更后截图"></a><figcaption><a href="evidence/replay-after.png" target="_blank" rel="noopener noreferrer">打开原图</a></figcaption></figure><figure><video controls preload="metadata" src="evidence/replay-after.webm" aria-label="变更后录像"></video><figcaption><a href="evidence/replay-after.webm" target="_blank" rel="noopener noreferrer">打开录像</a></figcaption></figure><p class="observation"><strong>二次对齐</strong> 清除后回到搜索词位置，与参考的恢复落点一致；书目保留原先字色和布局，操作放在无结果说明下方。</p></div></div><details class="entry-details" open><summary>操作与验收记录</summary><dl><dt>参考原件</dt><dd>离线交互样例《搜索与空结果》</dd><dt>原件定位</dt><dd>free-patterns.html#search，#search-query 输入天气后，点击 #search-clear</dd><dt>参考原文</dt><dd>searchQuery.focus();</dd><dt>亲眼观察到的机制</dt><dd>未匹配时输入框仍显示原词；点击清除后重新列出结果，键盘焦点回到搜索框。</dd><dt>这一项具体怎么借</dt><dd>保留蓝墨色衬线书目；只在未匹配提示旁加与原正文一致的下划线清除动作。</dd><dt>预期可见结果</dt><dd>用键盘清除“月亮”后，三本书同时恢复且插入点回查找框；直接输入“潮”应只剩潮汐图谱。</dd><dt>操作步骤</dt><dd><ol><li>输入月亮，确认原词与空结果提示</li><li>Tab 到清除动作，Enter 激活</li><li>确认三本书恢复、焦点回到查找书名</li><li>输入潮确认一条匹配，390px 窄屏复测</li></ol></dd><dt>结论</dt><dd>在原版副本上重放既有改动，验证新协议的实际开工与回读顺序。此凭据只覆盖这次复演。</dd><dt>验收人</dt><dd>协调者 · 复演</dd><dt>验收版本</dt><dd>2</dd><dt>验收结论</dt><dd>键盘从无结果操作回到输入框后，能直接再搜到单本书，原场景中的字体、底色与页首仍连续。</dd></dl></details><details class="history"><summary>历史版本</summary><ol><li><h4>版本 1</h4><p>同条件前后图已亲自打开。原本空白现为安静的文字说明和同色下划线动作；没有新增卡片、图标或浮层。键盘恢复实跑通过，焦点回 filter。</p><dl><dt>验收人</dt><dd>trial_bookshop 浏览器复走</dd><dt>验收版本</dt><dd>1</dd><dt>验收结论</dt><dd>视觉对照通过；键盘恢复实测通过；视频经浏览器播放核对。</dd></dl><div class="comparison"><div class="evidence"><h4>历史版本 · 变更前</h4><figure><a href="evidence/before-empty.png" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="evidence/before-empty.png" alt="变更前截图"></a><figcaption><a href="evidence/before-empty.png" target="_blank" rel="noopener noreferrer">打开原图</a></figcaption></figure><figure><video controls preload="metadata" src="evidence/before-keyboard.webm" aria-label="变更前录像"></video><figcaption><a href="evidence/before-keyboard.webm" target="_blank" rel="noopener noreferrer">打开录像</a></figcaption></figure></div><div class="evidence"><h4>历史版本 · 变更后</h4><figure><a href="evidence/after-empty.png" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="evidence/after-empty.png" alt="变更后截图"></a><figcaption><a href="evidence/after-empty.png" target="_blank" rel="noopener noreferrer">打开原图</a></figcaption></figure><figure><video controls preload="metadata" src="evidence/after-keyboard.webm" aria-label="变更后录像"></video><figcaption><a href="evidence/after-keyboard.webm" target="_blank" rel="noopener noreferrer">打开录像</a></figcaption></figure></div></div></li></ol></details></article><article class="entry" id="entry-bookshop-language" data-status="keep" data-case="catalog"><div class="entry-heading"><div><p class="eyebrow">铅蓝书目 · 全部书目、匹配、无匹配、清除恢复</p><h3><a href="#entry-bookshop-language">保留书名、纸白铅蓝与细点线</a></h3><p class="entry-id">bookshop-language · 版本 1</p></div><span class="tag keep">保留</span></div><div class="comparison"><div class="evidence reference"><h4>参考画面</h4><figure><a href="evidence/replay-reference.png" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="evidence/replay-reference.png" alt="设计参考"></a><figcaption><a href="evidence/replay-reference.png" target="_blank" rel="noopener noreferrer">打开原图</a></figcaption></figure><figure><video controls preload="metadata" src="evidence/replay-reference.webm" aria-label="设计参考"></video><figcaption><a href="evidence/replay-reference.webm" target="_blank" rel="noopener noreferrer">打开录像</a></figcaption></figure></div><div class="evidence"><h4>当前界面</h4><figure><a href="evidence/replay-recovered.png" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="evidence/replay-recovered.png" alt="当前界面截图"></a><figcaption><a href="evidence/replay-recovered.png" target="_blank" rel="noopener noreferrer">打开原图</a></figcaption></figure></div></div><details class="entry-details" open><summary>操作与验收记录</summary><dl><dt>参考原件</dt><dd>离线交互样例《搜索与空结果》</dd><dt>原件定位</dt><dd>free-patterns.html#search，#search-query 输入天气后，点击 #search-clear</dd><dt>参考原文</dt><dd>searchQuery.focus();</dd><dt>亲眼观察到的机制</dt><dd>未匹配时输入框仍显示原词；点击清除后重新列出结果，键盘焦点回到搜索框。</dd><dt>这一项具体怎么借</dt><dd>书目与空状态属于同一阅读位置，保存纸白、铅蓝和点线，不引入样例里的控制面板容器。</dd><dt>操作步骤</dt><dd><ol><li>查看全部三本书</li><li>与原书目截图对照</li></ol></dd><dt>结论</dt><dd>纸白、铅蓝、衬线书名、双线页眉和细点线均保留；计数说明复用 quiet 文本。</dd><dt>设计参考</dt><dd>免费交互参考集 · 搜索与空结果（free-patterns.html#search）</dd><dt>选用理由</dt><dd>实际输入通知、天气并清除；借用无匹配说明、编辑原词及清除后返回焦点；保持书店衬线、纸白与铅蓝。</dd><dt>验收人</dt><dd>trial_bookshop</dd><dt>验收版本</dt><dd>1</dd><dt>验收结论</dt><dd>相邻列表与空结果仍是同一书店。</dd></dl></details></article></div>
+</section>
+<section id="inventory" aria-labelledby="inventory-title">
+  <h2 id="inventory-title">走查清单</h2>
+  <ul class="cases"><li id="case-catalog"><strong>铅蓝书目 · 全部书目、匹配、无匹配、清除恢复</strong><span class="entry-id">catalog</span><dl><dt>进入方式</dt><dd>打开 bookshop.html，在「查找书名」输入月亮</dd><dt>项目规范</dt><dd>DESIGN.md；intent.md</dd></dl><ul><li><a href="#entry-empty-recovery">搜索不到时说明原因并提供原处恢复</a> <span class="tag accepted">已验收</span></li><li><a href="#entry-bookshop-language">保留书名、纸白铅蓝与细点线</a> <span class="tag keep">保留</span></li></ul></li></ul>
+</section>
+<section id="stories" aria-labelledby="stories-title">
+  <h2 id="stories-title">最终用户故事</h2>
+  <div class="stack"><article class="entry" id="story-find-book"><div class="entry-heading"><h3><a href="#story-find-book">记错书名后重新回到书架</a></h3><span class="tag passed">通过</span></div><dl><dt>操作步骤</dt><dd><ol><li>打开书目页</li><li>输入月亮</li><li>读空结果建议</li><li>键盘清除恢复全部书目</li><li>输入潮找到潮汐图谱</li></ol></dd><dt>期望</dt><dd>原词可改、明确无匹配、清除恢复三本并保留输入焦点</dd><dt>实测</dt><dd>复演在 1000×690 的 Chromium 用键盘完成清除，读到三本，直接输入“潮”只见潮汐图谱。</dd><dt>关联条目</dt><dd><ul><li><a href="#entry-empty-recovery">搜索不到时说明原因并提供原处恢复</a></li><li><a href="#entry-bookshop-language">保留书名、纸白铅蓝与细点线</a></li></ul></dd></dl><div class="comparison"><figure><a href="evidence/replay-after.png" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="evidence/replay-after.png" alt="终验记录"></a><figcaption><a href="evidence/replay-after.png" target="_blank" rel="noopener noreferrer">打开原图</a></figcaption></figure><figure><video controls preload="metadata" src="evidence/replay-after.webm" aria-label="终验记录"></video><figcaption><a href="evidence/replay-after.webm" target="_blank" rel="noopener noreferrer">打开录像</a></figcaption></figure><figure><a href="evidence/replay-recovered.png" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="evidence/replay-recovered.png" alt="终验记录"></a><figcaption><a href="evidence/replay-recovered.png" target="_blank" rel="noopener noreferrer">打开原图</a></figcaption></figure></div></article></div>
+</section>
+</main>
+<script>
+(() => {
+  const entries = [...document.querySelectorAll('#entries .entry')];
+  const search = document.getElementById('search');
+  const status = document.getElementById('status');
+  const surface = document.getElementById('surface');
+  const count = document.getElementById('visible-count');
+  const visibility = () => {
+    const words = search.value.trim().toLocaleLowerCase().split(/\s+/);
+    let visible = 0;
+    for (const entry of entries) {
+      const text = entry.textContent.toLocaleLowerCase();
+      entry.hidden = (status.value !== '' && entry.dataset.status !== status.value)
+        || (surface.value !== '' && entry.dataset.case !== surface.value)
+        || !words.every(word => text.includes(word));
+      visible += Number(!entry.hidden);
+    }
+    count.textContent = visible > 0 ? '显示 ' + visible + ' / ' + entries.length + ' 条'
+      : entries.length > 0 ? '没有符合筛选条件的条目' : '暂无条目';
+  };
+  const reveal = hash => {
+    if (!hash.startsWith('#entry-')) return;
+    const entry = document.getElementById(hash.slice(1));
+    if (!entry) return;
+    if (entry.hidden) {
+      search.value = status.value = surface.value = '';
+      visibility();
+    }
+    const details = entry.querySelector('.entry-details');
+    if (details) details.open = true;
+  };
+  for (const control of [search, status, surface]) control.addEventListener('input', visibility);
+  document.addEventListener('click', event => {
+    const link = event.target.closest('a[href^="#entry-"]');
+    if (link) reveal(link.hash);
+  });
+  window.addEventListener('hashchange', () => { reveal(location.hash); });
+  visibility();
+  reveal(location.hash);
+})();
+</script>
+</body>
+</html>

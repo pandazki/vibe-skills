@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>阅读清单</title>
+<style>
+  body { max-width: 30rem; margin: 3rem auto; padding: 0 1rem; font: 1rem/1.6 system-ui; }
+  section { margin: 1.5rem 0; }
+  button, select { font: inherit; }
+  li span { margin-inline-start: 1rem; }
+</style>
+<main>
+  <h1>阅读清单</h1>
+  <label>书架权限
+    <select id="permission"><option value="write">可编辑</option><option value="read">只读</option></select>
+  </label>
+  <section><h2>本周书目</h2><p>《冬日笔记》 <button id="save">加入待读</button></p></section>
+  <section><h2>待读</h2><ul id="shelf"></ul></section>
+  <p role="status" id="feedback"></p>
+</main>
+<script>
+  const reference = new URLSearchParams(location.search).get("view") === "reference";
+  const save = document.querySelector("#save");
+  const shelf = document.querySelector("#shelf");
+  const feedback = document.querySelector("#feedback");
+  const permission = document.querySelector("#permission");
+  let saved = false;
+  save.onclick = () => {
+    if (permission.value === "read") {
+      feedback.textContent = reference ? "书架只读。切到可编辑的书架，再加入待读。" : "写入被拒 (E403)";
+      return;
+    }
+    saved = !saved;
+    feedback.textContent = "";
+    shelf.replaceChildren();
+    save.textContent = saved ? "移出待读" : "加入待读";
+    if (saved) {
+      const book = document.createElement("li");
+      book.textContent = "《冬日笔记》";
+      if (!reference) {
+        const state = document.createElement("span");
+        state.textContent = "入列完毕";
+        book.append(state);
+      }
+      shelf.append(book);
+    }
+  };
+</script>
+</html>

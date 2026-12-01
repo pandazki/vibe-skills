@@ -1,0 +1,140 @@
+{
+  "title": "周末书店 · 空搜索结果验收",
+  "index": [
+    {
+      "id": "catalog",
+      "surface": "铅蓝书目",
+      "state": "全部书目、匹配、无匹配、清除恢复",
+      "sourceEntry": "打开 bookshop.html，在「查找书名」输入月亮",
+      "projectSpec": "DESIGN.md；intent.md"
+    }
+  ],
+  "entries": [
+    {
+      "id": "empty-recovery",
+      "case": "catalog",
+      "title": "搜索不到时说明原因并提供原处恢复",
+      "revision": 2,
+      "status": "accepted",
+      "steps": [
+        "输入月亮，确认原词与空结果提示",
+        "Tab 到清除动作，Enter 激活",
+        "确认三本书恢复、焦点回到查找书名",
+        "输入潮确认一条匹配，390px 窄屏复测"
+      ],
+      "captureOrigin": "real-host",
+      "before": "evidence/replay-before.png",
+      "videoBefore": "evidence/replay-before.webm",
+      "temporal": true,
+      "takeNote": {
+        "id": "recover-search",
+        "mode": "borrow",
+        "translation": "保留蓝墨色衬线书目；只在未匹配提示旁加与原正文一致的下划线清除动作。",
+        "prediction": "用键盘清除“月亮”后，三本书同时恢复且插入点回查找框；直接输入“潮”应只剩潮汐图谱。"
+      },
+      "alignment": {
+        "before": "原版输入“月亮”后仅余空白和页脚，读者没有可见的恢复入口。",
+        "after": "清除后回到搜索词位置，与参考的恢复落点一致；书目保留原先字色和布局，操作放在无结果说明下方。"
+      },
+      "history": [
+        {
+          "revision": 1,
+          "verdict": "同条件前后图已亲自打开。原本空白现为安静的文字说明和同色下划线动作；没有新增卡片、图标或浮层。键盘恢复实跑通过，焦点回 filter。",
+          "before": "evidence/before-empty.png",
+          "after": "evidence/after-empty.png",
+          "videoBefore": "evidence/before-keyboard.webm",
+          "video": "evidence/after-keyboard.webm",
+          "acceptance": {
+            "by": "trial_bookshop 浏览器复走",
+            "revision": 1,
+            "verdict": "视觉对照通过；键盘恢复实测通过；视频经浏览器播放核对。"
+          }
+        }
+      ],
+      "after": "evidence/replay-after.png",
+      "video": "evidence/replay-after.webm",
+      "verdict": "在原版副本上重放既有改动，验证新协议的实际开工与回读顺序。此凭据只覆盖这次复演。",
+      "acceptance": {
+        "by": "协调者 · 复演",
+        "revision": 2,
+        "verdict": "键盘从无结果操作回到输入框后，能直接再搜到单本书，原场景中的字体、底色与页首仍连续。"
+      }
+    },
+    {
+      "id": "bookshop-language",
+      "case": "catalog",
+      "title": "保留书名、纸白铅蓝与细点线",
+      "status": "keep",
+      "revision": 1,
+      "steps": [
+        "查看全部三本书",
+        "与原书目截图对照"
+      ],
+      "verdict": "纸白、铅蓝、衬线书名、双线页眉和细点线均保留；计数说明复用 quiet 文本。",
+      "reference": {
+        "source": "免费交互参考集 · 搜索与空结果（free-patterns.html#search）",
+        "reason": "实际输入通知、天气并清除；借用无匹配说明、编辑原词及清除后返回焦点；保持书店衬线、纸白与铅蓝。",
+        "media": [
+          "evidence/reference-search.png"
+        ]
+      },
+      "after": "evidence/replay-recovered.png",
+      "acceptance": {
+        "by": "trial_bookshop",
+        "revision": 1,
+        "verdict": "相邻列表与空结果仍是同一书店。"
+      },
+      "takeNote": {
+        "id": "recover-search",
+        "translation": "书目与空状态属于同一阅读位置，保存纸白、铅蓝和点线，不引入样例里的控制面板容器。"
+      }
+    }
+  ],
+  "stories": [
+    {
+      "id": "find-book",
+      "title": "记错书名后重新回到书架",
+      "result": "passed",
+      "steps": [
+        "打开书目页",
+        "输入月亮",
+        "读空结果建议",
+        "键盘清除恢复全部书目",
+        "输入潮找到潮汐图谱"
+      ],
+      "expected": "原词可改、明确无匹配、清除恢复三本并保留输入焦点",
+      "observed": "复演在 1000×690 的 Chromium 用键盘完成清除，读到三本，直接输入“潮”只见潮汐图谱。",
+      "entries": [
+        "empty-recovery",
+        "bookshop-language"
+      ],
+      "evidence": [
+        "evidence/replay-after.png",
+        "evidence/replay-after.webm",
+        "evidence/replay-recovered.png"
+      ]
+    }
+  ],
+  "build": "书目示例 · 在原版上重新应用已知补丁并实跑",
+  "referencePolicy": {
+    "mode": "fallback",
+    "sources": {
+      "offline-search": "本 skill 随附免费样例 free-patterns.html#search"
+    }
+  },
+  "takeNotes": [
+    {
+      "id": "recover-search",
+      "sourceId": "offline-search",
+      "claimType": "behavior",
+      "source": "离线交互样例《搜索与空结果》",
+      "locator": "free-patterns.html#search，#search-query 输入天气后，点击 #search-clear",
+      "observation": "未匹配时输入框仍显示原词；点击清除后重新列出结果，键盘焦点回到搜索框。",
+      "media": [
+        "evidence/replay-reference.png",
+        "evidence/replay-reference.webm"
+      ],
+      "excerpt": "searchQuery.focus();"
+    }
+  ]
+}

@@ -1,0 +1,450 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>交互参考集 · Bruh, Take Notes.</title>
+<style>
+  :root {
+    color-scheme: light;
+    --ink: #142b3f;
+    --muted: #4c6377;
+    --paper: #f4f7fa;
+    --line: #cedae4;
+    --control-line: #849bad;
+    --white: #fff;
+    --accent: #164f82;
+    --accent-deep: #123e68;
+    --accent-soft: #e7f1fa;
+    --focus: #0064ac;
+    --success: #22654f;
+    --danger: #a22a25;
+    --radius: .65rem;
+    font: 100%/1.55 -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei", sans-serif;
+    color: var(--ink);
+    background: var(--paper);
+  }
+  *, *::before, *::after { box-sizing: border-box; }
+  [hidden] { display: none !important; }
+  ::selection { color: var(--ink); background: #bedcf4; }
+  :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
+  body, h1, h2, h3, p { margin: 0; }
+  a { color: var(--accent); text-underline-offset: .23em; }
+  button, input, select { font: inherit; color: inherit; }
+  button { cursor: pointer; }
+  button[aria-disabled="true"] { cursor: wait; }
+  button[aria-disabled="true"], select:disabled { opacity: .75; }
+  .wrap { width: min(66rem, calc(100% - 3rem)); margin-inline: auto; }
+  .masthead { color: #eff7ff; background: #18364e; }
+  .masthead .wrap { padding-block: 3rem 2.5rem; }
+  .masthead h1 { font-size: 2.5rem; line-height: 1.16; letter-spacing: -.03em; font-weight: 740; }
+  .masthead p { margin-block-start: .8rem; color: #d5e5f2; }
+  .index { background: var(--white); border-bottom: 1px solid var(--line); }
+  .index ul { width: min(67.4rem, calc(100% - 1.6rem)); list-style: none; margin-block: 0; padding: .48rem 0; display: flex; flex-wrap: wrap; column-gap: .5rem; }
+  .index a { display: block; padding: .55rem .7rem; border-radius: .45rem; font-size: .9rem; font-weight: 620; }
+  .index a:hover { background: var(--accent-soft); }
+  main { padding-block-end: 2.5rem; }
+  .example { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.9fr); gap: 2.75rem; padding-block: 2.5rem; scroll-margin-top: 1.5rem; }
+  .example + .example { border-top: 1px solid var(--line); }
+  .example:target h2 { color: var(--accent); }
+  .example h2 { font-size: 1.35rem; letter-spacing: -.025em; line-height: 1.3; }
+  .example h2 + p { margin-block-start: .65rem; color: var(--muted); }
+  .example .hint { margin-block-start: .9rem; font-size: .87rem; color: var(--muted); }
+  .demo { min-width: 0; border: 1px solid var(--line); border-radius: var(--radius); background: var(--white); padding: 1.15rem; }
+  .row { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem; justify-content: space-between; }
+  .title { font-size: 1rem; font-weight: 680; }
+  .subtle { color: var(--muted); font-size: .875rem; }
+  .status { min-block-size: 1.55em; color: var(--muted); font-size: .875rem; }
+  .status[data-tone="success"] { color: var(--success); }
+  .status[data-tone="error"] { color: var(--danger); }
+  .button { display: inline-flex; align-items: center; justify-content: center; gap: .5rem; min-block-size: 2.625rem; padding: .42rem .85rem; border: 1px solid var(--control-line); border-radius: .48rem; background: var(--white); font-size: .875rem; font-weight: 640; }
+  .button:hover:not([aria-disabled="true"]) { background: var(--accent-soft); }
+  .button--primary { color: var(--white); border-color: var(--accent); background: var(--accent); }
+  .button--primary:hover:not([aria-disabled="true"]) { background: var(--accent-deep); }
+  .chevron { inline-size: .47rem; block-size: .47rem; margin-block-start: -.22rem; border: solid currentColor; border-width: 0 1.5px 1.5px 0; transform: rotate(45deg); }
+  .field { inline-size: 100%; min-block-size: 2.625rem; background: var(--white); border: 1px solid var(--control-line); border-radius: .48rem; padding: .42rem .65rem; caret-color: var(--accent); }
+  input::placeholder { color: var(--muted); opacity: 1; }
+  input[type="search"]::-webkit-search-cancel-button { display: none; }
+  label { font-size: .875rem; font-weight: 640; }
+  .field-label { display: block; margin-block-end: .38rem; }
+  .menu-area { position: relative; }
+  .menu-options { position: absolute; z-index: 1; inset-block-start: calc(100% + .38rem); inset-inline-end: 0; min-inline-size: 12rem; margin: 0; padding: .32rem; list-style: none; background: var(--white); border: 1px solid var(--line); border-radius: .55rem; box-shadow: 0 6px 20px #0002; }
+  .menu-options button { display: block; width: 100%; min-block-size: 2.5rem; padding: .4rem .6rem; background: none; border: 0; border-radius: .3rem; text-align: start; font-size: .875rem; }
+  .menu-options button:is(:hover, :focus-visible) { background: var(--accent-soft); }
+  .menu-options button:focus-visible { outline-offset: -2px; }
+  .stack { display: grid; gap: .7rem; }
+  .search-field { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .55rem; }
+  .example-list { list-style: none; margin: 0; padding: 0; }
+  .example-list li { border-top: 1px solid var(--line); padding-block: .55rem; font-size: .9rem; overflow-wrap: anywhere; }
+  .search-content { min-block-size: 7rem; }
+  .search-status { margin-block: .7rem .4rem; }
+  .search-empty { border-top: 1px solid var(--line); padding-block-start: .65rem; overflow-wrap: anywhere; }
+  .demo-header { border-bottom: 1px solid var(--line); padding-bottom: .85rem; }
+  .detail-layout { margin-block-start: .7rem; display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.12fr); gap: .85rem; }
+  .detail-options { list-style: none; margin: 0; padding: 0; display: grid; align-content: start; gap: .25rem; }
+  .detail-options button { background: transparent; border: 1px solid transparent; border-radius: .45rem; padding: .55rem; min-block-size: 2.625rem; text-align: start; inline-size: 100%; font-size: .875rem; }
+  .detail-options button:hover { background: var(--paper); }
+  .detail-options button[aria-current="true"] { background: var(--accent-soft); border-color: #8bb2d0; font-weight: 680; }
+  .detail-pane { padding-left: .85rem; min-block-size: 7rem; }
+  .detail-pane h3 { font-size: 1rem; font-weight: 680; margin-block-end: .25rem; }
+  .detail-pane .button { margin-block-start: .65rem; }
+  .motion-content { display: grid; grid-template-rows: 0fr; opacity: 0; transition: grid-template-rows 220ms ease, opacity 175ms ease; }
+  .motion-content[data-expanded="true"] { grid-template-rows: 1fr; opacity: 1; }
+  .motion-content > div { min-height: 0; overflow: hidden; }
+  .motion-body { margin-block-start: .7rem; padding-block: .8rem .15rem; border-top: 1px solid var(--line); }
+  .motion-button[aria-expanded="true"] .chevron { margin-block-start: .22rem; transform: rotate(225deg); }
+  .form-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .65rem 1rem; }
+  .save-button { inline-size: 6.5rem; flex-shrink: 0; }
+  .receipt { flex: 1 1 12rem; min-block-size: 2.75rem; align-content: center; }
+  .checkbox { display: inline-flex; align-items: center; gap: .45rem; min-block-size: 2.625rem; font-weight: 450; width: fit-content; }
+  .checkbox input { margin: 0; width: 1rem; height: 1rem; accent-color: var(--accent); }
+  @media (max-width: 47rem) {
+    .example { grid-template-columns: minmax(0, 1fr); gap: 1.1rem; padding-block: 1.7rem; }
+    .masthead .wrap { padding-block: 2rem 1.6rem; }
+    .masthead h1 { font-size: 2rem; }
+  }
+  @media (max-width: 34rem) {
+    .wrap { width: calc(100% - 2rem); }
+    .index ul { width: calc(100% - .6rem); }
+    .demo { padding: .9rem; }
+    .detail-layout { display: block; }
+    .detail-layout[data-detail-open="true"] .detail-options,
+    .detail-layout[data-detail-open="false"] .detail-pane { display: none; }
+    .detail-pane { padding-left: 0; }
+  }
+  @media (max-width: 21rem) {
+    .example:not(#motion) .row { align-items: flex-start; flex-direction: column; }
+    .menu-options { inset-inline-start: 0; inset-inline-end: auto; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .motion-content { transition: none; }
+  }
+</style>
+</head>
+<body>
+<header class="masthead">
+  <div class="wrap">
+    <h1>交互参考集</h1>
+    <p>在这里试操作，再把合适的行为接到项目已有的组件上。</p>
+  </div>
+</header>
+<nav class="index" aria-label="示例目录">
+  <ul class="wrap">
+    <li><a href="#menu">键盘菜单</a></li>
+    <li><a href="#search">搜索与空结果</a></li>
+    <li><a href="#form">保存与回执</a></li>
+    <li><a href="#reversible">归档与撤销</a></li>
+    <li><a href="#detail">列表与详情</a></li>
+    <li><a href="#motion">展开与收起</a></li>
+  </ul>
+</nav>
+<main class="wrap">
+  <section id="menu" class="example" aria-labelledby="menu-heading">
+    <div>
+      <h2 id="menu-heading">键盘菜单</h2>
+      <p>打开菜单时，焦点进入选项。取消或执行后回到触发按钮。</p>
+      <p class="hint">聚焦“更多操作”，按 Enter、方向键，再按 Esc。也可以用 Tab 离开。</p>
+    </div>
+    <div class="demo stack">
+      <div class="row demo-header">
+        <div>
+          <p class="title">交接纪要</p>
+          <p class="subtle">文档</p>
+        </div>
+        <div class="menu-area" id="menu-area">
+          <button class="button" id="menu-trigger" type="button" aria-haspopup="menu" aria-expanded="false" aria-controls="action-menu">更多操作 <span class="chevron" aria-hidden="true"></span></button>
+          <ul class="menu-options" id="action-menu" role="menu" aria-labelledby="menu-trigger" hidden>
+            <li role="none"><button type="button" role="menuitem" tabindex="-1" data-result="已标记为待读。">标记为待读</button></li>
+            <li role="none"><button type="button" role="menuitem" tabindex="-1" data-result="已将文档移到收藏夹。">移到收藏夹</button></li>
+            <li role="none"><button type="button" role="menuitem" tabindex="-1" data-result="已生成文档预览。">生成预览</button></li>
+          </ul>
+        </div>
+      </div>
+      <p id="menu-status" class="status" role="status"></p>
+    </div>
+  </section>
+  <section id="search" class="example" aria-labelledby="search-heading">
+    <div>
+      <h2 id="search-heading">搜索与空结果</h2>
+      <p>搜索框保留输入和焦点。结果区说明发生了什么，并让用户直接恢复列表。</p>
+      <p class="hint">先搜“通知”，再搜“天气”。用“清除”恢复全部设置。</p>
+    </div>
+    <div class="demo">
+      <label class="field-label" for="search-query">搜索设置</label>
+      <div class="search-field">
+        <input class="field" id="search-query" type="search" placeholder="输入设置名称" autocomplete="off" aria-controls="search-results">
+        <button class="button" id="search-clear" type="button">清除</button>
+      </div>
+      <p id="search-status" class="status search-status" role="status">全部 3 项设置。</p>
+      <div class="search-content" id="search-results">
+        <ul class="example-list" aria-label="设置列表">
+          <li>消息通知</li>
+          <li>显示语言</li>
+          <li>键盘快捷键</li>
+        </ul>
+        <p class="subtle search-empty" id="search-empty" hidden>试试设置名称的一部分，或者清除搜索词查看全部设置。</p>
+      </div>
+    </div>
+  </section>
+  <section id="form" class="example" aria-labelledby="form-heading">
+    <div>
+      <h2 id="form-heading">保存与回执</h2>
+      <p>提交期间保留按钮位置和焦点。失败后保留输入，让用户在原处重试。</p>
+      <p class="hint">更改通知频率，勾选“模拟下次保存失败”再保存。失败后直接重试。</p>
+    </div>
+    <form class="demo stack" id="settings-form">
+      <div>
+        <label class="field-label" for="notification-frequency">通知频率</label>
+        <select id="notification-frequency" class="field" name="frequency">
+          <option value="daily">每日摘要</option>
+          <option value="instant">即时通知</option>
+          <option value="mentions">仅被提及时</option>
+        </select>
+      </div>
+      <label class="checkbox"><input id="save-error" type="checkbox"> 模拟下次保存失败</label>
+      <div class="form-actions">
+        <button class="button button--primary save-button" id="settings-save" type="submit">保存设置</button>
+        <p class="status receipt" id="settings-status" role="status">当前设置为“每日摘要”。</p>
+      </div>
+    </form>
+  </section>
+  <section id="reversible" class="example" aria-labelledby="reversible-heading">
+    <div>
+      <h2 id="reversible-heading">归档与撤销</h2>
+      <p>等待时忽略重复提交。归档成功后在同一位置提供撤销，并更新这条记录的状态。</p>
+      <p class="hint">连续触发归档，再用同一个按钮撤销。</p>
+    </div>
+    <div class="demo stack">
+      <div class="row demo-header">
+        <div>
+          <p class="title">每周整理</p>
+          <p class="subtle" id="archive-location">收件箱</p>
+        </div>
+        <button class="button save-button" id="archive-action" type="button">归档</button>
+      </div>
+      <p id="archive-status" class="status" role="status"></p>
+    </div>
+  </section>
+  <section id="detail" class="example" aria-labelledby="detail-heading">
+    <div>
+      <h2 id="detail-heading">列表与详情</h2>
+      <p>打开详情时，焦点移到详情标题。返回时，焦点回到刚才打开的那一项。</p>
+      <p class="hint">试着打开“显示语言”再返回。窄屏用详情替换列表，宽屏同时显示两栏。</p>
+    </div>
+    <div class="demo">
+      <div class="demo-header"><p class="title">工作区偏好</p></div>
+      <div class="detail-layout" id="detail-layout" data-detail-open="false">
+        <ul class="detail-options" id="detail-items" aria-label="工作区设置">
+          <li><button type="button" data-description="控制摘要和提及的发送频率。">消息通知</button></li>
+          <li><button type="button" data-description="选择菜单、按钮和提示文字显示的语言。">显示语言</button></li>
+          <li><button type="button" data-description="查看可用的按键组合，发现与系统快捷键的冲突。">键盘快捷键</button></li>
+        </ul>
+        <div class="detail-pane">
+          <p class="subtle" id="detail-placeholder">选择一项设置查看详情。</p>
+          <div id="detail-content" hidden>
+            <h3 id="detail-title" tabindex="-1"></h3>
+            <p id="detail-description" class="subtle"></p>
+            <button class="button" id="detail-back" type="button">返回列表</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+  <section id="motion" class="example" aria-labelledby="motion-heading">
+    <div>
+      <h2 id="motion-heading">展开与收起</h2>
+      <p>切换方向时，过渡从当前高度继续。开启系统“减少动态效果”后立即切换。</p>
+      <p class="hint">快速点两次“配送详情”，再试系统的减少动态效果设置。</p>
+    </div>
+    <div class="demo">
+      <div class="row">
+        <div><p class="title">样品包裹</p><p class="subtle">等待揽收</p></div>
+        <button class="button motion-button" id="motion-toggle" type="button" aria-expanded="false" aria-controls="motion-content">配送详情 <span class="chevron" aria-hidden="true"></span></button>
+      </div>
+      <div class="motion-content" id="motion-content" data-expanded="false" inert>
+        <div><p class="subtle motion-body">包裹已打包。揽收后，预计两个工作日内送达。</p></div>
+      </div>
+    </div>
+  </section>
+</main>
+<script>
+  const menuArea = document.querySelector('#menu-area');
+  const menuTrigger = document.querySelector('#menu-trigger');
+  const menu = document.querySelector('#action-menu');
+  const menuItems = Array.from(menu.querySelectorAll('[role="menuitem"]'));
+  const menuStatus = document.querySelector('#menu-status');
+
+  function setMenuOpen(open, focusTarget) {
+    menu.hidden = !open;
+    menuTrigger.setAttribute('aria-expanded', String(open));
+    focusTarget?.focus();
+  }
+
+  menuTrigger.addEventListener('click', () => {
+    const open = menu.hidden;
+    setMenuOpen(open, open ? menuItems[0] : menuTrigger);
+  });
+
+  menuTrigger.addEventListener('keydown', (event) => {
+    if (event.key === 'ArrowDown' || event.key === 'ArrowUp') {
+      event.preventDefault();
+      setMenuOpen(true, event.key === 'ArrowDown' ? menuItems[0] : menuItems.at(-1));
+    }
+  });
+
+  menu.addEventListener('keydown', (event) => {
+    const current = menuItems.indexOf(document.activeElement);
+    let next;
+    switch (event.key) {
+      case 'ArrowDown': next = (current + 1) % menuItems.length; break;
+      case 'ArrowUp': next = (current - 1 + menuItems.length) % menuItems.length; break;
+      case 'Home': next = 0; break;
+      case 'End': next = menuItems.length - 1; break;
+      case 'Escape':
+        event.preventDefault();
+        setMenuOpen(false, menuTrigger);
+        return;
+      case 'Tab':
+        setMenuOpen(false, menuTrigger);
+        return;
+      default: return;
+    }
+    event.preventDefault();
+    menuItems[next].focus();
+  });
+
+  menu.addEventListener('click', (event) => {
+    const item = event.target.closest('[role="menuitem"]');
+    if (!item) return;
+    setMenuOpen(false, menuTrigger);
+    menuStatus.textContent = item.dataset.result;
+  });
+
+  document.addEventListener('click', (event) => {
+    if (menu.hidden || menuArea.contains(event.target)) return;
+    const focusTarget = menu.contains(document.activeElement) ? menuTrigger : undefined;
+    setMenuOpen(false, focusTarget);
+  });
+
+  const searchQuery = document.querySelector('#search-query');
+  const searchClear = document.querySelector('#search-clear');
+  const searchStatus = document.querySelector('#search-status');
+  const searchEmpty = document.querySelector('#search-empty');
+  const searchItems = Array.from(document.querySelectorAll('#search-results li'));
+
+  function updateSearch() {
+    const query = searchQuery.value.trim().toLocaleLowerCase('zh-CN');
+    let count = 0;
+    for (const item of searchItems) {
+      const matches = item.textContent.toLocaleLowerCase('zh-CN').includes(query);
+      item.hidden = !matches;
+      if (matches) count += 1;
+    }
+    searchEmpty.hidden = count > 0;
+    if (!query) searchStatus.textContent = `全部 ${count} 项设置。`;
+    else if (count > 0) searchStatus.textContent = `找到 ${count} 项设置。`;
+    else searchStatus.textContent = '没有找到匹配的设置。';
+  }
+
+  searchQuery.addEventListener('compositionend', updateSearch);
+  searchQuery.addEventListener('input', (event) => {
+    if (!event.isComposing) updateSearch();
+  });
+  searchClear.addEventListener('click', () => {
+    searchQuery.value = '';
+    updateSearch();
+    searchQuery.focus();
+  });
+
+  const settingsForm = document.querySelector('#settings-form');
+  const frequency = document.querySelector('#notification-frequency');
+  const saveError = document.querySelector('#save-error');
+  const saveButton = document.querySelector('#settings-save');
+  const settingsStatus = document.querySelector('#settings-status');
+
+  settingsForm.addEventListener('submit', (event) => {
+    event.preventDefault();
+    if (saveButton.getAttribute('aria-disabled') === 'true') return;
+    const label = frequency.selectedOptions[0].textContent;
+    const fail = saveError.checked;
+    saveError.checked = false;
+    saveError.disabled = true;
+    frequency.disabled = true;
+    saveButton.setAttribute('aria-disabled', 'true');
+    saveButton.textContent = '保存中…';
+    settingsStatus.dataset.tone = '';
+    settingsStatus.textContent = '正在保存通知频率。';
+    window.setTimeout(() => {
+      saveButton.removeAttribute('aria-disabled');
+      saveButton.textContent = fail ? '重试保存' : '保存设置';
+      frequency.disabled = false;
+      saveError.disabled = false;
+      settingsStatus.dataset.tone = fail ? 'error' : 'success';
+      settingsStatus.textContent = fail ? '这次保存未完成，可以重试。' : `通知频率已设为“${label}”。`;
+    }, 650);
+  });
+
+  const archiveAction = document.querySelector('#archive-action');
+  const archiveLocation = document.querySelector('#archive-location');
+  const archiveStatus = document.querySelector('#archive-status');
+  let archived = false;
+
+  archiveAction.addEventListener('click', () => {
+    if (archiveAction.getAttribute('aria-disabled') === 'true') return;
+    archiveAction.setAttribute('aria-disabled', 'true');
+    archiveAction.textContent = archived ? '恢复中…' : '归档中…';
+    archiveStatus.dataset.tone = '';
+    archiveStatus.textContent = archived ? '正在恢复每周整理。' : '正在归档每周整理。';
+    window.setTimeout(() => {
+      archived = !archived;
+      archiveAction.removeAttribute('aria-disabled');
+      archiveAction.textContent = archived ? '撤销归档' : '归档';
+      archiveLocation.textContent = archived ? '归档箱' : '收件箱';
+      archiveStatus.dataset.tone = 'success';
+      archiveStatus.textContent = archived ? '每周整理已归档。' : '每周整理已恢复到收件箱。';
+    }, 550);
+  });
+
+  const detailItems = document.querySelector('#detail-items');
+  const detailLayout = document.querySelector('#detail-layout');
+  const detailContent = document.querySelector('#detail-content');
+  const detailPlaceholder = document.querySelector('#detail-placeholder');
+  const detailTitle = document.querySelector('#detail-title');
+  const detailDescription = document.querySelector('#detail-description');
+  const detailBack = document.querySelector('#detail-back');
+  let openItem;
+
+  detailItems.addEventListener('click', (event) => {
+    const item = event.target.closest('button');
+    if (!item) return;
+    openItem?.removeAttribute('aria-current');
+    openItem = item;
+    item.setAttribute('aria-current', 'true');
+    detailLayout.dataset.detailOpen = 'true';
+    detailContent.hidden = false;
+    detailPlaceholder.hidden = true;
+    detailTitle.textContent = item.textContent;
+    detailDescription.textContent = item.dataset.description;
+    detailTitle.focus();
+  });
+
+  detailBack.addEventListener('click', () => {
+    detailLayout.dataset.detailOpen = 'false';
+    detailContent.hidden = true;
+    detailPlaceholder.hidden = false;
+    openItem.removeAttribute('aria-current');
+    openItem.focus();
+    openItem = undefined;
+  });
+
+  const motionToggle = document.querySelector('#motion-toggle');
+  const motionContent = document.querySelector('#motion-content');
+  motionToggle.addEventListener('click', () => {
+    const expanded = motionToggle.getAttribute('aria-expanded') === 'false';
+    motionToggle.setAttribute('aria-expanded', String(expanded));
+    motionContent.dataset.expanded = String(expanded);
+    motionContent.inert = !expanded;
+  });
+</script>
+</body>
+</html>

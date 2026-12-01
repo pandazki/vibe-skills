@@ -1,0 +1,25 @@
+key	journey	observe	candidates
+chat	提出问题、接收回答、追问和评价	看发送前草稿、流式等待、回答操作与追问的衔接；免费候选仅覆盖输入或回复操作	chat-composer ai-answer assistant-home agent-thread text-area message-actions
+sources	核对回答来源、引用和生成代码	看引用与原文定位、预览关闭后的焦点及复制反馈；免费候选仅覆盖预览和代码阅读	cited-answer ai-answer hover-card code-block
+files	添加附件、查看文件、处理上传失败与重试	分清待发送附件与已上传文件，观察进度、失败重试和移除；免费候选仅覆盖文件层级、空态与附件移除，不提供上传流程	email-draft dropzone files tree-view folder empty-state
+search	搜索、筛选并在无结果时恢复	观察输入清除、条件撤销、键盘定位和结果返回；免费候选覆盖筛选和输入，不等于跨产品命令搜索	command-menu combobox filter-menu text-field empty-state
+navigation	切换工作区、页面与分栏工作区	观察当前位置、折叠菜单、返回路径及分栏尺寸保留；免费候选仅提供局部导航和布局	app-shell app-shell-flat breadcrumb segmented-control resizable
+forms	填写表单、选择值、验证并保存	观察错误落点、已填内容保留、步骤返回和保存结果；免费候选覆盖单字段，无完整多步表单	stepper-form combobox form-field text-field select
+onboarding	首次配置工作区、连接资料并开始第一件事	观察每步收益、可跳过项、回退编辑与完成后的落点；免费候选仅覆盖清单和任务提示	onboarding onboarding-website onboarding-ready progress-tracker tips-panel
+settings	修改个人、工作区、模型与隐私设置	分清立即生效与显式保存，观察危险操作确认和错误恢复；免费候选仅覆盖设置控件与确认	settings-general settings-preferences settings-privacy settings-models switch dialog
+team	邀请成员、分配角色并管理团队	观察邀请前权限、待接受状态、批量选择和角色修改反馈；免费候选仅覆盖人物、选择与邀请示意	settings-members avatar checkbox team-invite
+billing	比较套餐、检查用量、查看账单与调整订阅	观察周期切换后的价格、额度与下次扣费、取消和退款范围；免费候选仅覆盖数值输入和变化摘要	settings-subscription pricing-plans invoice-credit billing-schedule number-input change-summary
+integrations	发现服务、授权连接并配置连接	观察连接前后状态、失败恢复、配置验证与断开；免费候选仅覆盖入口示意和开关，不实现授权	integrations app-directory integration-picker integration-settings integration-beam switch
+analytics	查看指标、比较时段并下钻数据	观察指标与图表联动、区间变化、筛选保留及数值变化含义；免费候选只覆盖变化摘要和数字过渡	analytics kpi-board metrics-dashboard trend-chart change-summary number-ticker
+records	管理表格记录、排序编辑与撤销	观察选择范围、就地编辑提交、排序后的定位及撤销；免费候选仅覆盖分页、筛选和多选	crm data-table filter-menu pagination checkbox
+tasks	组织任务、切换看板并跟踪完成	观察拖动落点、状态变化、详情回到列表的位置及失败恢复；免费候选仅覆盖容器与状态	task-board kanban agent-tasks card badge
+runs	跟踪单个代理运行、检查工具结果与重试	观察当前步骤、耗时、展开调用、错误原因和重试范围	agent-run run-inspector agent-monitor agent-trail tool-call-card thinking-loader
+decisions	审阅代理建议、批准动作并纠正方向	观察等待决策、待执行内容、批准或拒绝后的确认和中断边界；免费候选仅覆盖简单双选或确认	approval-card approval-gates decision-card agent-steering decision-inbox dialog
+agents	监控多代理协作、交接与后台结果	观察人员和任务关系、交接上下文、需要用户处理的事项及汇总下钻；免费候选仅覆盖单工具调用和团队示意	mission-control mission-timeline live-session agent-tree agent-handoff tool-call-card agent-team
+automation	搭建自动化、设置周期并测试执行	观察分支条件、试运行、失败定位、下次运行与暂停；免费候选仅覆盖日期时间和调用详情	workflow-builder flow-builder agent-schedules scheduled-runs date-picker time-picker tool-call-card
+voice	启动语音、辨认倾听思考说话并结束	观察声音状态切换、静音、文字同步和等待；免费候选仅提供通用等待反馈，无实时音频控制	voice-session voice-orb voice-capture thinking-loader
+feedback	处理等待、空态、通知与操作结果	观察延迟加载、防止重复动作、完成确认和错误后的下一步	toaster notification-stack skeleton empty-state spinner
+promotion	介绍产品、展示能力与建立信任	观察主叙事与场景演示的关系、悬停暂停及阅读顺序；免费候选是社会证明与示意，不能替代完整营销页面	agent-gallery logo-marquee testimonial-wall agent-team integration-grid
+illustration	用插画解释文件、层级、连接与模型关系	观察用户能否从空间层级与动作理解关系，区分装饰演示与真实业务控件	glass-folder side-folder layer-stack model-orbit integration-beam
+motion	设计内容切换、加载和数字变化	观察变化前后关系、容器尺寸、等待与结果的区别；按宿主减弱或停用运动，示例不代替可访问性验收	blur-crossfade shimmer-loader number-ticker text-reveal
+atmosphere	给背景、标题和可悬停卡片增加动效	观察文字可读性、前景层次、悬停退出及运动强度；仅适用于装饰，不承担任务状态	gradient-floor gradient-text tilt-card grid-background
