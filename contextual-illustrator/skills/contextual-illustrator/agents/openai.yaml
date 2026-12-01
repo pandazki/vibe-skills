@@ -1,0 +1,4 @@
+interface:
+  display_name: "Contextual Illustrator"
+  short_description: "Create illustrations that fit your content and style"
+  default_prompt: "Use $contextual-illustrator to create or edit an illustration that matches this content and its existing visual style."

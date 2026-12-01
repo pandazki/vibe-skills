@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-// Generate images via fal.ai or OpenRouter.
+// Generate images via OpenAI Images, fal.ai, or OpenRouter.
 // Same flags + JSON output as scripts/generate_image.py.
 // Runs on Node >= 18 (global fetch) and Bun. Zero npm deps.
 
@@ -33,7 +33,7 @@ function findEnvFile() {
 
 function loadEnvKeys() {
   const keys = {};
-  for (const k of ['FAL_KEY', 'OPENROUTER_API_KEY']) {
+  for (const k of ['OPENAI_API_KEY', 'FAL_KEY', 'OPENROUTER_API_KEY']) {
     if (env[k]) keys[k] = env[k];
   }
   const envPath = findEnvFile();
@@ -49,12 +49,13 @@ function loadEnvKeys() {
     if ((v.startsWith('"') && v.endsWith('"')) || (v.startsWith("'") && v.endsWith("'"))) {
       v = v.slice(1, -1);
     }
-    if ((k === 'FAL_KEY' || k === 'OPENROUTER_API_KEY') && v) keys[k] = v;
+    if (['OPENAI_API_KEY', 'FAL_KEY', 'OPENROUTER_API_KEY'].includes(k) && v && !keys[k]) keys[k] = v;
   }
   return keys;
 }
 
 function detectBackend(keys) {
+  if (keys.OPENAI_API_KEY) return 'openai';
   if (keys.FAL_KEY) return 'fal';
   if (keys.OPENROUTER_API_KEY) return 'openrouter';
   return 'none';
@@ -65,7 +66,7 @@ function detectBackend(keys) {
 // ---------------------------------------------------------------------------
 
 function die(msg) {
-  stderr.write(`ERROR: ${msg}\n`);
+  throw new Error(msg);
   exit(1);
 }
 
@@ -73,20 +74,21 @@ function printHelp() {
   stderr.write(`Usage: generate_image.mjs <prompt> [flags]
 
 Same flags as scripts/generate_image.py:
-  --model {gemini-3-pro|gpt-image-2}    default gpt-image-2
+  --model {gpt-image-2.6-sunburst|gpt-image-2.6-flare|gpt-image-2|gemini-3-pro}    default gpt-image-2.6-sunburst
   --num-images {1|2|3|4}                default 1
   --aspect-ratio {auto|21:9|16:9|3:2|4:3|5:4|1:1|4:5|3:4|2:3|9:16}
   --output-format {jpeg|png|webp}        default png
   --resolution {1K|2K|4K}                Gemini only, default 1K
   --safety-tolerance {1..6}              Gemini fal only, default 4
   --seed <int>                           Gemini fal only
-  --quality {low|medium|high}            GPT-Image-2 only, default high
-  --image-size <preset|WxH>              GPT-Image-2 only
+  --quality {low|medium|high}            GPT Image models, default high
+  --complexity {low|medium|high}         GPT Image 2.6 planning effort
+  --image-size <preset|WxH>              GPT Image models
   --image-urls <url> [<url> ...]         GPT-Image-2 edit
   --mask-url <url>                       GPT-Image-2 edit
   --output-dir <path>                    default .
   --filename-prefix <name>               default illustration
-  --backend {fal|openrouter}             default auto-detect from .env
+  --backend {openai|fal|openrouter}             default auto-detect from .env
 
 Run with:  node scripts/generate_image.mjs <args>   (Node >= 18)
        or  bun  scripts/generate_image.mjs <args>
@@ -94,20 +96,20 @@ Run with:  node scripts/generate_image.mjs <args>   (Node >= 18)
 }
 
 const ENUMS = {
-  model: ['gemini-3-pro', 'gpt-image-2'],
+  model: ['gemini-3-pro', 'gpt-image-2', 'gpt-image-2.6-sunburst', 'gpt-image-2.6-flare'],
   numImages: [1, 2, 3, 4],
   aspectRatio: ['auto', '21:9', '16:9', '3:2', '4:3', '5:4', '1:1', '4:5', '3:4', '2:3', '9:16'],
   outputFormat: ['jpeg', 'png', 'webp'],
   resolution: ['1K', '2K', '4K'],
   safetyTolerance: ['1', '2', '3', '4', '5', '6'],
   quality: ['low', 'medium', 'high'],
-  backend: ['fal', 'openrouter'],
+  backend: ['openai', 'fal', 'openrouter'],
 };
 
 function parseArgs(args) {
   const out = {
     prompt: null,
-    model: 'gpt-image-2',
+    model: null,
     numImages: 1,
     aspectRatio: '1:1',
     outputFormat: 'png',
@@ -118,6 +120,7 @@ function parseArgs(args) {
     imageSize: null,
     imageUrls: null,
     maskUrl: null,
+    complexity: null,
     outputDir: '.',
     filenamePrefix: 'illustration',
     backend: null,
@@ -157,6 +160,8 @@ function parseArgs(args) {
       i++;
     } else if (a === '--quality') {
       out.quality = args[++i]; requireEnum('quality', out.quality, ENUMS.quality); i++;
+    } else if (a === '--complexity') {
+      out.complexity = args[++i]; requireEnum('complexity', out.complexity, ['low', 'medium', 'high']); i++;
     } else if (a === '--image-size') {
       out.imageSize = args[++i]; i++;
     } else if (a === '--image-urls') {
@@ -232,7 +237,7 @@ async function downloadOrDecode(url, filepath) {
     return false; // not a remote URL
   }
   const resp = await fetch(url);
-  if (!resp.ok) throw new Error(`download ${url} -> HTTP ${resp.status}`);
+  if (!resp.ok) throw new Error(`Image download returned HTTP ${resp.status}`);
   writeFileSync(filepath, Buffer.from(await resp.arrayBuffer()));
   return true;
 }
@@ -252,15 +257,14 @@ async function callFalSync(endpoint, apiKey, body) {
     body: JSON.stringify(body),
   });
   if (!resp.ok) {
-    const text = await resp.text();
-    die(`fal.ai returned HTTP ${resp.status}: ${text.slice(0, 800)}`);
+    die(`fal.ai returned HTTP ${resp.status}`);
   }
   return await resp.json();
 }
 
 async function generateViaFalGpt2(opts, apiKey) {
   const isEdit = Array.isArray(opts.imageUrls) && opts.imageUrls.length > 0;
-  const endpoint = isEdit ? 'openai/gpt-image-2/edit' : 'openai/gpt-image-2';
+  const endpoint = opts.model.startsWith('gpt-image-2.6-') ? `openai/gpt-image-2.6/${opts.model.endsWith('flare') ? 'flare' : 'sunburst'}/${isEdit ? 'edit' : 'text-to-image'}` : isEdit ? 'openai/gpt-image-2/edit' : 'openai/gpt-image-2';
 
   const body = {
     prompt: opts.prompt,
@@ -277,6 +281,7 @@ async function generateViaFalGpt2(opts, apiKey) {
     body.image_size = resolveGpt2ImageSize(opts.imageSize, opts.aspectRatio);
   }
 
+  if (opts.complexity) body.reasoning_effort = opts.complexity;
   const tag = `fal:${endpoint}`;
   stderr.write(`[${tag}] Sending request...\n`);
   const result = await callFalSync(endpoint, apiKey, body);
@@ -285,6 +290,7 @@ async function generateViaFalGpt2(opts, apiKey) {
   const files = [];
   const urls = [];
   const images = result.images ?? [];
+  if (!images.length) die('Provider returned no images');
   for (let i = 0; i < images.length; i++) {
     const u = images[i].url;
     const suffix = images.length > 1 ? `_${i + 1}` : '';
@@ -298,7 +304,7 @@ async function generateViaFalGpt2(opts, apiKey) {
 
   return {
     backend: 'fal',
-    model: 'gpt-image-2',
+    model: opts.model,
     endpoint,
     files,
     urls,
@@ -326,6 +332,7 @@ async function generateViaFalGemini(opts, apiKey) {
   const files = [];
   const urls = [];
   const images = result.images ?? [];
+  if (!images.length) die('Provider returned no images');
   for (let i = 0; i < images.length; i++) {
     const u = images[i].url;
     const suffix = images.length > 1 ? `_${i + 1}` : '';
@@ -347,10 +354,11 @@ async function generateViaFalGemini(opts, apiKey) {
 }
 
 // ---------------------------------------------------------------------------
-// OpenRouter (Gemini 3 Pro only)
+// OpenRouter Images API plus legacy Gemini chat image generation
 // ---------------------------------------------------------------------------
 
 async function generateViaOpenRouter(opts, apiKey) {
+  if (opts.model !== 'gemini-3-pro') return generateViaOpenRouterImages(opts, apiKey);
   const url = 'https://openrouter.ai/api/v1/chat/completions';
   let promptStr = opts.prompt;
   if (opts.numImages > 1) promptStr += ` Generate ${opts.numImages} different variations.`;
@@ -376,8 +384,7 @@ async function generateViaOpenRouter(opts, apiKey) {
     body: JSON.stringify(body),
   });
   if (!resp.ok) {
-    const text = await resp.text();
-    die(`OpenRouter HTTP ${resp.status}: ${text.slice(0, 800)}`);
+    die(`OpenRouter HTTP ${resp.status}`);
   }
   const result = await resp.json();
   const message = result.choices?.[0]?.message ?? {};
@@ -396,6 +403,7 @@ async function generateViaOpenRouter(opts, apiKey) {
     }
   }
 
+  if (!imageUrls.length) die('Provider returned no images');
   ensureDir(opts.outputDir);
   const files = [];
   const urls = [];
@@ -432,46 +440,87 @@ async function generateViaOpenRouter(opts, apiKey) {
 // main
 // ---------------------------------------------------------------------------
 
+async function generateViaOpenRouterImages(opts, apiKey) {
+  const body = { model: `openai/${opts.model}`, prompt: opts.prompt, n: opts.numImages, quality: opts.quality, output_format: opts.outputFormat, aspect_ratio: opts.aspectRatio, response_format: 'b64_json' };
+  if (opts.imageUrls) body.input_references = opts.imageUrls.map(url => ({ type: 'image_url', image_url: { url } }));
+  if (opts.complexity) body.provider = { options: { openai: { complexity: opts.complexity } } };
+  const response = await fetch('https://openrouter.ai/api/v1/images', { method: 'POST', headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' }, body: JSON.stringify(body), signal: AbortSignal.timeout(300000), redirect: 'error' });
+  if (!response.ok) die(`OpenRouter returned HTTP ${response.status}`);
+  const result = await response.json();
+  if (!result.data?.length) die('OpenRouter returned no image data');
+  ensureDir(opts.outputDir);
+  const files = [], urls = [];
+  for (const [index, item] of result.data.entries()) {
+    const file = join(opts.outputDir, `${opts.filenamePrefix}${result.data.length > 1 ? `_${index + 1}` : ''}.${opts.outputFormat}`);
+    if (item.b64_json) writeFileSync(file, Buffer.from(item.b64_json, 'base64'));
+    else if (item.url) { if (await downloadOrDecode(item.url, file)) urls.push(item.url); }
+    else die('OpenRouter returned no image data');
+    files.push(file);
+  }
+  return { backend: 'openrouter', model: opts.model, endpoint: 'images', files, urls, description: '' };
+}
+
+async function generateViaOpenAI(opts, apiKey) {
+  const isEdit = opts.imageUrls?.length > 0;
+  const endpoint = isEdit ? 'images/edits' : 'images/generations';
+  const presets = { square_hd: '1024x1024', landscape_4_3: '1536x1024', landscape_16_9: '1536x1024', portrait_4_3: '1024x1536', portrait_16_9: '1024x1536' };
+  // Use documented standard sizes; keep nonstandard geometry in the prompt.
+  const size = opts.imageSize ? (presets[opts.imageSize] ?? opts.imageSize) :
+    opts.aspectRatio === 'auto' ? 'auto' : opts.aspectRatio === '1:1' ? '1024x1024' :
+    Number(opts.aspectRatio.split(':')[0]) > Number(opts.aspectRatio.split(':')[1]) ? '1536x1024' : '1024x1536';
+  if (!['auto', '1024x1024', '1536x1024', '1024x1536'].includes(size)) {
+    die('OpenAI --image-size must be auto, 1024x1024, 1536x1024, 1024x1536, or a legacy preset');
+  }
+  const body = { model: opts.model, prompt: opts.prompt, n: opts.numImages, quality: opts.quality, size, output_format: opts.outputFormat };
+  if (opts.complexity) body.complexity = opts.complexity;
+  if (isEdit) {
+    body.images = opts.imageUrls.map(image_url => ({ image_url }));
+    if (opts.maskUrl) body.mask = { image_url: opts.maskUrl };
+  }
+  stderr.write(`[openai:${opts.model}] Sending request...\n`);
+  const response = await fetch(`https://api.openai.com/v1/${endpoint}`, {
+    method: 'POST', headers: { Authorization: `Bearer ${apiKey}`, 'Content-Type': 'application/json' },
+    body: JSON.stringify(body), signal: AbortSignal.timeout(300000), redirect: 'error',
+  });
+  if (!response.ok) die(`OpenAI returned HTTP ${response.status}; check API access, billing, and supported parameters`);
+  const result = await response.json();
+  if (!result.data?.length || result.data.some(item => typeof item.b64_json !== 'string' || !item.b64_json.length)) die('OpenAI returned no image data');
+  ensureDir(opts.outputDir);
+  const files = result.data.map((item, i) => {
+    const file = join(opts.outputDir, `${opts.filenamePrefix}${result.data.length > 1 ? `_${i + 1}` : ''}.${opts.outputFormat}`);
+    writeFileSync(file, Buffer.from(item.b64_json, 'base64'));
+    stderr.write(`[openai] Saved: ${file}\n`);
+    return file;
+  });
+  return { backend: 'openai', model: opts.model, endpoint, files, urls: [], description: '' };
+}
+
 async function main() {
   const opts = parseArgs(argv.slice(2));
   const keys = loadEnvKeys();
-  let backend = opts.backend ?? detectBackend(keys);
-
-  if (opts.model === 'gpt-image-2') {
-    if (backend === 'openrouter') {
-      if (!keys.FAL_KEY) die('--model gpt-image-2 requires FAL_KEY (not available on OpenRouter).');
-      stderr.write('[router] Note: gpt-image-2 is fal.ai-only — switching backend to fal.\n');
-      backend = 'fal';
-    } else if (backend === 'none') {
-      die('--model gpt-image-2 requires FAL_KEY in .env. Get one at https://fal.ai/dashboard/keys');
-    }
-  }
-
-  if (backend === 'none') {
-    stderr.write('ERROR: No API key found in .env file.\n');
-    stderr.write('Please add one of the following to the .env file in the skill directory:\n');
-    stderr.write('  OPENROUTER_API_KEY=your_openrouter_key   (https://openrouter.ai/keys)\n');
-    stderr.write('  FAL_KEY=your_fal_key                     (https://fal.ai/dashboard/keys)\n');
-    exit(1);
-  }
-
+  const backend = opts.backend ?? (opts.model === 'gemini-3-pro' ? (keys.FAL_KEY ? 'fal' : keys.OPENROUTER_API_KEY ? 'openrouter' : 'none') : opts.model === 'gpt-image-2' ? (keys.FAL_KEY ? 'fal' : keys.OPENAI_API_KEY ? 'openai' : 'none') : detectBackend(keys));
+  opts.model ??= 'gpt-image-2.6-sunburst';
+  const supported = { openai: ['gpt-image-2.6-sunburst', 'gpt-image-2.6-flare', 'gpt-image-2'], fal: ['gpt-image-2.6-sunburst', 'gpt-image-2.6-flare', 'gpt-image-2', 'gemini-3-pro'], openrouter: ['gpt-image-2.6-sunburst', 'gpt-image-2.6-flare', 'gemini-3-pro'] };
+  if (backend === 'none') die('No API key found. Set OPENAI_API_KEY, FAL_KEY, or OPENROUTER_API_KEY in the environment or .env');
+  if (!supported[backend]?.includes(opts.model)) die(`Model ${opts.model} is not supported by backend ${backend}; select a compatible backend explicitly`);
+  const keyName = { openai: 'OPENAI_API_KEY', fal: 'FAL_KEY', openrouter: 'OPENROUTER_API_KEY' }[backend];
+  if (!keys[keyName]) die(`Backend ${backend} requires ${keyName}`);
+  if (opts.maskUrl && !opts.imageUrls?.length) die('--mask-url requires --image-urls');
+  if (opts.imageUrls?.length > 16) die('At most 16 input images are supported');
+  if (opts.imageUrls && !opts.imageUrls.length) die('--image-urls requires at least one URL');
+  if (opts.model === 'gemini-3-pro' && (opts.imageUrls || opts.maskUrl)) die('Gemini editing is not supported by this CLI');
+  if (opts.complexity && !opts.model.startsWith('gpt-image-2.6-')) die('--complexity requires GPT Image 2.6');
+  if (backend === 'openrouter' && opts.model !== 'gemini-3-pro' && (opts.maskUrl || opts.imageSize)) die('OpenRouter GPT Image 2.6 does not expose --mask-url or --image-size; use --aspect-ratio');
   stderr.write(`[router] model=${opts.model} backend=${backend}\n`);
-
-  let result;
-  if (opts.model === 'gpt-image-2') {
-    result = await generateViaFalGpt2(opts, keys.FAL_KEY);
-  } else if (backend === 'openrouter') {
-    result = await generateViaOpenRouter(opts, keys.OPENROUTER_API_KEY);
-  } else if (backend === 'fal') {
-    result = await generateViaFalGemini(opts, keys.FAL_KEY);
-  } else {
-    die(`Unknown backend '${backend}'`);
-  }
-
+  const result = backend === 'openai' ? await generateViaOpenAI(opts, keys[keyName]) :
+    backend === 'fal' && opts.model !== 'gemini-3-pro' ? await generateViaFalGpt2(opts, keys[keyName]) :
+    backend === 'openrouter' ? await generateViaOpenRouter(opts, keys[keyName]) : await generateViaFalGemini(opts, keys[keyName]);
   stdout.write(JSON.stringify(result, null, 2) + '\n');
 }
 
 main().catch((err) => {
-  stderr.write(`ERROR: ${err.message ?? err}\n`);
+  let message = String(err.message ?? err);
+  for (const value of Object.values(loadEnvKeys())) if (value) message = message.split(value).join('[REDACTED]');
+  stderr.write(`ERROR: ${message}\n`);
   exit(1);
 });

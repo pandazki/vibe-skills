@@ -1,0 +1,4 @@
+interface:
+  display_name: "Bruh, Take Notes. · 设计走查"
+  short_description: "从用户故事、设计原语和参考出发，逐项打磨交互，以可视化证据验收"
+  default_prompt: "用 $bruh-take-notes 参考我给的材料打磨这个界面，保留项目自己的设计语言，用网页呈现前后对比。"

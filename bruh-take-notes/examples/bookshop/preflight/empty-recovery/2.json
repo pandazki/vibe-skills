@@ -1,0 +1,58 @@
+{
+  "schema": 1,
+  "entry": "empty-recovery",
+  "revision": 2,
+  "case": {
+    "id": "catalog",
+    "surface": "铅蓝书目",
+    "state": "全部书目、匹配、无匹配、清除恢复"
+  },
+  "decision": {
+    "id": "recover-search",
+    "mode": "borrow",
+    "translation": "保留蓝墨色衬线书目；只在未匹配提示旁加与原正文一致的下划线清除动作。",
+    "prediction": "用键盘清除“月亮”后，三本书同时恢复且插入点回查找框；直接输入“潮”应只剩潮汐图谱。"
+  },
+  "note": {
+    "record": {
+      "id": "recover-search",
+      "sourceId": "offline-search",
+      "claimType": "behavior",
+      "source": "离线交互样例《搜索与空结果》",
+      "locator": "free-patterns.html#search，#search-query 输入天气后，点击 #search-clear",
+      "observation": "未匹配时输入框仍显示原词；点击清除后重新列出结果，键盘焦点回到搜索框。",
+      "media": [
+        "evidence/replay-reference.png",
+        "evidence/replay-reference.webm"
+      ],
+      "excerpt": "searchQuery.focus();"
+    },
+    "files": [
+      {
+        "path": "evidence/replay-reference.png",
+        "sha256": "177ea3c48fd74b8058579849cb99c5a05cb875536b27b17c84248fb1ab82e7fe"
+      },
+      {
+        "path": "evidence/replay-reference.webm",
+        "sha256": "34c9b093ee52ccf5a7302388175083808f24eb06c5e1a12179a1326e099883ab"
+      }
+    ]
+  },
+  "referencePolicy": {
+    "mode": "fallback",
+    "sourceId": "offline-search",
+    "source": "本 skill 随附免费样例 free-patterns.html#search"
+  },
+  "beforeAlignment": "原版输入“月亮”后仅余空白和页脚，读者没有可见的恢复入口。",
+  "baseline": {
+    "path": "evidence/replay-before.png",
+    "sha256": "d405cf13ea541c44624e8e7df6cece22b8f73cca31672def2a4e19f83f15e29a"
+  },
+  "temporal": true,
+  "beforeVideo": {
+    "path": "evidence/replay-before.webm",
+    "sha256": "6ccfdf1efb28632b84d12b3a31839c8ec8270c593cfd843f7c34c68941285809"
+  },
+  "videoBeforeException": null,
+  "captureOrigin": "real-host"
+}

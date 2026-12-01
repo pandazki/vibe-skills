@@ -5,19 +5,19 @@
     "email": "onlrrr@gmail.com"
   },
   "metadata": {
-    "description": "A curated collection of Claude Code skills for vibe coding workflows",
-    "version": "1.0.0"
+    "description": "Skills for reference-led UI refinement and contextual illustration.",
+    "version": "2.0.0"
   },
   "plugins": [
     {
-      "name": "contextual-illustrator",
-      "source": "./contextual-illustrator",
-      "description": "Generate context-aware illustrations using Gemini 3 Pro Image via OpenRouter or fal.ai. Analyzes surrounding content (text, tone, purpose) to produce images that fit naturally — hero images, inline illustrations, diagrams, and more. Supports dual-backend auto-routing by API key."
+      "name": "bruh-take-notes",
+      "source": "./bruh-take-notes",
+      "description": "Audit and refine UI against real references, preserve the product’s design language, and verify changes with a visual checklist. Includes the affectUI edition."
     },
     {
-      "name": "web-explorer",
-      "source": "./web-explorer",
-      "description": "Access the internet to read, search, and research. Fetch any URL as clean LLM-friendly markdown, search the web with full content extraction, or run deep multi-step research for complex questions."
+      "name": "contextual-illustrator",
+      "source": "./contextual-illustrator",
+      "description": "Create and edit illustrations that match the surrounding content with GPT Image 2.6 Sunburst or Flare. Includes fal.ai and OpenRouter compatibility."
     }
   ]
 }

@@ -1,0 +1,32 @@
+{
+  "name": "vibe-skills",
+  "interface": {
+    "displayName": "Vibe Skills"
+  },
+  "plugins": [
+    {
+      "name": "bruh-take-notes",
+      "source": {
+        "source": "local",
+        "path": "./bruh-take-notes"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    },
+    {
+      "name": "contextual-illustrator",
+      "source": {
+        "source": "local",
+        "path": "./contextual-illustrator"
+      },
+      "policy": {
+        "installation": "AVAILABLE",
+        "authentication": "ON_INSTALL"
+      },
+      "category": "Productivity"
+    }
+  ]
+}

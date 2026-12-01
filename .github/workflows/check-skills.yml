@@ -1,0 +1,15 @@
+name: Check skills
+on: [push, pull_request]
+permissions:
+  contents: read
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check plugin catalogs
+        run: python3 tools/check_catalog.py
+      - name: Test refinement workflow
+        run: python3 -m unittest discover -s bruh-take-notes/tests
+      - name: Test image providers with local fixtures
+        run: node --test contextual-illustrator/skills/contextual-illustrator/tests/generate_image.test.mjs
