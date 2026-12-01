@@ -10,25 +10,25 @@ Then say it.
 
 ## Agent Chat · bring a webpage
 
-> **Bruh! Take notes, refine our agent chat like [this one](https://elements.ai-sdk.dev/examples/chatbot). Give me the answer first. Why is my attachment telling me it’s ready twice?!**
+> **Bruh! Take notes, give our chat [Claude’s Artifacts](https://claude.com/features/artifacts). It’s Friday. I need a handoff I can edit and send!**
 
-<picture>
+<a href="https://pandazki.im/vibe-skills/demos/agent-chat/"><picture>
   <source media="(max-width: 960px)" srcset="docs/showcase/chat-stack.webp">
-  <img src="docs/showcase/chat-wide.webp" alt="The same Relay chat before and after. Before, the reply sits in a card and the attachment repeats Ready to send. After, the two decisions lead, with a separate source disclosure and removable draft attachment.">
-</picture>
+  <img src="docs/showcase/chat-wide.webp" alt="The original Relay chat returns a paragraph. The refined chat opens the same Friday decisions in an editable handoff beside the conversation.">
+</picture></a>
 
-Two decisions, two deadlines. **Priya by Thursday at 3. Alex by Friday at 10.** Open the source without losing the answer. Remove the draft PDF without removing the source.
+The original chat tells you who owes what. The new one gives you **Friday handoff** beside the conversation. Click **Edit**, change Alex’s deadline right on the page, then download the Markdown. On a phone, tap the document in the reply and return to your draft when you’re done.
 
-**[Try the Agent Chat before and after →](https://pandazki.im/vibe-skills/demos/agent-chat/)**
+**[Try the Agent Chat before and after →](https://pandazki.im/vibe-skills/demos/agent-chat/)** · [Watch the six-second edit](https://pandazki.im/vibe-skills/showcase/edit-a-handoff.mp4)
 
 ## Dashboard · bring nothing
 
 > **Bruh! Take notes, use affectUI to refine this dashboard. Eight runs failed. Why am I scrolling past a donut to find out what needs me?!**
 
-<picture>
+<a href="https://pandazki.im/vibe-skills/demos/dashboard/"><picture>
   <source media="(max-width: 960px)" srcset="docs/showcase/dashboard-stack.webp">
   <img src="docs/showcase/dashboard-wide.webp" alt="The same dashboard before and after. Four KPI cards and a donut used to push incidents below the charts. After refinement the two incidents and their actions appear above the trend.">
-</picture>
+</picture></a>
 
 **Payments sync accounts for five failures. Search indexing accounts for three.** Resolve one and watch the open count drop. The agent found its own reference in affectUI’s free catalog. [See the Decision Inbox it borrowed from](https://www.affectui.com/components/decision-inbox).
 
