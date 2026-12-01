@@ -6,20 +6,18 @@ Install in your project for Codex and Claude Code:
 npx skills add pandazki/vibe-skills -a codex claude-code -y
 ```
 
-Then say it.
-
 ## Agent Chat · bring a webpage
 
-> **Bruh! Take notes, give our chat [Claude’s Artifacts](https://claude.com/features/artifacts). It’s Friday. I need a handoff I can edit and send!**
+> **Bruh! Take notes, look at [Claude’s Artifacts](https://claude.com/features/artifacts). Who owes me a decision before Friday? Show me right here. I’ll open the handoff when I need it!**
 
 <a href="https://pandazki.im/vibe-skills/demos/agent-chat/"><picture>
   <source media="(max-width: 960px)" srcset="docs/showcase/chat-stack.webp">
-  <img src="docs/showcase/chat-wide.webp" alt="The original Relay chat returns a paragraph. The refined chat opens the same Friday decisions in an editable handoff beside the conversation.">
+  <img src="docs/showcase/chat-wide.webp" alt="Same Friday chat and same decisions. The original has a bulleted reply in a message card. The refined reply lines up Thursday and Friday with the decisions and owners. The handoff opens on demand.">
 </picture></a>
 
-The original chat tells you who owes what. The new one gives you **Friday handoff** beside the conversation. Click **Edit**, change Alex’s deadline right on the page, then download the Markdown. On a phone, tap the document in the reply and return to your draft when you’re done.
+Same question, same two decisions. **Thu 3 PM · Priya. Fri 10 AM · Alex.** Read both straight from the reply on your phone. Need to change the handoff? Open the document, edit the deadline on the page, and download it. Your draft is still there when you return.
 
-**[Try the Agent Chat before and after →](https://pandazki.im/vibe-skills/demos/agent-chat/)** · [Watch the six-second edit](https://pandazki.im/vibe-skills/showcase/edit-a-handoff.mp4)
+**[Drag to compare Agent Chat →](https://pandazki.im/vibe-skills/demos/agent-chat/)** · [Watch the handoff edit](https://pandazki.im/vibe-skills/showcase/edit-a-handoff.mp4)
 
 ## Dashboard · bring nothing
 
@@ -27,14 +25,14 @@ The original chat tells you who owes what. The new one gives you **Friday handof
 
 <a href="https://pandazki.im/vibe-skills/demos/dashboard/"><picture>
   <source media="(max-width: 960px)" srcset="docs/showcase/dashboard-stack.webp">
-  <img src="docs/showcase/dashboard-wide.webp" alt="The same dashboard before and after. Four KPI cards and a donut used to push incidents below the charts. After refinement the two incidents and their actions appear above the trend.">
+  <img src="docs/showcase/dashboard-wide.webp" alt="The same dashboard before and after. Before, four metrics and a donut push the incidents below the charts. After, five of the eight failures point to Payments sync beside Mina’s open incident.">
 </picture></a>
 
-**Payments sync accounts for five failures. Search indexing accounts for three.** Resolve one and watch the open count drop. The agent found its own reference in affectUI’s free catalog. [See the Decision Inbox it borrowed from](https://www.affectui.com/components/decision-inbox).
+**Payments sync accounts for five failures. Search indexing accounts for three.** Resolve Payments sync. The queue moves to Search indexing, and the report still counts all eight failures. The agent found its own reference in affectUI’s free catalog. [See the Decision Inbox it borrowed from](https://www.affectui.com/components/decision-inbox).
 
-**[Try the Dashboard before and after →](https://pandazki.im/vibe-skills/demos/dashboard/)**
+**[Drag to compare Dashboard →](https://pandazki.im/vibe-skills/demos/dashboard/)**
 
-Both demos use ordinary agent-built starting pages and the same fixture data before and after. You can play with them in your browser without an account.
+Drag the divider to reveal the same part of each page. Choose **Before** or **After** to use it. GPT-6.2 Sol built the starting pages. GPT-6.2 Astra refined them against the references. Both versions use the same sample data.
 
 ## Try it on your own app
 
