@@ -1,0 +1,13 @@
+{
+  "schema": 1,
+  "controls": [
+    {
+      "locator": "#filter",
+      "kind": "text",
+      "tag": "input",
+      "appearance": "auto",
+      "borderStyle": "solid",
+      "resize": "none"
+    }
+  ]
+}

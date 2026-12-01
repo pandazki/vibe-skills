@@ -159,6 +159,7 @@ class AffectUIVariantTests(unittest.TestCase):
                 self.args.command, self.args.entries = "brief", [draft["id"]]
                 self.assertEqual(affectui.run(self.args), 0)
                 accepted["revision"] = accepted["acceptance"]["revision"] = draft["revision"]
+                data["controlSurfaces"][0]["revisions"][accepted["id"]] = draft["revision"]
                 data["entries"][0] = accepted
                 path.write_text(json.dumps(data))
                 self.args.command = "finish"

@@ -6,13 +6,14 @@
 
 ## 实施前记录和预检
 
-1. 目标条目使用 `open`，登记唯一的 `id` 和当前 `revision`。实际打开目标宿主，保存 `before` 截图，填写 `captureOrigin: "real-host"`。新设计截修改前的接入点或空宿主，在 `alignment.before` 写下现场观察和取舍。涉及动作或时序时设 `temporal: true`，补 `videoBefore`。确有录像限制时填写 `videoBeforeException` 并保留实拍截图。
+1. 先从这个用户故事登记[要进入的宿主与状态](control-states.md)，包含点开以后才出现的输入和选项。目标条目使用 `open`，登记唯一的 `id` 和当前 `revision`。实际打开目标宿主，保存 `before` 截图，填写 `captureOrigin: "real-host"`。新设计截修改前的接入点或空宿主，在 `alignment.before` 写下现场观察和取舍。涉及动作或时序时设 `temporal: true`，补 `videoBefore`。确有录像限制时填写 `videoBeforeException` 并保留实拍截图。
 2. 将可以复用的来源记录到主表顶层 `takeNotes`。每条填写 `id`、`source`、`locator` 和 `observation`，改动条目引用的笔记还须填写 `sourceId`。`locator` 指到版本、节点、时间点、标题或代码位置。`observation` 描述打开参考后看到的机制。用 `media` 保存本地截图或录像。写下参考的焦点、时序等行为时，设 `claimType: "behavior"`，附录像或带定位的文档、代码原文 `excerpt`。外观观察可用 `appearance`。`claimType` 描述参考，条目上的 `temporal` 描述本次改动。若随台账保存原始文件，用 `sourceFile` 记录相对路径，脚本也会检查摘录是否出现在文件中。
 3. 在当前条目填 `takeNote.id` 引用笔记。用 `translation` 写清楚本宿主准备怎么改及取舍，用 `prediction` 写出改后要重做的动作和应该看到的具体结果。`mode` 默认为 `borrow`，按项目原语转用有用的机制。用户授权按指定参考还原时，可用 `recreate`，并在 `translation` 里写明要对齐的对象、状态和属性。
 4. 在改代码或分派实现前运行 `python3 scripts/ledger.py brief /path/to/audit --entry ENTRY-ID`。成功后，检查 `preflight/ENTRY-ID/REVISION.json` 已生成，把它和主表及证据一同交接。另一个条目即使引用同一条笔记，也要在自己的修订中预检。不同清单项共用笔记时，逐个写本宿主的做法和预测。
 
 ```json
 {
+  "controlPlan": [{"host": "桌面浏览器", "entry": "书目无匹配与清除恢复", "cases": ["catalog"]}],
   "referencePolicy": {
     "mode": "fallback",
     "sources": {"offline-patterns": "交互参考集 free-patterns.html"}

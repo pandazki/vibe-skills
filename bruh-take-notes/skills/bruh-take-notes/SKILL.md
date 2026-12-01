@@ -24,6 +24,6 @@ description: Audit, refine or redesign an interface from user journeys and concr
 
 ## 收回来，看成品
 
-协调者重开同一参考，看改前、改后和相邻界面，亲手走通任务。功能通了，视觉有没有跳？这一处漂亮，放回整套产品还对吗？证据缺哪一幕就记哪一幕。[视觉验收](references/visual-review.md)
+协调者重开同一参考，看改前、改后和相邻界面，亲手走改前的同一个任务，再验新增能力。点进输入框、打开选项、改值再退回。哪个瞬间露出了另一套设计语言？[清点控件并验状态](references/control-states.md)。功能通了，视觉有没有跳？这一处漂亮，放回整套产品还对吗？证据缺哪一幕就记哪一幕。[视觉验收](references/visual-review.md)
 
 首轮盘点就交[走查网页](references/ledger.md)。大任务把进度写回主表，用 `next <走查目录> --limit 12` 接续。整合后走完主要用户故事，核对全量清单再终验。

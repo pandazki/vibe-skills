@@ -136,5 +136,52 @@
       ],
       "excerpt": "searchQuery.focus();"
     }
+  ],
+  "controlSurfaces": [
+    {
+      "host": "Chromium 760 × 590",
+      "entry": "打开书目并输入未收录的书名",
+      "cases": [
+        "catalog"
+      ],
+      "method": "dom",
+      "inventory": "evidence/filter-controls.json",
+      "groups": [
+        {
+          "controls": [
+            "#filter"
+          ],
+          "primitive": "铅蓝书目的行内输入与查找参考的恢复焦点",
+          "states": {
+            "rest": {
+              "image": "evidence/filter-rest.png",
+              "observed": "输入框沿用铅蓝细线与纸底。"
+            },
+            "focus": {
+              "image": "evidence/filter-focus.png",
+              "observed": "Tab 到达时出现向外留白的铅蓝焦点线。"
+            },
+            "editing": {
+              "image": "evidence/filter-editing.png",
+              "observed": "查找月亮后焦点仍在原框，未匹配状态下方有清除入口。"
+            }
+          },
+          "result": "passed"
+        }
+      ],
+      "revisions": {
+        "empty-recovery": 2,
+        "bookshop-language": 1
+      }
+    }
+  ],
+  "controlPlan": [
+    {
+      "host": "Chromium 760 × 590",
+      "entry": "打开书目并输入未收录的书名",
+      "cases": [
+        "catalog"
+      ]
+    }
   ]
 }

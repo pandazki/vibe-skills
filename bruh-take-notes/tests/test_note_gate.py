@@ -80,6 +80,16 @@ class NoteGateTests(unittest.TestCase):
         self.assertTrue(prepare_note(self.ledger, "search"))
         self.assertFalse((self.receipt.parent / "2.json").exists())
 
+    def test_preflight_locks_reachable_control_contexts_for_its_own_case(self):
+        self.data["controlProtocol"] = 1
+        self.assertIn("controlPlan", " ".join(prepare_note(self.ledger, "search")))
+        context = dict(host="Phone", entry="Catalog search", cases=["catalog"])
+        self.data["controlPlan"] = [context]
+        self.assertEqual(prepare_note(self.ledger, "search"), [])
+        self.accepted()
+        self.data["controlPlan"].append(dict(host="Desktop", entry="Edit search", cases=["catalog"]))
+        self.assertIn("回执与当前", " ".join(note_issues(self.ledger, finishing=True)))
+
     def test_preflight_rejects_link_only_draft_and_invalid_baseline(self):
         del self.note["media"]
         self.note["excerpt"] = "https://example.test/search"

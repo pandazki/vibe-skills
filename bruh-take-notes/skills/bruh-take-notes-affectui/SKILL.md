@@ -25,7 +25,7 @@ python3 scripts/affectui.py pick files
 
 Bruh，人家这一下为什么顺？把组件名字拿掉，你还能讲清用户刚才看见了什么、接下来能做什么吗？在 `takeNotes` 记原件定位；每个宿主另写借法与预测。登记 `referencePolicy.mode = "supplied"`、`sources[slug] = 官方条目网址`，笔记用相同的 `sourceId` 和 `source`。[笔记字段](../bruh-take-notes/references/take-note.md)
 
-[主流程](../bruh-take-notes/SKILL.md)负责建账、网页、分派和实拍。派工与终验走本目录的入口，核对官方来源、权限和本次修订的证据。保留项也记下对应原件。
+[主流程](../bruh-take-notes/SKILL.md)负责建账、网页、分派和实拍。派工与终验走本目录的入口，核对官方来源、权限和本次修订的证据。输入或选项打开后，再对着原件看焦点与退出位置。[控件场景与实拍对账](../bruh-take-notes/references/control-states.md)。保留项也记下对应原件。
 
 ```sh
 python3 scripts/affectui.py brief /path/to/audit entry-1 entry-2

@@ -250,6 +250,9 @@ def preflight_snapshot(evidence_pass, row):
     if len(cases) != 1:
         raise ValueError("case 须指向唯一的清单项")
     target = {field: claim(cases[0].get(field), f"case.{field}") for field in ("id", "surface", "state")}
+    if evidence_pass.ledger.data.get("controlProtocol") == 1:
+        from ledger_controls import planned_contexts
+        target["controlContexts"] = planned_contexts(evidence_pass.ledger.data, case)
     return {"schema": 1, "entry": row["id"], "revision": row["revision"], "case": target,
             "decision": decision, "note": note, "referencePolicy": policy,
             "beforeAlignment": before, "baseline": baseline,
