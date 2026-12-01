@@ -3,7 +3,7 @@ window.reviewNotes = {
   featured: [
     {
       id: "composer",
-      title: "Remove the repeated “Ready to send”",
+      title: "Keep the filename, drop the repeated status",
       before: {
         src: "review-media/composer-before.webp",
         width: 780,
@@ -11,11 +11,8 @@ window.reviewNotes = {
         alt: "A message draft, the Rollout checklist PDF card, and the Attach and Send buttons occupy three rows. Ready to send appears twice.",
         caption: "The queued PDF gets a card of its own. “Ready to send” appears on the card and below the composer.",
         markup: {
-          label: "Why say ready twice?",
-          strokes: [
-            { kind: "underline", from: [19, 56.5], to: [37.7, 56.5] },
-            { kind: "underline", from: [3.8, 96.8], to: [22.6, 96.8] }
-          ]
+          label: "One file, two status labels",
+          strokes: [{ kind: "underline", from: [18.97, 49.28], to: [52.05, 49.28] }]
         }
       },
       after: {
@@ -25,8 +22,8 @@ window.reviewNotes = {
         alt: "A removable Rollout checklist PDF chip appears above one row containing the paperclip, the same message draft and the Send arrow.",
         caption: "The filename stays visible above a single row for attaching, typing and sending.",
         markup: {
-          label: "Keep just the filename",
-          strokes: [{ kind: "underline", from: [15.9, 37.2], to: [44, 37.2] }]
+          label: "One file, one chip",
+          strokes: [{ kind: "underline", from: [15.9, 35.84], to: [43.97, 35.84] }]
         }
       },
       strategy: "The file chip shows what will go out. Put Attach, the draft and Send on one line to free up space for the conversation."
