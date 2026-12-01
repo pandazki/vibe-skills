@@ -663,9 +663,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.  -->
 
     let openSource;
     function dismissSource() {
-      if (!openSource) return;
-      openSource.querySelector(".citation").hidePopover();
-      openSource.open = false;
+      const source = openSource || thread.querySelector("details.source[open]");
+      if (!source) return;
+      const citation = source.querySelector(".citation");
+      if (citation.matches(":popover-open")) citation.hidePopover();
+      source.open = false;
       openSource = undefined;
     }
 
@@ -692,7 +694,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.  -->
       details.addEventListener("toggle", () => {
         if (!details.isConnected) return;
         if (details.open) {
-          if (openSource !== details) dismissSource();
+          if (openSource && openSource !== details) dismissSource();
           openSource = details;
           citation.showPopover();
           positionSource(details);
@@ -990,8 +992,9 @@ OTHER DEALINGS IN THE FONT SOFTWARE.  -->
 
     document.addEventListener("keydown", event => {
       if (event.isComposing) return;
-      if (event.key === "Escape" && openSource) {
-        const trigger = openSource.querySelector("summary");
+      const expandedSource = openSource || thread.querySelector("details.source[open]");
+      if (event.key === "Escape" && expandedSource) {
+        const trigger = expandedSource.querySelector("summary");
         dismissSource();
         trigger.focus();
         event.preventDefault();
