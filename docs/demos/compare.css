@@ -1,0 +1,15 @@
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; }
+body { min-height: 0; height: 100dvh; display: flex; flex-direction: column; background: #fff; color: #24232b; font: 500 14px/1.35 system-ui, sans-serif; }
+header { flex: none; display: flex; gap: 20px; align-items: center; flex-wrap: wrap; padding: 8px 20px; border-bottom: 1px solid #dedee5; }
+h1 { font-size: 15px; margin: 0; }
+nav { display: inline-flex; background: #f1f0f4; border-radius: 7px; padding: 3px; }
+nav a { padding: 5px 13px; border-radius: 5px; }
+a { color: inherit; text-decoration: none; }
+a:hover { text-decoration: underline; }
+a:focus-visible { outline: 2px solid #5845b9; outline-offset: 2px; }
+nav a[aria-current] { background: #fff; box-shadow: 0 1px 3px #12122325; font-weight: 700; }
+.links { margin-left: auto; display: flex; align-items: center; gap: 15px; color: #555162; }
+iframe { width: 100%; border: 0; flex: 1 1 auto; min-height: 0; }
+[hidden] { display: none !important; }
+@media (max-width: 540px) { header { padding: 7px 10px; gap: 8px; } nav a { padding: 5px 9px; } h1 { font-size: 13px; } .links { font-size: 12px; gap: 10px; } }

@@ -1,0 +1,546 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Dashboard · Relay</title>
+<link rel="icon" href="data:,">
+<style>
+  :root {
+    color-scheme: light;
+    font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    color: #222238;
+    background: #f7f8fc;
+    font-synthesis: none;
+    --muted: #5e6177;
+    --border: #e8e9f1;
+    --purple: #634ed8;
+    --error: #c94e72;
+  }
+
+  * { box-sizing: border-box; }
+  body { margin: 0; }
+  button, select { font: inherit; }
+  a, button, select, summary { -webkit-tap-highlight-color: transparent; }
+  a { color: inherit; text-decoration: none; }
+  button, select, summary { cursor: pointer; }
+  :focus-visible { outline: 2px solid var(--purple); outline-offset: 3px; }
+  h1, h2, p { margin: 0; }
+  button:focus-visible { position: relative; z-index: 1; }
+  [hidden] { display: none !important; }
+
+  .shell { display: grid; grid-template-columns: 210px minmax(0, 1fr); min-height: 100vh; }
+  .sidebar { background: #fff; border-right: 1px solid var(--border); padding: 22px 14px; }
+  .brand { display: inline-flex; align-items: center; gap: 10px; margin: 0 8px 43px; font-size: 21px; font-weight: 750; letter-spacing: -.6px; }
+  .brand-mark { display: grid; place-items: center; width: 34px; height: 34px; color: white; border-radius: 10px; background: linear-gradient(145deg, #8866ed, #5d4cd8); }
+  .brand-mark::before { content: ""; width: 14px; height: 14px; background: currentColor; clip-path: polygon(0 0, 64% 0, 100% 42%, 60% 42%, 37% 17%, 0 17%, 0 83%, 40% 83%, 40% 61%, 100% 61%, 65% 100%, 0 100%); transform: rotate(-12deg); }
+  .nav { display: grid; gap: 4px; }
+  .nav a { display: flex; align-items: center; gap: 10px; border-radius: 8px; min-height: 40px; padding: 8px 12px; font-size: 13px; font-weight: 600; color: #565670; }
+  .nav a:hover { background: #f7f6fc; }
+  .nav a[aria-current="location"] { background: #efebff; color: #5841be; }
+  .nav-icon { display: inline-grid; place-items: center; width: 17px; height: 17px; flex: 0 0 17px; font-size: 16px; line-height: 1; }
+  .nav-icon-grid::before { content: ""; width: 12px; height: 12px; background: currentColor; clip-path: polygon(0 0, 42% 0, 42% 42%, 0 42%, 0 0, 58% 0, 100% 0, 100% 42%, 58% 42%, 58% 0, 58% 58%, 100% 58%, 100% 100%, 58% 100%, 58% 58%, 0 58%, 42% 58%, 42% 100%, 0 100%, 0 58%); }
+  .topbar { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 65px; padding: 12px 30px; background: white; border-bottom: 1px solid var(--border); }
+  .breadcrumb { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; font-size: 13px; color: var(--muted); }
+  .breadcrumb strong { color: #33334c; font-weight: 600; }
+  .profile { display: flex; align-items: center; gap: 9px; color: #3d3c57; font-size: 13px; font-weight: 650; }
+  .avatar { display: grid; place-items: center; width: 30px; height: 30px; flex-shrink: 0; border-radius: 50%; background: #ebe5ff; color: #5538b1; font-size: 11px; }
+  .dashboard { max-width: 1440px; padding: 26px 30px 30px; margin: 0 auto; }
+  .page-heading { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 24px; }
+  h1 { font-size: 31px; line-height: 1.22; font-weight: 740; letter-spacing: -.8px; }
+  .page-heading p, .panel-heading p { margin-top: 5px; color: var(--muted); font-size: 13px; line-height: 1.4; }
+  .range { color: #343349; background: white; border: 1px solid #dfe0ec; border-radius: 8px; padding: 9px 10px 9px 12px; min-height: 38px; min-width: 126px; font-size: 13px; font-weight: 600; }
+  .metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 15px; margin-bottom: 21px; }
+  .metric { position: relative; display: grid; align-content: center; gap: 4px; min-height: 111px; border: 1px solid var(--metric-border); border-radius: 12px; padding: 14px 15px; background: var(--metric-bg); }
+  .metric-title { padding-right: 24px; color: var(--metric-text); font-size: 13px; font-weight: 650; line-height: 1.3; }
+  .metric output { color: #25233d; font-size: 28px; line-height: 1.15; font-weight: 740; letter-spacing: -.65px; }
+  .metric-note { color: var(--metric-text); font-size: 11px; line-height: 1.3; }
+  .metric-icon { position: absolute; top: 14px; right: 13px; display: grid; place-items: center; width: 29px; height: 29px; border-radius: 8px; color: var(--metric-text); background: var(--icon-bg); font-size: 16px; font-weight: 700; line-height: 1; }
+  .metric-runs { --metric-bg: #f0ecff; --metric-border: #e5dcff; --metric-text: #5742a7; --icon-bg: #e1d8ff; }
+  .metric-success { --metric-bg: #eaf8f2; --metric-border: #d5eee2; --metric-text: #226248; --icon-bg: #d4f1e3; }
+  .metric-failures { --metric-bg: #fff0f4; --metric-border: #f7dfe7; --metric-text: #933753; --icon-bg: #ffdce7; }
+  .metric-incidents { --metric-bg: #fff4e9; --metric-border: #f7e6d1; --metric-text: #8a4c1b; --icon-bg: #ffe5ca; }
+
+  .charts { display: grid; grid-template-columns: minmax(0, 1.65fr) minmax(0, 1fr); gap: 17px; align-items: start; margin-bottom: 21px; }
+  .panel { min-width: 0; border: 1px solid var(--border); border-radius: 12px; background: white; box-shadow: 0 2px 5px #29276406; }
+  .panel-heading { display: flex; justify-content: space-between; align-items: start; gap: 10px; padding: 16px 17px 0; }
+  h2 { font-size: 16px; font-weight: 720; line-height: 1.3; }
+  .chart-area { padding: 10px 16px 9px; }
+  canvas { display: block; width: 100%; height: 167px; }
+  .series { margin: 0 17px 12px; color: #5140a5; font-size: 12px; }
+  .series summary { width: fit-content; }
+  .series ol { display: grid; grid-template-columns: repeat(auto-fit, minmax(104px, 1fr)); gap: 6px 14px; padding: 0; margin-bottom: 2px; color: var(--muted); list-style: none; }
+  .series li { display: flex; justify-content: space-between; gap: 8px; }
+  .outcomes { min-height: 275px; }
+  .donut {
+    display: grid; place-items: center; width: 141px; height: 141px; margin: 14px auto 12px; border-radius: 50%;
+    background: conic-gradient(var(--purple) 0 var(--success-angle, 96.8%), var(--error) 0 100%);
+  }
+  .donut-center { display: grid; align-content: center; justify-items: center; gap: 2px; width: 111px; height: 111px; background: white; border-radius: 50%; color: var(--muted); font-size: 11px; }
+  .donut-center strong { color: #292641; font-size: 23px; letter-spacing: -.55px; }
+  .legend { display: flex; justify-content: center; flex-wrap: wrap; gap: 7px 15px; padding: 0 14px 12px; color: var(--muted); font-size: 12px; }
+  .legend-item { display: flex; align-items: center; gap: 5px; }
+  .legend-item::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--purple); }
+  .legend-item-error::before { background: var(--error); }
+  .legend strong { color: #35344d; }
+
+  .incidents .panel-heading { padding-bottom: 12px; }
+  .incident-table { margin: 0; padding: 0; list-style: none; }
+  .incident-grid { display: grid; grid-template-columns: minmax(143px, 1.55fr) minmax(100px, .95fr) minmax(56px, .65fr) minmax(112px, .9fr) auto; align-items: center; gap: 10px; padding: 0 17px; }
+  .incident-columns { min-height: 31px; background: #f9f9fd; border-block: 1px solid #eeeef5; color: var(--muted); font-size: 11px; font-weight: 650; }
+  .incident-columns > :last-child { width: 46px; }
+  .incident-row { min-height: 45px; color: var(--muted); font-size: 13px; list-style: none; }
+  .incident-row + .incident-row { border-top: 1px solid #efeff5; }
+  .incident-name { color: #33334b; font-weight: 670; }
+  .owner-label { display: none; }
+  .status-label { justify-self: start; border-radius: 999px; padding: 3px 8px; color: #8d511c; background: #fff0df; font-size: 11px; font-weight: 650; line-height: 1.45; }
+  .status-label[data-status="acknowledged"] { color: #5741b2; background: #efebff; }
+  .status-label[data-status="resolved"] { color: #236346; background: #e7f5ed; }
+  .button { min-height: 32px; border: 1px solid #dedfeb; border-radius: 7px; padding: 5px 10px; color: #494464; background: white; font-size: 13px; font-weight: 620; }
+  .button:hover { background: #f6f3ff; border-color: #dcd2fa; }
+  .view { justify-self: end; min-height: 28px; padding: 3px 9px; font-size: 12px; }
+  section[id] { scroll-margin-top: 12px; }
+
+  dialog { width: min(460px, calc(100vw - 28px)); max-height: calc(100vh - 28px); border: 1px solid var(--border); border-radius: 15px; padding: 0; color: inherit; background: white; box-shadow: 0 20px 70px #201b4140; }
+  dialog::backdrop { background: #231e3d55; }
+  .dialog-body { padding: 22px; }
+  .dialog-heading { display: flex; align-items: start; justify-content: space-between; gap: 12px; }
+  .dialog-heading h2 { font-size: 21px; }
+  .close { min-width: 32px; font-size: 18px; line-height: 1; }
+  .description { margin: 10px 0 16px; color: var(--muted); font-size: 14px; line-height: 1.45; }
+  .incident-details { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; padding: 14px; margin: 0; background: #f8f8fd; border-radius: 8px; }
+  .incident-details dt, .history-title { color: var(--muted); font-size: 12px; font-weight: 650; }
+  .incident-details dd { margin: 5px 0 0; font-size: 13px; }
+  .history-title { margin: 16px 0 6px; }
+  .history { display: grid; gap: 5px; margin: 0; padding-left: 19px; color: var(--muted); font-size: 13px; line-height: 1.45; }
+  .dialog-actions { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 17px; }
+  .primary { color: white; background: var(--purple); border-color: var(--purple); }
+  .primary:hover { background: #5240b6; border-color: #5240b6; }
+  .sr-only { position: absolute; overflow: hidden; width: 1px; height: 1px; margin: -1px; padding: 0; clip-path: inset(50%); white-space: nowrap; }
+
+  @media (max-width: 1000px) {
+    .shell { grid-template-columns: 170px minmax(0, 1fr); }
+    .topbar, .dashboard { padding-inline: 20px; }
+    .metric { padding-inline: 12px; }
+    .metric-icon { right: 10px; top: 12px; width: 25px; height: 25px; }
+  }
+  @media (max-width: 790px) {
+    .shell { display: block; }
+    .sidebar { display: flex; align-items: center; justify-content: space-between; gap: 8px; border-right: none; border-bottom: 1px solid var(--border); padding: 10px 15px; }
+    .brand { margin: 0; }
+    .nav { display: flex; flex-wrap: wrap; justify-content: end; }
+    .nav a { min-height: 34px; padding: 6px 9px; }
+    .topbar { min-height: 46px; padding-block: 7px; }
+  }
+  @media (max-width: 600px) {
+    .topbar, .dashboard { padding-inline: 13px; }
+    .dashboard { padding-top: 19px; }
+    .page-heading { align-items: start; margin-bottom: 17px; }
+    h1 { font-size: 25px; }
+    .page-heading p { font-size: 12px; }
+    .range { min-width: 106px; padding-left: 6px; }
+    .metrics { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 9px; margin-bottom: 15px; }
+    .metric { min-height: 93px; }
+    .metric output { font-size: 25px; }
+    .metric-icon { top: 12px; }
+    .charts { grid-template-columns: minmax(0, 1fr); gap: 12px; margin-bottom: 15px; }
+    .outcomes { min-height: 255px; }
+    .incident-columns { display: none; }
+    .incident-grid { grid-template-columns: minmax(0, 1fr) auto; gap: 6px 8px; padding: 11px 14px; }
+    .incident-row { border-top: 1px solid #efeff5; }
+    .incident-name { grid-row: 1; }
+    .incident-impact { grid-row: 2; }
+    .incident-owner { grid-row: 3; }
+    .incident-state { grid-row: 1; grid-column: 2; justify-self: end; }
+    .owner-label { display: inline; }
+    .view { grid-row: 3; grid-column: 2; }
+  }
+  @media (max-width: 400px) {
+    .nav-icon { display: none; }
+    .sidebar { padding-inline: 10px; }
+    .nav { gap: 1px; }
+    .nav a { padding-inline: 5px; font-size: 12px; }
+    .brand { gap: 6px; font-size: 18px; }
+    .brand-mark { width: 28px; height: 28px; }
+    .profile-name { display: none; }
+  }
+</style>
+</head>
+<body>
+<div class="shell">
+  <aside class="sidebar">
+    <a class="brand" href="#overview"><span class="brand-mark" aria-hidden="true"></span>Relay</a>
+    <nav class="nav" aria-label="Dashboard">
+      <a href="#overview" aria-current="location"><span class="nav-icon nav-icon-grid" aria-hidden="true"></span>Overview</a>
+      <a href="#run-activity"><span class="nav-icon" aria-hidden="true">↗</span>Run activity</a>
+      <a href="#incidents"><span class="nav-icon" aria-hidden="true">◇</span>Incidents</a>
+    </nav>
+  </aside>
+  <div>
+    <header class="topbar">
+      <div class="breadcrumb"><span>Operations workspace</span><span aria-hidden="true">/</span><strong>Dashboard</strong></div>
+      <div class="profile"><span class="avatar" aria-hidden="true">JL</span><span class="profile-name">Jordan Lee</span></div>
+    </header>
+
+    <main class="dashboard" id="overview">
+      <header class="page-heading">
+        <div>
+          <h1>Operations dashboard</h1>
+          <p>Monitor workflow runs and incidents.</p>
+        </div>
+        <label class="sr-only" for="range">Date range</label>
+        <select class="range" id="range">
+          <option value="7" selected>Last 7 days</option>
+          <option value="30">Last 30 days</option>
+        </select>
+      </header>
+
+      <div class="metrics" aria-label="Workflow metrics">
+        <div class="metric metric-runs">
+          <span class="metric-title" id="total-label">Total runs</span>
+          <span class="metric-icon" aria-hidden="true">↗</span>
+          <output id="total" aria-labelledby="total-label">248</output>
+          <span class="metric-note">All workflow attempts</span>
+        </div>
+        <div class="metric metric-success">
+          <span class="metric-title" id="successful-label">Success rate</span>
+          <span class="metric-icon" aria-hidden="true">✓</span>
+          <output id="success" aria-labelledby="successful-label">96.8%</output>
+          <span class="metric-note">Completed successfully</span>
+        </div>
+        <div class="metric metric-failures">
+          <span class="metric-title" id="failed-label">Failed runs</span>
+          <span class="metric-icon" aria-hidden="true">×</span>
+          <output id="failed" aria-labelledby="failed-label">8</output>
+          <span class="metric-note">Runs with errors</span>
+        </div>
+        <div class="metric metric-incidents">
+          <span class="metric-title" id="open-label">Open incidents</span>
+          <span class="metric-icon" aria-hidden="true">!</span>
+          <output id="open" aria-labelledby="open-label">2</output>
+          <span class="metric-note">Awaiting resolution</span>
+        </div>
+      </div>
+
+      <section class="charts" id="run-activity" aria-label="Run activity">
+        <article class="panel">
+          <header class="panel-heading">
+            <div>
+              <h2>Runs over time</h2>
+              <p id="chart-range">Daily runs · Nov 24–30, 2026</p>
+            </div>
+          </header>
+          <div class="chart-area"><canvas id="trend" role="img" aria-label="Daily workflow runs"></canvas></div>
+          <details class="series">
+            <summary>View daily totals</summary>
+            <ol id="daily-totals"></ol>
+          </details>
+        </article>
+
+        <article class="panel outcomes">
+          <header class="panel-heading">
+            <div>
+              <h2>Run outcomes</h2>
+              <p>Successful and failed runs</p>
+            </div>
+          </header>
+          <div class="donut" id="donut">
+            <div class="donut-center">
+              <strong id="donut-value">96.8%</strong>
+              <span>Success rate</span>
+            </div>
+          </div>
+          <div class="legend">
+            <span class="legend-item">Successful <strong id="legend-success">240</strong></span>
+            <span class="legend-item legend-item-error">Failed <strong id="legend-failed">8</strong></span>
+          </div>
+        </article>
+      </section>
+
+      <section class="panel incidents" id="incidents" aria-labelledby="incidents-title">
+        <header class="panel-heading">
+          <div>
+            <h2 id="incidents-title">Recent incidents</h2>
+            <p id="incident-range">Incidents reported Nov 24–30, 2026</p>
+          </div>
+        </header>
+        <div class="incident-columns incident-grid" aria-hidden="true">
+          <span>Incident</span><span>Impact</span><span>Owner</span><span>Status</span><span></span>
+        </div>
+        <ul class="incident-table" id="incident-list">
+          <li class="incident-row incident-grid" data-incident="payments-sync">
+            <span class="incident-name">Payments sync</span>
+            <span class="incident-impact"><span class="impact-count">5</span> affected runs</span>
+            <span class="incident-owner"><span class="owner-label">Owner </span><span class="owner-name">Mina</span></span>
+            <span class="status-label incident-state" data-status="open">Open</span>
+            <button class="button view" type="button" aria-label="View Payments sync">View</button>
+          </li>
+          <li class="incident-row incident-grid" data-incident="search-indexing">
+            <span class="incident-name">Search indexing</span>
+            <span class="incident-impact"><span class="impact-count">3</span> affected runs</span>
+            <span class="incident-owner"><span class="owner-label">Owner </span><span class="owner-name">Theo</span></span>
+            <span class="status-label incident-state" data-status="open">Open</span>
+            <button class="button view" type="button" aria-label="View Search indexing">View</button>
+          </li>
+        </ul>
+      </section>
+    </main>
+  </div>
+</div>
+
+<dialog id="incident-dialog" aria-labelledby="detail-name">
+  <div class="dialog-body">
+    <header class="dialog-heading">
+      <h2 id="detail-name" tabindex="-1"></h2>
+      <form method="dialog"><button class="button close" aria-label="Close incident" value="close">×</button></form>
+    </header>
+    <p class="description" id="detail-description"></p>
+    <dl class="incident-details">
+      <div><dt>Owner</dt><dd id="detail-owner"></dd></div>
+      <div><dt>Affected runs</dt><dd id="detail-impact"></dd></div>
+      <div><dt>Detected</dt><dd id="detail-detected"></dd></div>
+      <div><dt>Status</dt><dd><span id="detail-status" class="status-label"></span></dd></div>
+    </dl>
+    <p class="history-title" id="history-title">Activity</p>
+    <ol class="history" id="history" aria-labelledby="history-title"></ol>
+    <div class="dialog-actions">
+      <button class="button" id="acknowledge" type="button">Acknowledge</button>
+      <button class="button primary" id="resolve" type="button">Resolve</button>
+    </div>
+    <p class="sr-only" id="incident-announcement" role="status"></p>
+  </div>
+</dialog>
+
+<script>
+  const allRuns = [30, 32, 27, 34, 37, 33, 31, 29, 38, 35, 32, 36, 42, 37, 33, 40, 35, 43, 38, 36, 41, 39, 39, 28, 34, 31, 40, 38, 34, 43];
+  const failedByRange = { 7: 8, 30: 42 };
+  const incidents = {
+    "payments-sync": {
+      description: "Five payment sync runs timed out while waiting for the payment provider.",
+      detected: "2026-11-30T09:42:00Z",
+    },
+    "search-indexing": {
+      description: "Three runs stopped before new records could be added to the search index.",
+      detected: "2026-11-29T17:16:00Z",
+    },
+  };
+  const statusNames = { open: "Open", acknowledged: "Acknowledged", resolved: "Resolved" };
+  const storageKey = "relay-dashboard-before-v1";
+  const numberFormat = new Intl.NumberFormat("en-US");
+  const activityFormat = new Intl.DateTimeFormat("en-US", {
+    month: "short", day: "numeric", hour: "2-digit", minute: "2-digit",
+    hourCycle: "h23", timeZone: "UTC", timeZoneName: "short",
+  });
+
+  const get = (id) => document.getElementById(id);
+  const range = get("range");
+  const canvas = get("trend");
+  const dialog = get("incident-dialog");
+  const rows = [...document.querySelectorAll("[data-incident]")];
+  const navLinks = [...document.querySelectorAll(".nav a")];
+  let activeRow;
+  const incidentHistory = {};
+
+  try {
+    const saved = JSON.parse(localStorage.getItem(storageKey)) ?? {};
+    for (const id of Object.keys(incidents)) {
+      if (Array.isArray(saved[id])) {
+        incidentHistory[id] = saved[id].filter((entry) =>
+          (entry?.status === "acknowledged" || entry?.status === "resolved") &&
+          Number.isFinite(Date.parse(entry.at))
+        );
+      }
+    }
+  } catch {
+    // The dashboard still works when browser storage is unavailable.
+  }
+
+  function drawTrend() {
+    const width = canvas.clientWidth;
+    const height = canvas.clientHeight;
+    if (width === 0 || height === 0) return;
+
+    const ratio = window.devicePixelRatio || 1;
+    canvas.width = Math.round(width * ratio);
+    canvas.height = Math.round(height * ratio);
+    const ctx = canvas.getContext("2d");
+    if (!ctx) return;
+    ctx.scale(ratio, ratio);
+    ctx.font = '11px -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif';
+    ctx.fillStyle = "#65677f";
+
+    const runs = allRuns.slice(-Number(range.value));
+    const firstDay = allRuns.length - runs.length + 1;
+    const plot = { left: 24, top: 9, right: width - 14, bottom: height - 27 };
+    const x = (index) => plot.left + (plot.right - plot.left) * index / (runs.length - 1);
+    const y = (count) => plot.bottom - (plot.bottom - plot.top) * count / 50;
+
+    ctx.textAlign = "right";
+    ctx.textBaseline = "middle";
+    ctx.strokeStyle = "#ececf5";
+    for (let tick = 0; tick <= 50; tick += 10) {
+      ctx.fillText(tick, plot.left - 6, y(tick));
+      ctx.beginPath();
+      ctx.moveTo(plot.left, y(tick));
+      ctx.lineTo(plot.right, y(tick));
+      ctx.stroke();
+    }
+
+    ctx.textBaseline = "top";
+    const step = runs.length === 7 ? (width < 410 ? 2 : 1) : (width < 410 ? 8 : 5);
+    const axisIndexes = runs.map((_, index) => index).filter((index) =>
+      index === runs.length - 1 || (index % step === 0 && runs.length - 1 - index >= step)
+    );
+    for (const index of axisIndexes) {
+      ctx.textAlign = index === 0 ? "left" : index === runs.length - 1 ? "right" : "center";
+      ctx.fillText("Nov " + (firstDay + index), x(index), plot.bottom + 9);
+    }
+
+    const trace = () => {
+      ctx.beginPath();
+      ctx.moveTo(x(0), y(runs[0]));
+      for (let index = 1; index < runs.length; index++) {
+        const middle = (x(index - 1) + x(index)) / 2;
+        ctx.bezierCurveTo(middle, y(runs[index - 1]), middle, y(runs[index]), x(index), y(runs[index]));
+      }
+    };
+    const gradient = ctx.createLinearGradient(0, plot.top, 0, plot.bottom);
+    gradient.addColorStop(0, "#a287f681");
+    gradient.addColorStop(1, "#ac96fb07");
+    trace();
+    ctx.lineTo(plot.right, plot.bottom);
+    ctx.lineTo(plot.left, plot.bottom);
+    ctx.closePath();
+    ctx.fillStyle = gradient;
+    ctx.fill();
+
+    trace();
+    ctx.strokeStyle = "#6f55de";
+    ctx.lineWidth = 2.5;
+    ctx.stroke();
+    if (runs.length === 7) {
+      ctx.fillStyle = "white";
+      ctx.lineWidth = 2;
+      runs.forEach((count, index) => {
+        ctx.beginPath();
+        ctx.arc(x(index), y(count), 3.5, 0, Math.PI * 2);
+        ctx.fill();
+        ctx.stroke();
+      });
+    }
+  }
+
+  function renderRange() {
+    const runs = allRuns.slice(-Number(range.value));
+    const failures = failedByRange[range.value];
+    const total = runs.reduce((sum, count) => sum + count, 0);
+    const successful = total - failures;
+    const ratio = successful / total * 100;
+    const rate = ratio.toFixed(1) + "%";
+    const firstDay = allRuns.length - runs.length + 1;
+    const interval = "Nov " + firstDay + "–30, 2026";
+    get("total").value = numberFormat.format(total);
+    get("success").value = rate;
+    get("failed").value = numberFormat.format(failures);
+    get("chart-range").textContent = "Daily runs · " + interval;
+    get("incident-range").textContent = "Incidents reported " + interval;
+    get("donut-value").textContent = rate;
+    get("donut").style.setProperty("--success-angle", ratio + "%");
+    get("legend-success").textContent = numberFormat.format(successful);
+    get("legend-failed").textContent = numberFormat.format(failures);
+    canvas.setAttribute("aria-label", numberFormat.format(total) + " workflow runs, " + interval);
+    get("daily-totals").replaceChildren(...runs.map((count, index) => {
+      const item = document.createElement("li");
+      item.append("Nov " + (firstDay + index));
+      const amount = document.createElement("strong");
+      amount.textContent = numberFormat.format(count);
+      item.append(amount);
+      return item;
+    }));
+    drawTrend();
+  }
+
+  function incidentStatus(id) {
+    return incidentHistory[id]?.at(-1)?.status ?? "open";
+  }
+
+  function renderStatus(label, status) {
+    label.dataset.status = status;
+    label.textContent = statusNames[status];
+  }
+
+  function renderIncidents() {
+    const open = rows.filter((row) => {
+      const status = incidentStatus(row.dataset.incident);
+      renderStatus(row.querySelector(".status-label"), status);
+      return status !== "resolved";
+    });
+    get("open").value = numberFormat.format(open.length);
+  }
+
+  function renderIncidentDetails() {
+    const id = activeRow.dataset.incident;
+    const incident = incidents[id];
+    const status = incidentStatus(id);
+    get("detail-name").textContent = activeRow.querySelector(".incident-name").textContent;
+    get("detail-description").textContent = incident.description;
+    get("detail-owner").textContent = activeRow.querySelector(".owner-name").textContent;
+    get("detail-impact").textContent = activeRow.querySelector(".impact-count").textContent;
+    get("detail-detected").textContent = activityFormat.format(new Date(incident.detected));
+    renderStatus(get("detail-status"), status);
+    get("acknowledge").hidden = status !== "open";
+    get("resolve").hidden = status === "resolved";
+    get("history").replaceChildren(...[
+      { status: "open", at: incident.detected },
+      ...(incidentHistory[id] ?? []),
+    ].map((entry) => {
+      const item = document.createElement("li");
+      item.textContent = statusNames[entry.status] + " · " + activityFormat.format(new Date(entry.at));
+      return item;
+    }));
+  }
+
+  function updateIncident(status) {
+    const id = activeRow.dataset.incident;
+    incidentHistory[id] ??= [];
+    incidentHistory[id].push({ status, at: new Date().toISOString() });
+    try {
+      localStorage.setItem(storageKey, JSON.stringify(incidentHistory));
+    } catch {
+      // Keep the update for this session if browser storage is unavailable.
+    }
+    renderIncidents();
+    renderIncidentDetails();
+    get("incident-announcement").textContent = get("detail-name").textContent + " " + status + ".";
+    get(status === "resolved" ? "detail-name" : "resolve").focus();
+  }
+
+  function updateNav() {
+    const current = location.hash || "#overview";
+    for (const link of navLinks) {
+      if (link.hash === current) link.setAttribute("aria-current", "location");
+      else link.removeAttribute("aria-current");
+    }
+  }
+
+  for (const row of rows) {
+    row.querySelector("button").addEventListener("click", () => {
+      activeRow = row;
+      get("incident-announcement").textContent = "";
+      renderIncidentDetails();
+      dialog.showModal();
+      get("detail-name").focus();
+    });
+  }
+
+  range.addEventListener("change", renderRange);
+  new ResizeObserver(drawTrend).observe(canvas);
+  get("acknowledge").addEventListener("click", () => updateIncident("acknowledged"));
+  get("resolve").addEventListener("click", () => updateIncident("resolved"));
+  addEventListener("hashchange", updateNav);
+  updateNav();
+  renderRange();
+  renderIncidents();
+</script>
+</body>
+</html>
