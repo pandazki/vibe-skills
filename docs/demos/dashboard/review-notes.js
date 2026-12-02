@@ -153,7 +153,7 @@ window.reviewNotes = {
           "onDark": false
         }
       },
-      "strategy": "The 248 runs, 96.8% success rate and eight failures share a reporting period; the two open incidents are explicitly live."
+      "strategy": "The 248 runs, 96.8% success rate and eight failures cover the selected week. The two open incidents are live."
     }
   ],
   "more": [
