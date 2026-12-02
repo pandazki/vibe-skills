@@ -25,7 +25,7 @@ The reply shows who owes each decision and when. Open the handoff, change Alex�
 
 <a href="https://pandazki.im/vibe-skills/demos/dashboard/"><picture>
   <source media="(max-width: 960px)" srcset="docs/showcase/dashboard-stack.webp">
-  <img src="docs/showcase/dashboard-wide.webp" alt="Before and after the same weekly report. The light original uses violet actions. The dark operations workspace puts four key figures above the blue activity plot and the incident queue.">
+  <img src="docs/showcase/dashboard-wide.webp" alt="Two light dashboards showing the same week. The original uses colored KPI cards. The revised view groups four figures above the blue run chart and shows the first incident with its actions.">
 </picture></a>
 
 Open the date range on each dashboard. The original opens the browser’s menu. The new field shows the exact dates under each option and marks the current period. In the queue, resolve Payments sync to see the next incident while the week’s failure count stays at eight.
