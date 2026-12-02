@@ -88,3 +88,36 @@ test("the vertical change list moves the note on its own axis inside a stationar
     }
   } finally { await page.close(); }
 });
+
+test("evidence and its controls retain their reading positions", async () => {
+  for (const app of ["dashboard", "agent-chat"]) {
+    const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, reducedMotion: "reduce" });
+    try {
+      await page.goto(new URL("demos/" + app + "/?review=1", site).href);
+      const sheet = page.locator("#review-sheet");
+      const note = sheet.locator("article[data-note]");
+      const changes = sheet.getByRole("navigation").getByRole("button");
+      let firstTop;
+      for (const change of await changes.all()) {
+        await change.click();
+        const figures = await note.locator("figure").evaluateAll(figures => figures.map(figure => ({
+          image: figure.querySelector("img").getBoundingClientRect().top,
+          caption: figure.querySelector("figcaption").getBoundingClientRect().top
+        })));
+        assert.equal(figures.length, 2);
+        firstTop ??= figures[0].image;
+        for (const figure of figures) assertSamePosition(firstTop, figure.image, app + " screenshot top");
+        assertSamePosition(figures[0].caption, figures[1].caption, app + " paired captions");
+        await note.getByRole("button", { name: /^Inspect before screenshot/ }).click();
+        const viewer = page.locator("#review-zoom");
+        const versions = viewer.getByRole("group", { name: "Screenshot version" });
+        const before = await versions.boundingBox();
+        await versions.getByRole("button", { name: "After", exact: true }).click();
+        const after = await versions.boundingBox();
+        assertSamePosition(before.x, after.x, app + " zoom controls X");
+        assertSamePosition(before.y, after.y, app + " zoom controls Y");
+        await page.keyboard.press("Escape");
+      }
+    } finally { await page.close(); }
+  }
+});

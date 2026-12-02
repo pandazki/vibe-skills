@@ -18,6 +18,7 @@ for skill in ("bruh-take-notes", "bruh-take-notes-affectui", "bruh-take-notes-be
 import affectui
 import beautifului
 from ledger import run
+from ledger_continuity import traced_direction
 from test_note_gate import png
 from test_product_ledger import fixture as product
 
@@ -265,7 +266,9 @@ class ReferenceFitTests(unittest.TestCase):
                         self.root / "media/switch.webm")
         detail = dict(image="media/detail.png", anchors={"column": 680, "shell": 480})
         motion = {
-            phase: dict(at=second, direction=direction, points=[[100, 110], [100, 80 if direction == "up" else 140]],
+            phase: dict(at=second, direction=direction, trace=dict(layer="#incoming-detail", samples=[
+                            [32, 100, 110, None], [48, 100, 95 if direction == "up" else 125, None],
+                            [64, 100, 80 if direction == "up" else 140, None]]),
                         distorted=False, shell={"shell": [480, 480]},
                         observed=f"{phase} shows the heading moving {direction} inside the stationary border.")
             for second, (phase, direction) in enumerate(plan["switch"]["directions"].items(), 1)
@@ -287,7 +290,9 @@ class ReferenceFitTests(unittest.TestCase):
             (plan["review"], "viewport", [1, 2], "viewport"),
             (plan["review"]["motion"], "rate", 0.25, "rate"),
             (motion["forward"], "direction", "right", "direction"),
-            (motion["forward"], "points", [[100, 110], [150, 110]], "direction"),
+            (motion["forward"]["trace"], "samples",
+             [[16, 100, 110, None], [32, 125, 110, None], [48, 150, 110, None]], "direction"),
+            (motion["forward"]["trace"], "samples", [[16, 100, 110, None], [48, 100, 110, None]], "samples"),
             (motion["reverse"], "shell", {"shell": [462, 480]}, "shell"),
             (motion["interrupted"], "distorted", True, "distorted"),
             (motion, "interrupted", None, "interrupted"),
@@ -302,9 +307,37 @@ class ReferenceFitTests(unittest.TestCase):
                 self.assertIn(issue, self.output.getvalue())
                 row[key] = original
 
+        intake_path = self.root / "reference-intake.json"
+        intake = json.loads(intake_path.read_text())
+        traces = {name: phase.pop("trace") for name, phase in motion.items()}
+        for name, phase in motion.items():
+            phase["points"] = [sample[1:3] for sample in traces[name]["samples"][::2]]
+        self.assertEqual(self.provider("finish"), 1)
+        intake["continuityProtocol"] = 1
+        intake_path.write_text(json.dumps(intake))
+        draft = {key: value for key, value in self.row.items() if key not in ("acceptance", "after")}
+        draft.update(status="open", alignment={"before": self.row["alignment"]["before"]})
+        self.data["entries"] = [draft]
+        (self.root / "preflight/overview/1.json").unlink()
+        self.assertEqual(self.provider("brief"), 0)
+        self.data["entries"] = [self.row]
+        self.assertEqual(self.provider("finish"), 0)
+
         plan["states"]["detail"] = "Press Right to show detail"
         self.assertEqual(self.provider("finish"), 1)
         self.assertIn("回执与当前", self.output.getvalue())
+
+    def test_motion_trace_distinguishes_fades_instant_swaps_and_unknown(self):
+        fade = dict(layer=".incoming", signal="opacity",
+                    samples=[[16, 100, 110, "0"], [32, 100, 110, "0.5"], [48, 100, 110, "1"]])
+        self.assertEqual(traced_direction(fade, "trace"), "none")
+        visits_same_endpoint = dict(fade, samples=[[16, 100, 110, "1"], [32, 125, 110, "1"], [48, 100, 110, "1"]])
+        self.assertEqual(traced_direction(visits_same_endpoint, "trace"), "right")
+        with self.assertRaisesRegex(ValueError, "未知"):
+            traced_direction(dict(fade, samples=[[16, 100, 110, "1"], [32, 100, 110, "1"], [48, 100, 110, "1"]]), "trace")
+        swap = dict(layer="#next-tab", instant=True, signal="aria-selected",
+                    samples=[[16, 100, 110, "false"], [32, 100, 110, "true"]])
+        self.assertEqual(traced_direction(swap, "trace"), "none")
 
     def test_distinct_jobs_can_have_separate_groups_on_the_same_surface(self):
         self.start()

@@ -38,8 +38,10 @@
           <div class="review-scroll" tabindex="0" role="region" aria-label="Change details">
             <article id="review-detail" class="review-feature" aria-labelledby="review-feature-title">
               <header class="review-intro">
-                <h3 id="review-feature-title" class="review-feature-title" aria-live="polite" aria-atomic="true"></h3>
-                <p class="review-strategy"></p>
+                <div class="review-intro-copy">
+                  <h3 id="review-feature-title" class="review-feature-title" aria-live="polite" aria-atomic="true"></h3>
+                  <p class="review-strategy"></p>
+                </div>
               </header>
               <div class="review-pair"></div>
             </article>
@@ -69,8 +71,10 @@
         </div>
       </div>
       <figure class="review-zoom-figure">
-        <div class="review-zoom-image" tabindex="0" role="region" aria-label="Screenshot"></div>
-        <figcaption></figcaption>
+        <div class="review-zoom-stage">
+          <div class="review-zoom-image" tabindex="0" role="region" aria-label="Screenshot"></div>
+        </div>
+        <figcaption class="review-zoom-caption"><span></span></figcaption>
       </figure>
     </section>`;
   document.body.append(zoom);
@@ -89,10 +93,14 @@
     img.src = crop.src;
   }
 
-  function markedCrop(crop) {
-    const frame = element("span", "review-crop");
+  function sizeCrop(frame, crop) {
     frame.style.setProperty("--crop-width", crop.width + "px");
     frame.style.setProperty("--crop-ratio", crop.width / crop.height);
+  }
+
+  function markedCrop(crop) {
+    const frame = element("span", "review-crop");
+    sizeCrop(frame, crop);
     const img = document.createElement("img");
     setImage(img, crop);
     const ns = "http://www.w3.org/2000/svg";
@@ -138,10 +146,15 @@
   const compact = matchMedia("(max-width: 860px)");
   const still = matchMedia("(prefers-reduced-motion: reduce)");
   const feature = sheet.querySelector(".review-feature");
+  const featureIntro = feature.querySelector(".review-intro");
+  const featureTitle = featureIntro.querySelector("h3");
+  const featureStrategy = featureIntro.querySelector(".review-strategy");
   const pair = feature.querySelector(".review-pair");
   const zoomPanel = zoom.querySelector(".review-zoom-panel");
   const zoomSwitch = zoom.querySelector(".review-switch");
+  const zoomStage = zoom.querySelector(".review-zoom-stage");
   const zoomImage = zoom.querySelector(".review-zoom-image");
+  const zoomCaption = zoom.querySelector(".review-zoom-caption");
   const actualSize = zoom.querySelector(".review-actual");
   const toggles = [sheet, zoom].map(dialog => dialog.querySelector(".review-ink-toggle"));
   const sides = ["before", "after"];
@@ -151,6 +164,20 @@
   let leaving;
   let zoomFlight;
   const ease = "cubic-bezier(.24,.74,.25,1)";
+
+  function introCopy(note) {
+    const copy = element("div", "review-intro-copy");
+    copy.append(element("div", "review-feature-title", note.title),
+      element("p", "review-strategy", note.strategy));
+    return copy;
+  }
+
+  for (const note of changes) {
+    const copy = introCopy(note);
+    copy.classList.add("review-measure");
+    copy.setAttribute("aria-hidden", "true");
+    featureIntro.append(copy);
+  }
 
   function zoomOrigin() {
     const from = inspectedButton.querySelector(".review-crop").getBoundingClientRect();
@@ -186,7 +213,7 @@
       ], { duration: 315, easing: ease });
     }
     zoomImage.scrollTo(0, 0);
-    zoom.querySelector("figcaption").textContent = crop.caption;
+    zoomCaption.firstElementChild.textContent = crop.caption;
     for (const option of zoomSwitch.querySelectorAll("button")) {
       option.setAttribute("aria-pressed", String(option.dataset.side === side));
     }
@@ -201,6 +228,21 @@
     actualSize.setAttribute("aria-pressed", String(actual));
     zoomImage.scrollTo(0, 0);
   });
+
+  function sizeZoom(note) {
+    zoomStage.replaceChildren(zoomImage);
+    zoomCaption.replaceChildren(zoomCaption.firstElementChild);
+    for (const side of sides) {
+      const crop = note[side];
+      const size = element("span", "review-zoom-size review-measure");
+      const caption = element("span", "review-measure", crop.caption);
+      size.setAttribute("aria-hidden", "true");
+      caption.setAttribute("aria-hidden", "true");
+      sizeCrop(size, crop);
+      zoomStage.append(size);
+      zoomCaption.append(caption);
+    }
+  }
 
   function evidence(note, side) {
     const crop = note[side];
@@ -225,6 +267,7 @@
       zoom.querySelector("h2").textContent = note.title;
       zoomImage.removeAttribute("data-actual");
       actualSize.setAttribute("aria-pressed", "false");
+      sizeZoom(note);
       showSide(side);
       zoomPanel.style.setProperty("--zoom-width", widest + "px");
       zoom.showModal();
@@ -277,10 +320,10 @@
     old.inert = true;
     old.setAttribute("aria-hidden", "true");
     old.style.top = -reader.scrollTop + "px";
-    old.style.width = reader.clientWidth + "px";
+    old.style.width = feature.getBoundingClientRect().width + "px";
     const intro = element("header", "review-intro");
-    intro.append(element("div", "review-feature-title", feature.querySelector("h3").textContent),
-      element("p", "review-strategy", feature.querySelector(".review-strategy").textContent));
+    intro.style.minHeight = featureIntro.getBoundingClientRect().height + "px";
+    intro.append(introCopy(changes[selected]));
     const evidence = element("div", "review-pair");
     evidence.append(...pair.children);
     old.append(intro, evidence);
@@ -318,8 +361,8 @@
     previous.disabled = index === 0;
     next.disabled = index === changes.length - 1;
     feature.dataset.note = note.id;
-    feature.querySelector("h3").textContent = note.title;
-    feature.querySelector(".review-strategy").textContent = note.strategy;
+    featureTitle.textContent = note.title;
+    featureStrategy.textContent = note.strategy;
     pair.replaceChildren(...evidenceFor(note));
     reader.scrollTop = 0;
     if (animate) {
