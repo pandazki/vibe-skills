@@ -34,6 +34,10 @@ def observed_direction(points, field):
             isinstance(point, list) and len(point) == 2 and all(map(finite, point)) for point in points):
         raise ValueError(f"{field} · 填写同一物件在两个录像帧上的 [x, y]")
     x, y = (after - before for before, after in zip(*points))
+    return travel_direction(x, y)
+
+
+def travel_direction(x, y):
     horizontal = abs(x) > PIXEL_TOLERANCE
     vertical = abs(y) > PIXEL_TOLERANCE
     if horizontal and vertical:
@@ -45,12 +49,40 @@ def observed_direction(points, field):
     return "none"
 
 
+def traced_direction(trace, field):
+    trace = mapping(trace, field)
+    claim(trace.get("layer"), f"{field}.layer")
+    instant = trace.get("instant", False)
+    samples = trace.get("samples")
+    if (type(instant) is not bool or not isinstance(samples, list) or len(samples) < (2 if instant else 3)
+            or not all(isinstance(sample, list) and len(sample) == 4 and all(map(finite, sample[:3]))
+                       for sample in samples)):
+        raise ValueError(f"{field}.samples · 位置未确认；记录变化图层在切换途中的时间、X、Y 和变化值")
+    times, xs, ys, signals = zip(*samples)
+    if times[0] < 0 or any(a >= b for a, b in zip(times, times[1:])):
+        raise ValueError(f"{field}.samples · 使用不同且递增的帧时间")
+
+    def excursion(values):
+        low, high = min(values), max(values)
+        return high - low if values.index(low) < values.index(high) else low - high
+
+    direction = travel_direction(excursion(xs), excursion(ys))
+    if instant and direction != "none":
+        raise ValueError(f"{field}.instant · 观测到位移，须记录切换途中的帧")
+    if direction == "none":
+        claim(trace.get("signal"), f"{field}.signal")
+        if not all(finite(value) or isinstance(value, str) and value.strip() for value in signals) or len(set(signals)) < 2:
+            raise ValueError(f"{field}.samples · 方向未知；同一图层须有可见变化或实际状态切换的读数")
+    return direction
+
+
 class Continuity:
     def __init__(self, evidence_pass):
         self.evidence = evidence_pass
         ledger = evidence_pass.ledger
         self.data = ledger.data
         self.intake = ledger.reference_intake or {}
+        self.protocol = self.intake.get("continuityProtocol", 1 if "continuityPlan" in self.data else 0)
         self.cases = {case["id"]: case for case in objects(self.data.get("index")) if stable_id(case.get("id"))}
         self.family_cases = defaultdict(set)
         self.groups = defaultdict(list)
@@ -143,7 +175,7 @@ class Continuity:
             raise ValueError("continuityPlan · 填写同组状态数组")
         plans = self.groups[case]
         hosts = self.hosts[case] or {None}
-        required = self.intake.get("continuityProtocol") == 1 and (
+        required = "continuityProtocol" in self.intake and (
             self.intake.get("scale") != "component" or case in self.temporal
             or any(self.peers(case, host) for host in hosts)
         )
@@ -158,7 +190,7 @@ class Continuity:
         return contracts
 
     def switcher_issues(self, case=None):
-        if self.intake.get("continuityProtocol") != 1 or self.intake.get("scale") == "component":
+        if "continuityProtocol" not in self.intake or self.intake.get("scale") == "component":
             return []
         issues = []
         for surface in objects(self.data.get("controlSurfaces")):
@@ -240,7 +272,10 @@ class Continuity:
             if not finite(at) or at < 0 or at <= previous:
                 raise ValueError(f"{field}.at · 按录像顺序填写不同的秒数")
             previous = at
-            direction = observed_direction(phase.get("points"), f"{field}.points")
+            if self.protocol >= 2 or "trace" in phase:
+                direction = traced_direction(phase.get("trace"), f"{field}.trace")
+            else:
+                direction = observed_direction(phase.get("points"), f"{field}.points")
             if phase.get("direction") != direction or direction != row["switch"]["directions"][name]:
                 raise ValueError(f"{field}.direction · 实测位移为 {direction}，与记录或约定方向不符")
             if phase.get("distorted") is not False:

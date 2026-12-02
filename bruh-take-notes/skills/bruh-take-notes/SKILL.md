@@ -14,7 +14,7 @@ Bruh，你看看人家这一下做得多好。用户！用户！还是用户！�
 
 原请求已答的直接记下；有一项没说清，只问那一项，等用户回答再动手。整套系统也可以只做 refine。各模块授权不同时分别记范围和模式。只问方法就答方法，只要审计就停在走查网页。
 
-确认后[建账](references/ledger.md)。页面、模块按整页研究，全产品按每个宿主研究，单改控件用 `--scale component`。从真实入口点开同级视图和可切换状态，登记[同组状态和共享基准](references/visual-review.md#同组状态与切换)。逐个登记用户给的网址和附件，可用 `--request-file` 从原话提取链接。用户点名参考库时，可用 [affectUI 版](../bruh-take-notes-affectui/SKILL.md)或 [Beautiful UI 版](../bruh-take-notes-beautifului/SKILL.md)深入对应目录。
+确认后[建账](references/ledger.md)。页面、模块按整页研究，全产品按每个宿主研究，单改控件用 `--scale component`。在首页、菜单和子页列清实际案例入口并打开对应状态，按[同组状态和共享基准](references/visual-review.md#同组状态与切换)核对成对画面。逐个登记用户给的网址和附件，可用 `--request-file` 从原话提取链接。用户点名参考库时，可用 [affectUI 版](../bruh-take-notes-affectui/SKILL.md)或 [Beautiful UI 版](../bruh-take-notes-beautifului/SKILL.md)深入对应目录。
 
 打开原页面，记用户一眼能答出的问题、实际数据和位置。先用宿主名称和主要任务找整屏、布局区块或可比产品，再查局部动作。打开候选，说明哪些区域支持这些判断，逐项记采用或舍弃的理由。缺少可用整屏参考时，保存搜索结果，用第一方页面或用户材料补同尺度实拍。[匹配参考与改动范围](references/reference-fit.md) · [如何研究参考](references/using-a-reference.md)
 

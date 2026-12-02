@@ -26,7 +26,7 @@ def read_intake(root, data):
     if not isinstance(intake, dict) or intake.get("version") != 1:
         raise ValueError(f"{INTAKE_FILE} · 未知协议")
     if "continuityProtocol" in intake and (
-            type(intake["continuityProtocol"]) is not int or intake["continuityProtocol"] != 1):
+            type(intake["continuityProtocol"]) is not int or intake["continuityProtocol"] not in (1, 2)):
         raise ValueError(f"{INTAKE_FILE} · 未知状态对照协议")
     if data.get("intakeConfirmed") is True:
         if (intake.get("target") != data.get("target") or intake.get("scope") != data.get("scope")

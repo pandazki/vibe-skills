@@ -320,7 +320,7 @@ def initialize(root, scope=None, *, target=None, mode=None, style_reference=None
             data, intake = existing.data, existing.reference_intake
             original = json.dumps(data, sort_keys=True, ensure_ascii=False)
         else:
-            intake = {"version": 1, "continuityProtocol": 1}
+            intake = {"version": 1, "continuityProtocol": 2}
             data = {"referenceProtocol": 1, "title": "界面走查", "index": [], "entries": [], "stories": [], "takeNotes": [],
                     "controlProtocol": 1, "controlPlan": [], "continuityPlan": [],
                     "referencePolicy": {"mode": "undecided", "sources": {}}, "intakeConfirmed": False}

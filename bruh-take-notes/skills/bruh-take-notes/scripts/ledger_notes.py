@@ -108,7 +108,7 @@ class EvidencePass:
             from ledger_fit import ReferenceFit
             self.fit = ReferenceFit(self, ledger.reference_intake)
         self.continuity = None
-        if (ledger.reference_intake or {}).get("continuityProtocol") == 1 or "continuityPlan" in ledger.data:
+        if "continuityProtocol" in (ledger.reference_intake or {}) or "continuityPlan" in ledger.data:
             from ledger_continuity import Continuity
             self.continuity = Continuity(self)
 

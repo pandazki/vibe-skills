@@ -20,7 +20,7 @@
 
 ## 同组状态与切换
 
-拿到原宿主就沿本次任务点开同级案例、页签、上一项和下一项。查看选单里的入口和键盘或手势如何切换，用同一视口重走最短、最长内容。运行[控件清点](control-states.md)时看 `switchers` 报出的页签组，手动补查自绘导航和手势。用同一主题、缩放和滚动起点比较列宽、标题顶线和共享外框。Web 可直接读 `getBoundingClientRect()`，原生宿主可用布局检测器或按像素比换算原图。凡适用，先看出差别再写接受条件。
+先列可见的案例入口和实际状态。遍历首页案例、页签、上一项／下一项及菜单中的入口，按无障碍角色和名称定位控件，同一状态的多个入口记在一起。运行[控件清点](control-states.md)时看 `switchers` 报出的页签组，手动补查自绘导航和手势。先用同一主题、缩放、滚动起点和视口在每个案例内对照相同角色，再把同一角色横向对齐到各同级案例。收到成对的改前、改后画面时，逐案比较两半的对应标题、正文列和图片，再把各案的改前放在一起、改后放在一起。Web 可用 `getBoundingClientRect()`，原生宿主可用布局检测器或按像素比换算原图。
 
 有关联的清单项可共用 `index[].family` 字符串 ID。只有共用布局或切换关系的状态才放进同一组。一个清单项可以用几个邻近状态做对照。记录不同的布局和切换规则，重复内容可用有代表性的样本和最长、最短项，并在 `variation` 说明覆盖了哪些真实状态。共用基准写可量的位置或尺寸，允许随内容、断点或平台变化的部分记在 `variation`。不同视口分别判断。
 
@@ -45,4 +45,15 @@
 
 终验在同一组的 `review` 填当前 `build`、`revisions`、复核者 `by`、对照结论 `observed`、原图宽高 `viewport: [宽, 高]`，以及每个代表状态的 `frames[状态ID]: {image, anchors}`。每张用同视口、不同状态的完整实拍，可复用条目已保存的对应原图。填写所有约定基准的实测值，单位为 CSS 像素或原生逻辑点。脚本检查同组的稳定基准是否相差超过 1 单位。
 
-有切换时补 `review.motion`，填 `video`、`rate: 1`、来回切换的 `pair: [起始ID, 目标ID]`。正常播放一次，再按需逐帧读数。在 `phases` 的 `forward`、`reverse`、`interrupted` 各记 `{at, points, direction, distorted, shell, observed}`。用录像秒数 `at` 定位这次动作，取同一物件在两帧的坐标写 `points: [[x1,y1],[x2,y2]]`。方向按实际导航决定，允许 `up`、`down`、`left`、`right`、`none`、`mixed`。用 `shell[基准ID]: [最小值, 最大值]` 记这段期间实际量得的外框变化；设计上允许变化的尺寸可从 `shell` 省略，说明预期如何变化。确认没有文字或图形变形后再填 `distorted: false`。即时或减弱动态切换也实走快速改选，记录焦点、内容落点和实际没有位移的结果。
+有切换时补 `review.motion`，填 `video`、`rate: 1`、`pair: [起始ID, 目标ID]`。从控件中源项和目标项的实际相对位置判断该沿哪条轴切换，写清入场或退场内容应往哪走。正常播放一次，找出实际变化的入场、退场或共享图层。测它在过渡期间的 X 和 Y。标题停在原位时继续找包裹内容的层。只看静止端点无法判定方向，读不到过渡就记未知。
+
+在 `phases` 的 `forward`、`reverse`、`interrupted` 各记 `{at, trace, direction, distorted, shell, observed}`。录像秒数 `at` 指到该次动作，`trace` 记录 `{layer, signal, samples: [[毫秒, X, Y, 变化值], ...]}`，至少取三个不同时间的过渡样本。中断选改向后的运动区间。无位移时用同一图层的透明度等真实读数证明过渡确实发生。即时或减弱动态切换也实走，用 `instant: true` 和切换前后的实际状态值证明即时替换。方向可用 `up`、`down`、`left`、`right`、`none`、`mixed`。用 `shell[基准ID]: [最小值, 最大值]` 记录外框实测，允许变化的尺寸在 `variation` 说明。确认文字和图形比例后填 `distorted`。
+
+Web 可选用 [逐帧采样脚本](../scripts/motion-trace.js)。找到实际变化的层后，边取样边从真实控件操作。各阶段保留同一轨迹中能对应录像的区间，也可直接从录像量取两轴。
+
+```js
+const probe = new Function("return (" + await readFile(probePath, "utf8") + ")")();
+const pending = page.evaluate(probe, { layer: "#incoming-panel", duration: 900 });
+await page.getByRole("button", { name: "Next change", exact: true }).click();
+const trace = await pending;
+```
