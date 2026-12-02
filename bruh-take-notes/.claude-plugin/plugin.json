@@ -1,7 +1,7 @@
 {
   "name": "bruh-take-notes",
-  "version": "1.0.0",
-  "description": "Audit and refine UI against real references, preserve the product’s design language, and verify changes with a visual checklist. Includes the affectUI edition.",
+  "version": "1.1.0",
+  "description": "Study visual references, credit the designers, and refine UI in the product’s own design language. Includes optional affectUI and Beautiful UI editions.",
   "author": {
     "name": "Pandazki"
   },

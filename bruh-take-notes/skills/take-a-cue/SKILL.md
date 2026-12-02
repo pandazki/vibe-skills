@@ -1,6 +1,6 @@
 ---
 name: take-a-cue
-description: Alternate invocation of bruh-take-notes. Use when the user explicitly requests take-a-cue for a reference-guided UI refinement or recreation.
+description: Alternate invocation of bruh-take-notes. Use when the user explicitly requests take-a-cue for a visual-reference research, refinement or redesign.
 ---
 
 # Take a Cue

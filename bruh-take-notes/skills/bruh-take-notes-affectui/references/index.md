@@ -29,7 +29,7 @@
 | 内容切换、数字变化与加载 | `motion` | 动画说明哪次状态变化，何时应减弱 |
 | 背景、标题与卡片的装饰运动 | `atmosphere` | 可读性、层次与运动强度是否合适 |
 
-这些入口跨 Components、Screens、Blocks、Illustrations、Motion 五个官方 section。先选旅程，再决定借整屏组织、局部交互、组合区块、说明插画还是状态运动。插画不能充当真实业务反馈，装饰运动不能充当进度。
+这些入口跨 Components、Screens、Blocks、Illustrations、Motion 五个官方 section。先选旅程，再决定研究整屏组织、局部交互、组合区块、说明插画还是状态运动。插画不能充当真实业务反馈，装饰运动不能充当进度。
 
 ```sh
 python3 scripts/affectui.py routes

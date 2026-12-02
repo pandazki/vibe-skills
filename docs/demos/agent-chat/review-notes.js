@@ -16,11 +16,11 @@ window.reviewNotes = {
         }
       },
       after: {
-        src: "review-media/composer-after.webp",
+        src: "review-media/composer-after.webp?v=relay2",
         width: 780,
         height: 226,
-        alt: "A removable Rollout checklist PDF chip appears above one row containing the paperclip, the same message draft and the Send arrow.",
-        caption: "The filename stays visible above a single row for attaching, typing and sending.",
+        alt: "The Rollout checklist.pdf chip sits above the draft. A paperclip starts the typing row and a dark Send arrow ends it.",
+        caption: "The filename stays above the draft. The outline shows where you’re typing.",
         markup: {
           label: "One file, one chip",
           strokes: [{ kind: "underline", from: [15.9, 35.84], to: [43.97, 35.84] }]
@@ -43,14 +43,14 @@ window.reviewNotes = {
         }
       },
       after: {
-        src: "review-media/handoff-edit-after.webp",
+        src: "review-media/handoff-edit-after.webp?v=relay2",
         width: 716,
-        height: 400,
-        alt: "In the editable handoff table, the focused Due cell for Alex’s rollout decision reads Fri 2 PM.",
-        caption: "Alex’s revised time occupies the Due cell beside his name and rollout decision.",
+        height: 408,
+        alt: "A dark outline surrounds Fri 2 PM in Alex’s Due cell. Dashed lines mark the other editable fields.",
+        caption: "The outline follows the active field. Alex’s revised time sits beside his name and rollout decision.",
         markup: {
           label: "Edit the due cell",
-          strokes: [{ kind: "underline", from: [71.6, 78.5], to: [85.1, 78.5] }]
+          strokes: [{ kind: "underline", from: [71.65, 77.7], to: [85.47, 77.7] }]
         }
       },
       strategy: "Open the handoff from the reply and edit the field on the page. Copy and Download use that revised document."
@@ -70,14 +70,14 @@ window.reviewNotes = {
         }
       },
       after: {
-        src: "review-media/citation-after.webp",
-        width: 744,
-        height: 304,
-        alt: "Beside QA has signed off, the Launch brief page 4 link opens a floating excerpt quoting both deadlines.",
-        caption: "The page reference sits beside QA status and opens the same excerpt in a popover.",
+        src: "review-media/citation-after.webp?v=relay2",
+        width: 732,
+        height: 302,
+        alt: "The Launch brief page 4 link sits beside QA has signed off. The excerpt highlights “QA sign-off: complete.”",
+        caption: "Open page 4 beside the QA status. The highlighted words show where the brief confirms it.",
         markup: {
-          label: "Open the quote here",
-          strokes: [{ kind: "underline", from: [85.5, 24.7], to: [91, 24.7] }]
+          label: "The source’s exact words",
+          strokes: [{ kind: "underline", from: [7.24, 81.46], to: [46.17, 81.46] }]
         }
       },
       strategy: "Anchor the quote to its page reference so readers can verify the wording and return to the same spot."
@@ -99,14 +99,14 @@ window.reviewNotes = {
         }
       },
       after: {
-        src: "review-media/thread-header-after.webp",
+        src: "review-media/thread-header-after.webp?v=relay2",
         width: 780,
         height: 108,
         alt: "The mobile chat header shows the conversations menu and Friday handoff on a single line.",
         caption: "Friday handoff names the thread in one line beside the conversations menu.",
         markup: {
           label: "Name the thread once",
-          strokes: [{ kind: "underline", from: [14.6, 71.3], to: [38.7, 71.3] }]
+          strokes: [{ kind: "underline", from: [14.62, 66.67], to: [38.85, 66.67] }]
         }
       },
       strategy: "Reserve the header for orientation. Readers can see which conversation is open and where to switch."
@@ -126,14 +126,14 @@ window.reviewNotes = {
         }
       },
       after: {
-        src: "review-media/deadlines-after.webp",
+        src: "review-media/deadlines-after.webp?v=relay2",
         width: 732,
-        height: 384,
+        height: 386,
         alt: "Thursday at 3 PM lines up with Approve release notes and Priya. Friday at 10 AM lines up with Confirm the rollout window and Alex.",
-        caption: "Thursday and Friday share a column. Each time lines up with one action and its owner.",
+        caption: "Read down the left column for the times. The decision and its owner share a row.",
         markup: {
           label: "Give time a column",
-          strokes: [{ kind: "underline", from: [2.7, 53.1], to: [12.7, 53.1] }]
+          strokes: [{ kind: "underline", from: [2.87, 50.52], to: [15.71, 50.52] }]
         }
       },
       strategy: "Give deadlines a fixed place at the left, start each action with a verb, and put the owner directly beneath it."

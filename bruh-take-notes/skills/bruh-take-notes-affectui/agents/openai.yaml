@@ -1,4 +1,4 @@
 interface:
   display_name: "Bruh, Take Notes. · affectUI"
   short_description: "按用户动作找到可访问的 affectUI 原件，逐项对照并验收"
-  default_prompt: "用 $bruh-take-notes-affectui 对照 affectUI 走查当前项目的界面，保留本项目的设计语言。"
+  default_prompt: "用 $bruh-take-notes-affectui 研究 affectUI 中贴近用户任务的原作，记录来源，用本项目原语实现并复验。"

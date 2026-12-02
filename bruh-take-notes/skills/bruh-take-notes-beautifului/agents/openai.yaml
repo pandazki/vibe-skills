@@ -1,0 +1,4 @@
+interface:
+  display_name: "Bruh, Take Notes. · Beautiful UI"
+  short_description: "亲看 Beautiful UI 原件，提炼视觉语言并用项目原语实现"
+  default_prompt: "用 $bruh-take-notes-beautifului 对照 Beautiful UI 走查当前项目的界面，先确认范围和深度，亲看原件并记录出处，用项目原语实现。"
