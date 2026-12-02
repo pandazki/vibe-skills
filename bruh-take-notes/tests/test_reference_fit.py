@@ -5,6 +5,7 @@ from copy import deepcopy
 import io
 import json
 from pathlib import Path
+import shutil
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
@@ -54,13 +55,15 @@ class ReferenceFitTests(unittest.TestCase):
             (self.root / "media" / (name + ".png")).write_bytes(png(n))
         self.data.update(index=[dict(id="ops", surface="Operations", state="Monday")],
                          controlPlan=[dict(host="Web", entry="Open overview", cases=["ops"])],
+                         continuityPlan=[dict(id="ops-web", host="Web", cases=["ops"], states={"monday": "Open Overview"},
+                                              independent="The fixture overview has one view and no view switch.")],
                          controlSurfaces=[dict(host="Web", entry="Open overview", method="dom", cases=["ops"],
                              revisions={"overview": 1}, inventory="controls.json", emptyReason="Fixture uses static rows.")],
                          referencePolicy={"mode": "supplied", "sources": {}},
                          stories=[dict(id="read", title="Compare workload", result="passed", entries=["overview"],
                              steps=["Open overview"], observed="Monday shows five delayed runs", expected="Count delayed runs",
                              evidence=["media/after.png"])])
-        (self.root / "controls.json").write_text('{"schema":1,"controls":[]}')
+        (self.root / "controls.json").write_text('{"schema":1,"controls":[],"switchers":[]}')
         self.row = dict(id="overview", title="Compare workload", status="open", case="ops", revision=1,
                         before="media/before.png", captureOrigin="real-host", alignment={"before": "Backlog is in the header"},
                         takeNote=dict(id="decision-inbox", translation="Move the acknowledged item below outstanding work",
@@ -214,9 +217,106 @@ class ReferenceFitTests(unittest.TestCase):
 
     def test_widget_can_brief_and_finish_using_only_inbox(self):
         self.start(scale="component")
+        self.data.pop("continuityPlan")
         self.assertEqual(self.provider("brief"), 0)
         self.accepted()
         self.assertEqual(self.provider("finish"), 0)
+
+    def test_switched_view_requires_measured_peer_frames_and_motion_in_both_directions(self):
+        self.start()
+        self.study()
+        self.data.pop("continuityPlan")
+        self.assertEqual(self.provider("brief"), 1)
+        self.assertIn("continuityPlan", self.output.getvalue())
+        self.data["index"][0]["family"] = "operations-views"
+        self.data["index"].append(dict(id="detail", surface="Operations", state="Details", family="operations-views"))
+        self.data["controlPlan"][0]["cases"].append("detail")
+        self.data["continuityPlan"] = [
+            dict(id="ops-web", host="Web", cases=["ops"], states={"monday": "Open Overview"},
+                 independent="The overview has one view."),
+            dict(id="detail-web", host="Web", cases=["detail"], states={"detail": "Open Details"},
+                 independent="Details has one view."),
+        ]
+        self.assertEqual(self.provider("brief"), 1)
+        self.assertIn("detail", self.output.getvalue())
+        self.data["index"].pop()
+        self.data["controlPlan"][0]["cases"].remove("detail")
+        self.data["build"] = "release-candidate"
+        (self.root / "controls.json").write_text('{"schema":1,"controls":[],"switchers":["#operations-tabs"]}')
+        self.assertEqual(self.provider("brief"), 1)
+        self.assertIn("#operations-tabs", self.output.getvalue())
+        plan = dict(id="ops-web", host="Web", cases=["ops"],
+                    states={"summary": "Open Overview", "detail": "Press Down to show detail"},
+                    anchors={"column": "Width of the main content column", "shell": "Height of the panel frame"},
+                    variation="The detail note may wrap and scroll inside the panel.",
+                    switch=dict(locator="#operations-tabs",
+                                directions={"forward": "up", "reverse": "down", "interrupted": "down"},
+                                shell=["shell"], steps="Press Down, Up, then reverse Down midway."))
+        self.data["continuityPlan"] = [plan]
+        self.assertEqual(self.provider("brief"), 0)
+        receipt = json.loads((self.root / "preflight/overview/1.json").read_text())
+        self.assertEqual(receipt["case"]["continuity"][0]["states"], plan["states"])
+        self.accepted()
+        self.assertEqual(self.provider("finish"), 1)
+        self.assertIn("continuityPlan.ops-web.review", self.output.getvalue())
+
+        (self.root / "media/detail.png").write_bytes(png(4))
+        shutil.copyfile(SKILLS.parent / "examples/bookshop/evidence/after-keyboard.webm",
+                        self.root / "media/switch.webm")
+        detail = dict(image="media/detail.png", anchors={"column": 680, "shell": 480})
+        motion = {
+            phase: dict(at=second, direction=direction, points=[[100, 110], [100, 80 if direction == "up" else 140]],
+                        distorted=False, shell={"shell": [480, 480]},
+                        observed=f"{phase} shows the heading moving {direction} inside the stationary border.")
+            for second, (phase, direction) in enumerate(plan["switch"]["directions"].items(), 1)
+        }
+        plan["review"] = dict(build="release-candidate", revisions={"overview": 1}, by="Scene reviewer",
+                              observed="The detail wraps on a second line while the left edge and frame align.",
+                              viewport=[1, 1], frames={
+                                  "summary": dict(image="media/after.png", anchors={"column": 680, "shell": 480}),
+                                  "detail": detail,
+                              }, motion=dict(video="media/switch.webm", rate=1, pair=["summary", "detail"], phases=motion))
+        self.assertEqual(self.provider("finish"), 0)
+        report = (self.root / "index.html").read_text()
+        self.assertIn("media/detail.png", report)
+        self.assertIn("media/switch.webm", report)
+
+        for row, key, value, issue in (
+            (detail["anchors"], "column", 704, "column"),
+            (detail, "image", "media/after.png", "相同画面"),
+            (plan["review"], "viewport", [1, 2], "viewport"),
+            (plan["review"]["motion"], "rate", 0.25, "rate"),
+            (motion["forward"], "direction", "right", "direction"),
+            (motion["forward"], "points", [[100, 110], [150, 110]], "direction"),
+            (motion["reverse"], "shell", {"shell": [462, 480]}, "shell"),
+            (motion["interrupted"], "distorted", True, "distorted"),
+            (motion, "interrupted", None, "interrupted"),
+            (plan["review"], "build", "previous-release", "build"),
+        ):
+            with self.subTest(key=key):
+                original = row[key]
+                row[key] = value
+                self.output.truncate(0)
+                self.output.seek(0)
+                self.assertEqual(self.provider("finish"), 1)
+                self.assertIn(issue, self.output.getvalue())
+                row[key] = original
+
+        plan["states"]["detail"] = "Press Right to show detail"
+        self.assertEqual(self.provider("finish"), 1)
+        self.assertIn("回执与当前", self.output.getvalue())
+
+    def test_distinct_jobs_can_have_separate_groups_on_the_same_surface(self):
+        self.start()
+        self.study()
+        self.data["index"].append(dict(id="preferences", surface="Operations", state="Alerts preference"))
+        self.data["controlPlan"].append(dict(host="Web", entry="Toggle alerts", cases=["preferences"]))
+        self.data["continuityPlan"].append(dict(id="preferences-web", host="Web", cases=["preferences"],
+                                               states={"default": "Open alert settings"},
+                                               independent="Alert settings are a separate view with one state."))
+        self.assertEqual(self.provider("brief"), 0)
+        receipt = json.loads((self.root / "preflight/overview/1.json").read_text())
+        self.assertEqual([group["id"] for group in receipt["case"]["continuity"]], ["ops-web"])
 
     def test_replacing_a_new_draft_with_unmarked_old_json_cannot_bypass_intake(self):
         run("init", self.root)
@@ -244,6 +344,12 @@ class ReferenceFitTests(unittest.TestCase):
     def test_product_finish_covers_every_distinct_surface_even_when_rows_are_kept(self):
         self.start(provider="general", full=True)
         self.data.update(product())
+        self.data["continuityPlan"] = [
+            dict(id=case["id"], host="Desktop app 1440x900", cases=[case["id"]],
+                 states={case["id"]: f'Navigate to {case["surface"]}'},
+                 independent="This text-only fixture has no sibling or in-place view switch.")
+            for case in self.data["index"]
+        ]
         self.data["referencePolicy"] = {"mode": "fallback", "sources": {}}
         # A valid comparable first-party view after an unsuccessful public search.
         self.study()

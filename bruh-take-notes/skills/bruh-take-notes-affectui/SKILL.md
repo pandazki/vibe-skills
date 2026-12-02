@@ -28,6 +28,8 @@ Bruh，人家这一下为什么顺？把组件名字拿掉，你还能讲清用�
 
 [主流程](../bruh-take-notes/SKILL.md)负责建账、网页、分派和实拍。派工与终验走本目录的入口，核对官方来源、权限和本次修订的证据。输入或选项打开后，再对着原件看焦点与退出位置。[控件场景与实拍对账](../bruh-take-notes/references/control-states.md)。保留项也记下对应原件。
 
+在宿主有同级视图或切换时，按[同组状态与切换](../bruh-take-notes/references/visual-review.md#同组状态与切换)登记参照的入口和共享基准，终验对照同视口的实拍。
+
 ```sh
 python3 scripts/affectui.py brief /path/to/audit entry-1 entry-2
 python3 scripts/affectui.py finish /path/to/audit

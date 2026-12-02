@@ -3,17 +3,32 @@ const switcher = notebook.querySelector(".case-switch");
 const links = Array.from(switcher.querySelectorAll("a"));
 const studies = links.map(link => document.getElementById(link.hash.slice(1)));
 
+let activeIndex = -1;
+
 function showStudy(index) {
+  if (index === activeIndex) return;
+
+  const focused = document.activeElement;
+  const focusWithinStudy = activeIndex !== -1 &&
+    (links[activeIndex] === focused || studies[activeIndex].contains(focused));
+  if (activeIndex !== -1) notebook.dataset.switched = "";
+  activeIndex = index;
   links.forEach((link, position) => {
     const selected = index === position;
     link.setAttribute("aria-selected", String(selected));
     link.tabIndex = selected ? 0 : -1;
-    studies[position].hidden = !selected;
+  });
+  if (focusWithinStudy) links[index].focus({ preventScroll: true });
+
+  studies.forEach((study, position) => {
+    const selected = index === position;
+    study.toggleAttribute("data-active", selected);
+    study.inert = !selected;
+    study.setAttribute("aria-hidden", String(!selected));
   });
 }
 
 function selectStudy(index) {
-  notebook.dataset.switched = "";
   if (location.hash !== links[index].hash) history.pushState(null, "", links[index].hash);
   showStudy(index);
   links[index].focus({ preventScroll: true });
@@ -50,8 +65,8 @@ links.forEach((link, index) => {
     selectStudy(next);
   });
 });
-showStudy(0);
-syncLocation();
+const initialIndex = links.findIndex(link => link.hash === location.hash);
+showStudy(Math.max(0, initialIndex));
 notebook.dataset.ready = "";
 window.addEventListener("hashchange", syncLocation);
 window.addEventListener("popstate", syncLocation);

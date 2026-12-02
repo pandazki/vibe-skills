@@ -1,6 +1,7 @@
 // Evaluate inside the target page or frame, once per reachable UI state.
 (() => {
   const controls = [];
+  const switchers = [];
   const roles = {
     textbox: "text", searchbox: "text", spinbutton: "text", combobox: "choice",
     listbox: "choice", slider: "drag", scrollbar: "drag", checkbox: "toggle",
@@ -36,13 +37,21 @@
     }
     return parts.join(" > ");
   }
+  function visible(el) {
+    return el.getClientRects().length && !el.closest("[inert]") &&
+      (!el.checkVisibility || el.checkVisibility({opacityProperty: true, visibilityProperty: true}));
+  }
   function scan(root, prefix) {
     for (const el of root.querySelectorAll("*")) {
       if (el.shadowRoot) scan(el.shadowRoot, prefix + location(el, root) + " >>> ");
+      if (el.matches('[role="tablist"]')) {
+        const tabs = [...el.querySelectorAll('[role="tab"]')].filter(tab =>
+          tab.closest('[role="tablist"]') === el && !tab.matches('[disabled],[aria-disabled="true"]') && visible(tab));
+        if (tabs.length > 1) switchers.push(prefix + location(el, root));
+      }
       if (!el.matches(selector)) continue;
       const type = kind(el);
-      if (!type || !el.getClientRects().length || el.closest("[inert]")) continue;
-      if (el.checkVisibility && !el.checkVisibility({opacityProperty: true, visibilityProperty: true})) continue;
+      if (!type || !visible(el)) continue;
       const css = getComputedStyle(el);
       if (css.visibility !== "visible" || Number(css.opacity) === 0) continue;
       controls.push({locator: prefix + location(el, root), kind: type,
@@ -50,5 +59,5 @@
     }
   }
   scan(document, "");
-  return {schema: 1, controls};
+  return {schema: 1, controls, switchers};
 })()

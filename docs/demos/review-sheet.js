@@ -34,14 +34,16 @@
             <div class="review-other-rows"></div>
           </div>
         </nav>
-        <div class="review-scroll">
-          <article id="review-detail" class="review-feature" aria-labelledby="review-feature-title">
-            <header class="review-intro">
-              <h3 id="review-feature-title" class="review-feature-title" aria-live="polite" aria-atomic="true"></h3>
-              <p class="review-strategy"></p>
-            </header>
-            <div class="review-pair"></div>
-          </article>
+        <div class="review-reader">
+          <div class="review-scroll" tabindex="0" role="region" aria-label="Change details">
+            <article id="review-detail" class="review-feature" aria-labelledby="review-feature-title">
+              <header class="review-intro">
+                <h3 id="review-feature-title" class="review-feature-title" aria-live="polite" aria-atomic="true"></h3>
+                <p class="review-strategy"></p>
+              </header>
+              <div class="review-pair"></div>
+            </article>
+          </div>
         </div>
       </div>
     </section>`;
@@ -131,6 +133,7 @@
   const next = navigation.querySelector(".review-next");
   const list = navigation.querySelector(".review-change-list");
   const indicator = list.querySelector(".review-indicator");
+  const readerFrame = sheet.querySelector(".review-reader");
   const reader = sheet.querySelector(".review-scroll");
   const compact = matchMedia("(max-width: 860px)");
   const still = matchMedia("(prefers-reduced-motion: reduce)");
@@ -144,18 +147,10 @@
   const sides = ["before", "after"];
   const preparedPairs = new Map();
   let selected = -1;
-  let panelResize;
   let inspectedButton;
   let leaving;
   let zoomFlight;
   const ease = "cubic-bezier(.24,.74,.25,1)";
-
-  function reveal(view, direction, startOpacity = .08) {
-    view.animate([
-      { opacity: startOpacity, transform: `translateX(${direction * 32}px)` },
-      { opacity: 1, transform: "translateX(0)" }
-    ], { duration: 315, easing: ease });
-  }
 
   function zoomOrigin() {
     const from = inspectedButton.querySelector(".review-crop").getBoundingClientRect();
@@ -184,7 +179,12 @@
     zoomImage.dataset.side = side;
     zoomSwitch.dataset.side = side;
     zoomImage.replaceChildren(frame);
-    if (zoom.open && !still.matches) reveal(frame, side === "after" ? 1 : -1, .85);
+    if (zoom.open && !still.matches) {
+      frame.animate([
+        { opacity: .85, transform: side === "after" ? "translateX(32px)" : "translateX(-32px)" },
+        { opacity: 1, transform: "translateX(0)" }
+      ], { duration: 315, easing: ease });
+    }
     zoomImage.scrollTo(0, 0);
     zoom.querySelector("figcaption").textContent = crop.caption;
     for (const option of zoomSwitch.querySelectorAll("button")) {
@@ -277,19 +277,21 @@
     old.inert = true;
     old.setAttribute("aria-hidden", "true");
     old.style.top = -reader.scrollTop + "px";
+    old.style.width = reader.clientWidth + "px";
     const intro = element("header", "review-intro");
     intro.append(element("div", "review-feature-title", feature.querySelector("h3").textContent),
       element("p", "review-strategy", feature.querySelector(".review-strategy").textContent));
     const evidence = element("div", "review-pair");
     evidence.append(...pair.children);
     old.append(intro, evidence);
-    reader.append(old);
+    readerFrame.append(old);
     leaving = old;
     const style = getComputedStyle(feature);
+    const offset = style.transform === "none" ? 0 : new DOMMatrixReadOnly(style.transform).m42;
     const exit = old.animate([
-      { opacity: style.opacity, transform: style.transform },
-      { opacity: 0, transform: `translateX(${direction * -25}px)` }
-    ], { duration: 185, easing: "ease-out" });
+      { opacity: style.opacity, transform: `translateY(${offset}px)` },
+      { opacity: 0, transform: `translateY(${offset - direction * 10}px)` }
+    ], { duration: 185, easing: "ease-out", fill: "forwards" });
     exit.onfinish = () => {
       old.remove();
       if (leaving === old) leaving = null;
@@ -301,9 +303,6 @@
     if (!note || index === selected) return;
     const animate = sheet.hasAttribute("data-visible") && !still.matches;
     const direction = Math.sign(index - selected);
-    const animateHeight = animate && !compact.matches;
-    const startHeight = animateHeight ? panel.offsetHeight : 0;
-    panelResize?.cancel();
     if (animate) leaveNote(direction);
     feature.getAnimations().forEach(animation => animation.cancel());
     selected = index;
@@ -323,15 +322,11 @@
     feature.querySelector(".review-strategy").textContent = note.strategy;
     pair.replaceChildren(...evidenceFor(note));
     reader.scrollTop = 0;
-    if (animate) reveal(feature, direction);
-    if (animateHeight) {
-      const endHeight = panel.offsetHeight;
-      if (startHeight !== endHeight) {
-        panelResize = panel.animate(
-          [{ height: startHeight + "px" }, { height: endHeight + "px" }],
-          { duration: 185, easing: "cubic-bezier(.22, .7, .24, 1)" }
-        );
-      }
+    if (animate) {
+      feature.animate([
+        { opacity: .15, transform: `translateY(${direction * 14}px)` },
+        { opacity: 1, transform: "translateY(0)" }
+      ], { duration: 315, easing: ease });
     }
   }
 
@@ -392,15 +387,12 @@
   navigation.addEventListener("focusout", event => {
     if (navigation.hasAttribute("data-expanded") && !navigation.contains(event.relatedTarget)) closeChooser(false);
   });
-  window.addEventListener("resize", () => {
-    panelResize?.cancel();
-    positionIndicator(false);
-  });
+  window.addEventListener("resize", () => positionIndicator(false));
   still.addEventListener("change", () => {
     if (!still.matches) return;
-    panelResize?.cancel();
     zoomFlight?.cancel();
     leaving?.remove();
+    leaving = null;
     for (const view of [feature, indicator, zoomImage.firstElementChild]) {
       view?.getAnimations().forEach(animation => animation.cancel());
     }
@@ -408,6 +400,7 @@
   compact.addEventListener("change", () => {
     const hadFocus = navigation.contains(document.activeElement);
     closeChooser(false);
+    positionIndicator(false);
     if (hadFocus) (compact.matches ? chooser : rows[selected]).focus({ preventScroll: true });
   });
   selectChange(0);

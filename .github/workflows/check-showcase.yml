@@ -1,0 +1,28 @@
+name: Check showcase
+on:
+  pull_request:
+    paths:
+      - 'docs/**'
+      - 'tools/showcase-continuity.test.cjs'
+      - '.github/workflows/check-showcase.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  continuity:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Install browser
+        run: |
+          npm install --prefix "$RUNNER_TEMP/showcase" --no-save playwright@1.61.1
+          "$RUNNER_TEMP/showcase/node_modules/.bin/playwright" install --with-deps --only-shell chromium
+      - name: Compare both cases and switch review notes
+        run: |
+          python3 -m http.server 8000 --bind 127.0.0.1 --directory docs &
+          server=$!
+          trap 'kill "$server"' EXIT
+          NODE_PATH="$RUNNER_TEMP/showcase/node_modules" node --test tools/showcase-continuity.test.cjs
