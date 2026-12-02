@@ -5,16 +5,15 @@
   if (!changes.length) return;
 
   const trigger = document.getElementById("review-trigger");
-  const inkControl = '<button type="button" class="review-ink-toggle" aria-label="Design markup" aria-pressed="true"><span aria-hidden="true"></span>Markup</button>';
+  const inkControl = '<button type="button" class="review-ink-toggle" aria-label="Design markup" aria-pressed="true"><svg aria-hidden="true" viewBox="0 0 16 16"><path d="m3.1 10.3 6.9-7 2.1 2.1-7 7-2.8.7zM8.8 4.6l2 2M8 13h5"/></svg>Markup</button>';
   const sheet = document.createElement("dialog");
   sheet.id = "review-sheet";
   sheet.setAttribute("aria-labelledby", "review-heading");
   sheet.innerHTML = `
     <div class="review-scrim" aria-hidden="true"></div>
     <section class="review-panel">
-      <div class="review-edge" aria-hidden="true"></div>
       <header class="review-bar">
-        <h2 id="review-heading" tabindex="-1" autofocus><span class="review-folder" aria-hidden="true"></span>Design review<span class="review-project"></span></h2>
+        <h2 id="review-heading" tabindex="-1" autofocus><span class="review-symbol" aria-hidden="true"></span>Design review<span class="review-project"></span></h2>
         <div class="review-tools">${inkControl}<button class="review-close review-x" type="button" aria-label="Close design review"></button></div>
       </header>
       <div class="review-workspace">
@@ -29,6 +28,7 @@
             </div>
           </div>
           <div class="review-change-list" id="review-change-list">
+            <span class="review-indicator" aria-hidden="true"></span>
             <h3 class="review-nav-heading">Changes</h3>
             <div class="review-featured-rows"></div>
             <div class="review-other-rows"></div>
@@ -130,17 +130,42 @@
   const previous = navigation.querySelector(".review-previous");
   const next = navigation.querySelector(".review-next");
   const list = navigation.querySelector(".review-change-list");
+  const indicator = list.querySelector(".review-indicator");
+  const reader = sheet.querySelector(".review-scroll");
   const compact = matchMedia("(max-width: 860px)");
   const still = matchMedia("(prefers-reduced-motion: reduce)");
   const feature = sheet.querySelector(".review-feature");
   const pair = feature.querySelector(".review-pair");
+  const zoomPanel = zoom.querySelector(".review-zoom-panel");
+  const zoomSwitch = zoom.querySelector(".review-switch");
   const zoomImage = zoom.querySelector(".review-zoom-image");
   const actualSize = zoom.querySelector(".review-actual");
   const toggles = [sheet, zoom].map(dialog => dialog.querySelector(".review-ink-toggle"));
   const sides = ["before", "after"];
+  const preparedPairs = new Map();
   let selected = -1;
   let panelResize;
   let inspectedButton;
+  let leaving;
+  let zoomFlight;
+  const ease = "cubic-bezier(.24,.74,.25,1)";
+
+  function reveal(view, direction, startOpacity = .08) {
+    view.animate([
+      { opacity: startOpacity, transform: `translateX(${direction * 32}px)` },
+      { opacity: 1, transform: "translateX(0)" }
+    ], { duration: 315, easing: ease });
+  }
+
+  function zoomOrigin() {
+    const from = inspectedButton.querySelector(".review-crop").getBoundingClientRect();
+    const to = zoomImage.querySelector(".review-crop").getBoundingClientRect();
+    const box = zoomPanel.getBoundingClientRect();
+    const scale = from.width / to.width;
+    const x = from.x - box.x - (to.x - box.x) * scale;
+    const y = from.y - box.y - (to.y - box.y) * scale;
+    return `translate(${x}px, ${y}px) scale(${scale})`;
+  }
 
   sheet.querySelector(".review-project").textContent = notes.title;
 
@@ -153,12 +178,16 @@
   }
 
   function showSide(side) {
+    if (zoom.hasAttribute("data-closing") || (zoom.open && zoomImage.dataset.side === side)) return;
     const crop = changes[selected][side];
+    const frame = markedCrop(crop);
     zoomImage.dataset.side = side;
-    zoomImage.replaceChildren(markedCrop(crop));
+    zoomSwitch.dataset.side = side;
+    zoomImage.replaceChildren(frame);
+    if (zoom.open && !still.matches) reveal(frame, side === "after" ? 1 : -1, .85);
     zoomImage.scrollTo(0, 0);
     zoom.querySelector("figcaption").textContent = crop.caption;
-    for (const option of zoom.querySelectorAll(".review-switch button")) {
+    for (const option of zoomSwitch.querySelectorAll("button")) {
       option.setAttribute("aria-pressed", String(option.dataset.side === side));
     }
   }
@@ -197,10 +226,23 @@
       zoomImage.removeAttribute("data-actual");
       actualSize.setAttribute("aria-pressed", "false");
       showSide(side);
+      zoomPanel.style.setProperty("--zoom-width", widest + "px");
       zoom.showModal();
+      if (!still.matches) {
+        zoomFlight = zoomPanel.animate([
+          { transform: zoomOrigin(), opacity: .12 }, { transform: "none", opacity: 1 }
+        ], { duration: 290, easing: ease });
+      }
     });
     figure.append(button, element("figcaption", "review-margin-note", crop.markup.label));
     return figure;
+  }
+
+  function evidenceFor(note) {
+    if (!preparedPairs.has(note)) {
+      preparedPairs.set(note, sides.map(side => evidence(note, side)));
+    }
+    return preparedPairs.get(note);
   }
 
   const rows = changes.map((note, index) => {
@@ -209,13 +251,6 @@
     row.type = "button";
     row.setAttribute("aria-controls", "review-detail");
     const featured = index < notes.featured.length;
-    if (featured) {
-      const thumb = document.createElement("img");
-      thumb.src = note.after.src;
-      thumb.alt = "";
-      thumb.className = "review-thumb";
-      row.append(thumb);
-    }
     row.append(element("span", "review-row-label", label));
     list.querySelector(featured ? ".review-featured-rows" : ".review-other-rows").append(row);
     row.addEventListener("click", () => {
@@ -225,13 +260,54 @@
     return row;
   });
 
+  function positionIndicator(animate) {
+    const row = rows[selected];
+    if (!row?.offsetWidth || list.inert) return;
+    const start = getComputedStyle(indicator).transform;
+    const end = `translateY(${row.offsetTop}px)`;
+    indicator.getAnimations().forEach(animation => animation.cancel());
+    indicator.style.height = row.offsetHeight + "px";
+    indicator.style.transform = end;
+    if (animate && !still.matches) indicator.animate([{ transform: start }, { transform: end }], { duration: 300, easing: ease });
+  }
+
+  function leaveNote(direction) {
+    leaving?.remove();
+    const old = element("div", "review-feature review-leaving");
+    old.inert = true;
+    old.setAttribute("aria-hidden", "true");
+    old.style.top = -reader.scrollTop + "px";
+    const intro = element("header", "review-intro");
+    intro.append(element("div", "review-feature-title", feature.querySelector("h3").textContent),
+      element("p", "review-strategy", feature.querySelector(".review-strategy").textContent));
+    const evidence = element("div", "review-pair");
+    evidence.append(...pair.children);
+    old.append(intro, evidence);
+    reader.append(old);
+    leaving = old;
+    const style = getComputedStyle(feature);
+    const exit = old.animate([
+      { opacity: style.opacity, transform: style.transform },
+      { opacity: 0, transform: `translateX(${direction * -25}px)` }
+    ], { duration: 185, easing: "ease-out" });
+    exit.onfinish = () => {
+      old.remove();
+      if (leaving === old) leaving = null;
+    };
+  }
+
   function selectChange(index) {
     const note = changes[index];
     if (!note || index === selected) return;
-    const animateHeight = sheet.hasAttribute("data-visible") && !compact.matches && !still.matches;
+    const animate = sheet.hasAttribute("data-visible") && !still.matches;
+    const direction = Math.sign(index - selected);
+    const animateHeight = animate && !compact.matches;
     const startHeight = animateHeight ? panel.offsetHeight : 0;
     panelResize?.cancel();
+    if (animate) leaveNote(direction);
+    feature.getAnimations().forEach(animation => animation.cancel());
     selected = index;
+    positionIndicator(animate);
     const label = note.navLabel || note.title;
     rows.forEach((row, position) => {
       row.tabIndex = position === selected ? 0 : -1;
@@ -245,8 +321,9 @@
     feature.dataset.note = note.id;
     feature.querySelector("h3").textContent = note.title;
     feature.querySelector(".review-strategy").textContent = note.strategy;
-    pair.replaceChildren(...sides.map(side => evidence(note, side)));
-    sheet.querySelector(".review-scroll").scrollTop = 0;
+    pair.replaceChildren(...evidenceFor(note));
+    reader.scrollTop = 0;
+    if (animate) reveal(feature, direction);
     if (animateHeight) {
       const endHeight = panel.offsetHeight;
       if (startHeight !== endHeight) {
@@ -261,11 +338,14 @@
   function closeChooser(restoreFocus) {
     chooser.setAttribute("aria-expanded", "false");
     navigation.removeAttribute("data-expanded");
+    list.inert = compact.matches;
     if (restoreFocus) chooser.focus({ preventScroll: true });
   }
 
   function openChooser() {
     navigation.setAttribute("data-expanded", "");
+    list.inert = false;
+    positionIndicator(false);
     chooser.setAttribute("aria-expanded", "true");
     rows[selected].focus({ preventScroll: true });
     rows[selected].scrollIntoView({ block: "nearest" });
@@ -312,8 +392,19 @@
   navigation.addEventListener("focusout", event => {
     if (navigation.hasAttribute("data-expanded") && !navigation.contains(event.relatedTarget)) closeChooser(false);
   });
-  window.addEventListener("resize", () => panelResize?.cancel());
-  still.addEventListener("change", () => panelResize?.cancel());
+  window.addEventListener("resize", () => {
+    panelResize?.cancel();
+    positionIndicator(false);
+  });
+  still.addEventListener("change", () => {
+    if (!still.matches) return;
+    panelResize?.cancel();
+    zoomFlight?.cancel();
+    leaving?.remove();
+    for (const view of [feature, indicator, zoomImage.firstElementChild]) {
+      view?.getAnimations().forEach(animation => animation.cancel());
+    }
+  });
   compact.addEventListener("change", () => {
     const hadFocus = navigation.contains(document.activeElement);
     closeChooser(false);
@@ -321,42 +412,15 @@
   });
   selectChange(0);
 
-  for (const folder of document.querySelectorAll(".review-folder")) {
-    for (let leaf = 0; leaf < 3; leaf++) folder.append(element("i", "review-leaf"));
-  }
-
-  // Keep the reflections on the glass. The screenshots stay in their original plane.
-  for (const surface of document.querySelectorAll(".review-lens, .review-bar")) {
-    let frame = 0;
-    let latest;
-    surface.addEventListener("pointermove", event => {
-      if (event.pointerType === "touch" || still.matches) return;
-      latest = event;
-      if (frame) return;
-      frame = requestAnimationFrame(() => {
-        frame = 0;
-        const box = surface.getBoundingClientRect();
-        const x = Math.max(0, Math.min(1, (latest.clientX - box.left) / box.width));
-        surface.style.setProperty("--light-x", (100 * x).toFixed(1) + "%");
-        surface.style.setProperty("--tip", (6 * x - 3).toFixed(2) + "deg");
-        surface.toggleAttribute("data-lit", true);
-      });
-    });
-    function releaseLight() {
-      cancelAnimationFrame(frame);
-      frame = 0;
-      surface.removeAttribute("data-lit");
-      surface.style.removeProperty("--tip");
-    }
-    surface.addEventListener("pointerleave", releaseLight);
-    surface.addEventListener("pointercancel", releaseLight);
-  }
+  closeChooser(false);
 
   let motion = 0;
   function openSheet() {
     motion++;
     if (!sheet.open) {
       sheet.showModal();
+      changes.forEach(evidenceFor);
+      positionIndicator(false);
       getComputedStyle(panel).transform;
     }
     sheet.setAttribute("data-visible", "");
@@ -376,16 +440,25 @@
     }
   }
 
-  function closeZoom() {
-    if (!zoom.open) return;
+  async function closeZoom() {
+    if (!zoom.open || zoom.hasAttribute("data-closing")) return;
+    zoom.setAttribute("data-closing", "");
+    if (!still.matches) {
+      const style = getComputedStyle(zoomPanel);
+      const start = { transform: style.transform, opacity: style.opacity };
+      zoomFlight?.cancel();
+      zoomFlight = zoomPanel.animate([start, { transform: zoomOrigin(), opacity: 0 }], { duration: 200, easing: "ease-in" });
+      await Promise.allSettled([zoomFlight.finished]);
+    }
     zoom.close();
+    zoom.removeAttribute("data-closing");
     inspectedButton?.focus({ preventScroll: true });
   }
 
   function containTab(event) {
     if (event.key !== "Tab") return;
     const controls = [...event.currentTarget.querySelectorAll("button, [tabindex='0']")]
-      .filter(control => !control.disabled && control.tabIndex >= 0 && control.getClientRects().length);
+      .filter(control => !control.disabled && control.tabIndex >= 0 && !control.closest("[inert]") && control.getClientRects().length);
     const first = controls[0];
     const last = controls[controls.length - 1];
     if (event.shiftKey && (document.activeElement === first || document.activeElement.hasAttribute("autofocus"))) {
