@@ -79,6 +79,8 @@ h1 em { font-weight: 400; color: #c7c5c0; }
 .spread { display: grid; grid-template-columns: minmax(0, .74fr) minmax(0, 1fr); gap: clamp(24px, 2.3vw, 39px); align-items: center; padding-block: clamp(25px, 2.5vw, 42px); }
 figure { min-width: 0; }
 figcaption { display: flex; flex-wrap: wrap; align-items: baseline; gap: 8px; margin-bottom: 11px; line-height: 1.25; font-size: 13px; }
+.try-demo { display: inline-flex; align-items: center; gap: 4px; margin-left: auto; min-height: 32px; padding-inline: 4px; margin-block: -8px; }
+.try-demo .icon { width: 14px; }
 figcaption strong { font-weight: 600; }
 figcaption span { color: #bdbdbb; }
 .print { overflow: hidden; border-radius: 3px; background: #fffcf7; box-shadow: 0 5px 10px -3px #080a074d, 0 17px 28px -12px #080a077d; }
@@ -87,8 +89,8 @@ figcaption span { color: #bdbdbb; }
 figure p { max-width: 40ch; margin-top: 12px; }
 .case-links { grid-column: 1/-1; flex-wrap: wrap; gap: 20px; padding-bottom: 20px; }
 .case-links a { gap: 6px; min-height: 36px; font-size: 13px; }
-.case-links a + a { color: #cececb; }
-.case-links a + a .icon { width: 15px; }
+.case-links a { color: #cececb; }
+.case-links a .icon { width: 15px; }
 .notebook[data-ready] .case-links { position: absolute; right: var(--pad); top: 24px; padding: 0; }
 .installation { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: clamp(35px, 3.5vw, 60px) 1% clamp(45px, 4vw, 70px); }
 .installation h2 { font-size: clamp(37px,3.1vw,50px); line-height: 1.08; letter-spacing: -.025em; }
@@ -98,7 +100,7 @@ figure p { max-width: 40ch; margin-top: 12px; }
 .command button { display: grid; place-content: center; margin-left: auto; flex: none; min-width: 36px; min-height: 36px; padding: 8px; color: #ebebe7; border: 0; background: #343433; border-radius: 3px; cursor: pointer; }
 .command button[data-copied] { background: #464645; }
 @media (hover: hover) {
-  .repository:hover, .source:hover, .case-links a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .repository:hover, .source:hover, .try-demo:hover, .case-links a:hover { text-decoration: underline; text-underline-offset: 4px; }
   .masthead .install-link:hover { background: #d3d2cc; }
   .case-switch a:not([aria-selected="true"]):hover { color: white; background: #323232; }
   .command button:hover { background: #464644; }
@@ -143,6 +145,7 @@ figure p { max-width: 40ch; margin-top: 12px; }
   .spread { grid-template-columns: minmax(0,1fr); gap: 24px; padding-block: 18px; }
   .after { grid-row: 1; }
   figcaption { font-size: 12px; gap: 6px; margin-bottom: 8px; }
+  .try-demo { min-height: 40px; margin-block: -10px; }
   figure p { font-size: 13px; margin-top: 8px; }
   .before { width: 85%; }
   .case-links, .notebook[data-ready] .case-links { position: static; padding: 0 0 14px; gap: 22px; }
