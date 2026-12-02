@@ -32,7 +32,7 @@ Same question, same two decisions. **Thu 3 PM · Priya. Fri 10 AM · Alex.** Rea
 
 **[Drag to compare Dashboard →](https://pandazki.im/vibe-skills/demos/dashboard/)** · [Open the design notes](https://pandazki.im/vibe-skills/demos/dashboard/?review=1)
 
-Drag the divider to reveal the same part of each page. Choose **Before** or **After** to use it. Open **Review changes** for close-ups of the original, the revision, and the design choice behind each change. GPT-6.2 Sol built the starting pages. GPT-6.2 Astra refined them against the references. Both versions use the same sample data. The review sheet borrows its frosted pocket, reflected light, and moving color floor from affectUI Pro. [Watch it open](https://pandazki.im/vibe-skills/showcase/design-review.mp4) · [Glass Folder](https://www.affectui.com/illustrations/glass-folder) · [Gradient Floor](https://www.affectui.com/motion/gradient-floor) · [Tilt Card](https://www.affectui.com/motion/tilt-card)
+Drag the divider to reveal the same part of each page. Choose **Before** or **After** to use it. Open **Review changes** for close-ups of the original, the revision, and the design choice behind each change. GPT-6.2 Sol built the starting pages. GPT-6.2 Astra refined them against the references. Both versions use the same sample data. The smoked-glass frame takes its tonal selection from affectUI’s dark Command Menu. The folder opens into a sheet of annotated screenshot pairs. [Watch it open](https://pandazki.im/vibe-skills/showcase/design-review.mp4?v=graphite1) · [Command Menu](https://www.affectui.com/components/command-menu) · [Glass Folder](https://www.affectui.com/illustrations/glass-folder)
 
 ## Try it on your own app
 
