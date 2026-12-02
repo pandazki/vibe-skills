@@ -131,13 +131,15 @@
   const next = navigation.querySelector(".review-next");
   const list = navigation.querySelector(".review-change-list");
   const compact = matchMedia("(max-width: 860px)");
+  const still = matchMedia("(prefers-reduced-motion: reduce)");
   const feature = sheet.querySelector(".review-feature");
   const pair = feature.querySelector(".review-pair");
   const zoomImage = zoom.querySelector(".review-zoom-image");
   const actualSize = zoom.querySelector(".review-actual");
   const toggles = [sheet, zoom].map(dialog => dialog.querySelector(".review-ink-toggle"));
   const sides = ["before", "after"];
-  let selected = 0;
+  let selected = -1;
+  let panelResize;
   let inspectedButton;
 
   sheet.querySelector(".review-project").textContent = notes.title;
@@ -225,7 +227,10 @@
 
   function selectChange(index) {
     const note = changes[index];
-    if (!note) return;
+    if (!note || index === selected) return;
+    const animateHeight = sheet.hasAttribute("data-visible") && !compact.matches && !still.matches;
+    const startHeight = animateHeight ? panel.offsetHeight : 0;
+    panelResize?.cancel();
     selected = index;
     const label = note.navLabel || note.title;
     rows.forEach((row, position) => {
@@ -242,6 +247,15 @@
     feature.querySelector(".review-strategy").textContent = note.strategy;
     pair.replaceChildren(...sides.map(side => evidence(note, side)));
     sheet.querySelector(".review-scroll").scrollTop = 0;
+    if (animateHeight) {
+      const endHeight = panel.offsetHeight;
+      if (startHeight !== endHeight) {
+        panelResize = panel.animate(
+          [{ height: startHeight + "px" }, { height: endHeight + "px" }],
+          { duration: 185, easing: "cubic-bezier(.22, .7, .24, 1)" }
+        );
+      }
+    }
   }
 
   function closeChooser(restoreFocus) {
@@ -298,6 +312,8 @@
   navigation.addEventListener("focusout", event => {
     if (navigation.hasAttribute("data-expanded") && !navigation.contains(event.relatedTarget)) closeChooser(false);
   });
+  window.addEventListener("resize", () => panelResize?.cancel());
+  still.addEventListener("change", () => panelResize?.cancel());
   compact.addEventListener("change", () => {
     const hadFocus = navigation.contains(document.activeElement);
     closeChooser(false);
@@ -310,7 +326,6 @@
   }
 
   // Keep the reflections on the glass. The screenshots stay in their original plane.
-  const still = matchMedia("(prefers-reduced-motion: reduce)");
   for (const surface of document.querySelectorAll(".review-lens, .review-bar")) {
     let frame = 0;
     let latest;
