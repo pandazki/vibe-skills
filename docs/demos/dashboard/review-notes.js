@@ -23,11 +23,11 @@ window.reviewNotes = {
         }
       },
       "after": {
-        "src": "review-media/date-range-after.webp?v=theme4",
+        "src": "review-media/date-range-after.webp?v=light5",
         "width": 484,
         "height": 354,
-        "alt": "The themed date menu is open with Last 7 days selected, its November 24–30 dates, and a Last 30 days option.",
-        "caption": "The same Last 7 days choice opens in the dashboard theme, with actual dates under each option.",
+        "alt": "The light date menu is open with Last 7 days selected, its November 24–30 dates, and a Last 30 days option.",
+        "caption": "The same Last 7 days choice opens on the light dashboard, with actual dates under each option.",
         "markup": {
           "label": "Last 7 days, with its dates",
           "strokes": [
@@ -37,10 +37,10 @@ window.reviewNotes = {
               "to": [40.0826, 46.6102]
             }
           ],
-          "onDark": true
+          "onDark": false
         }
       },
-      "strategy": "Bring the open selector into the dashboard theme. Keep both periods and add their dates so the choice is clear before selection."
+      "strategy": "Bring the open selector onto the light dashboard. Keep both periods and add their dates so the choice is clear before selection."
     },
     {
       "id": "triage",
@@ -63,11 +63,11 @@ window.reviewNotes = {
         }
       },
       "after": {
-        "src": "review-media/triage-after.webp?v=theme4",
+        "src": "review-media/triage-after.webp?v=light5",
         "width": 756,
         "height": 438,
-        "alt": "Payments sync is expanded in the queue with its timeout cause, Mina, five affected runs and the themed Resolve action.",
-        "caption": "The same Resolve action uses the new dashboard palette inside the expanded Payments incident.",
+        "alt": "Payments sync is expanded in the queue with its timeout cause, Mina, five affected runs and a charcoal Resolve action.",
+        "caption": "The same Resolve action uses a charcoal button inside the expanded Payments incident.",
         "markup": {
           "label": "Resolve Payments",
           "strokes": [
@@ -76,7 +76,8 @@ window.reviewNotes = {
               "from": [14.2857, 84.482],
               "to": [26.3393, 84.482]
             }
-          ]
+          ],
+          "onDark": true
         }
       },
       "strategy": "Keep the cause, owner, impact and Resolve action together. Use one action treatment across the refreshed dashboard."
@@ -117,11 +118,11 @@ window.reviewNotes = {
         }
       },
       "after": {
-        "src": "review-media/headline-figures-after.webp?v=theme4",
+        "src": "review-media/headline-figures-after.webp?v=light5",
         "width": 756,
         "height": 500,
-        "alt": "Four metric cards in the refreshed theme show 248 total runs, 96.8 percent success, 8 failed runs and 2 live open incidents.",
-        "caption": "The refreshed theme keeps all four readings together: 248 runs, 96.8% success, 8 failed runs and 2 live open incidents.",
+        "alt": "Four metric cards on the light dashboard show 248 total runs, 96.8 percent success, 8 failed runs and 2 live open incidents.",
+        "caption": "The light dashboard keeps all four readings together: 248 runs, 96.8% success, 8 failed runs and 2 live open incidents.",
         "markup": {
           "label": "Read the same four figures",
           "strokes": [
@@ -146,7 +147,7 @@ window.reviewNotes = {
               "to": [57.8042, 85.4]
             }
           ],
-          "onDark": true
+          "onDark": false
         }
       },
       "strategy": "affectUI Metrics Dashboard keeps headline KPIs together for comparison. Preserve the original's clear group at the top and label Relay's period figures separately from live open incidents."
@@ -174,7 +175,7 @@ window.reviewNotes = {
         }
       },
       "after": {
-        "src": "review-media/next-incident-after.webp?v=theme4",
+        "src": "review-media/next-incident-after.webp?v=light5",
         "width": 756,
         "height": 558,
         "alt": "A Resolved status sits beside Payments sync. Below it, Search indexing opens with Theo's name, three affected runs, its cause and actions.",
@@ -188,7 +189,7 @@ window.reviewNotes = {
               "to": [30.9524, 27.4194]
             }
           ],
-          "onDark": true
+          "onDark": false
         }
       },
       "strategy": "Advance to the next open case after confirmation. Keep the finished row available for activity and undo."
@@ -214,7 +215,7 @@ window.reviewNotes = {
         }
       },
       "after": {
-        "src": "review-media/failure-breakdown-after.webp?v=theme4",
+        "src": "review-media/failure-breakdown-after.webp?v=light5",
         "width": 624,
         "height": 556,
         "alt": "Two horizontal bars show five failed runs for Payments sync and three for Search indexing in the last seven days.",
@@ -228,7 +229,7 @@ window.reviewNotes = {
               "to": [37.0192, 57.9137]
             }
           ],
-          "onDark": true
+          "onDark": false
         }
       },
       "strategy": "Rank workflows by failed runs in the selected period. Print each count beside its name so a bar never has to carry the number alone."
@@ -254,11 +255,11 @@ window.reviewNotes = {
         }
       },
       "after": {
-        "src": "review-media/daily-volume-after.webp?v=theme4",
+        "src": "review-media/daily-volume-after.webp?v=light5",
         "width": 756,
         "height": 214,
-        "alt": "Seven daily bars are labeled 28, 34, 31, 40, 38, 34 and 43 for November 24 through 30.",
-        "caption": "Each daily bar carries its count in the refreshed chart. November 30 has 43 runs.",
+        "alt": "Seven daily points on a line are labeled 28, 34, 31, 40, 38, 34 and 43 for November 24 through 30.",
+        "caption": "Each daily point carries its count in the refreshed chart. November 30 has 43 runs.",
         "markup": {
           "label": "Print the daily count",
           "strokes": [
@@ -268,10 +269,10 @@ window.reviewNotes = {
               "to": [93.5185, 16.3551]
             }
           ],
-          "onDark": true
+          "onDark": false
         }
       },
-      "strategy": "Use a separate bar for each day and print the count above it in the weekly view."
+      "strategy": "Label each daily point with its count in the weekly view."
     }
   ]
 };
