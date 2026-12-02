@@ -21,7 +21,7 @@ npx skills add pandazki/vibe-skills -a codex claude-code -y
 
 Same question, same two decisions. **Thu 3 PM · Priya. Fri 10 AM · Alex.** Read both straight from the reply on your phone. Need to change the handoff? Open the document, edit the deadline on the page, and download it. Your draft is still there when you return.
 
-**[Drag to compare Agent Chat →](https://pandazki.im/vibe-skills/demos/agent-chat/)** · [Open the design notes](https://pandazki.im/vibe-skills/demos/agent-chat/?review=1) · [Watch the handoff edit](https://pandazki.im/vibe-skills/showcase/edit-a-handoff.mp4)
+**[Drag to compare Agent Chat →](https://pandazki.im/vibe-skills/demos/agent-chat/)** · [Open the design notes](https://pandazki.im/vibe-skills/demos/agent-chat/?review=1) · [Watch the handoff edit](https://pandazki.im/vibe-skills/showcase/edit-a-handoff.mp4?v=relay2)
 
 ## Dashboard · let the agent find a reference
 
@@ -36,13 +36,13 @@ Same question, same two decisions. **Thu 3 PM · Priya. Fri 10 AM · Alex.** Rea
 
 **[Drag to compare Dashboard →](https://pandazki.im/vibe-skills/demos/dashboard/)** · [Open the design notes](https://pandazki.im/vibe-skills/demos/dashboard/?review=1)
 
-Drag the divider to reveal the same part of each page. Choose **Before** or **After** to use it. Open **Review changes** for close-ups of the original, the revision, and the design choice behind each change. GPT-6.2 Sol built the starting pages. GPT-6.2 Astra refined them against the references. Both versions use the same sample data. The design notes credit two additional studies from affectUI. Command Menu informed the contrast between selected and resting controls. Glass Folder informed the opening gesture. [Watch it open](https://pandazki.im/vibe-skills/showcase/design-review.mp4?v=graphite1) · [Command Menu](https://www.affectui.com/components/command-menu) · [Glass Folder](https://www.affectui.com/illustrations/glass-folder)
+Drag the divider to reveal the same part of each page. Choose **Before** or **After** to use it. Open **Review changes** for close-ups of the original, the revision, and the design choice behind each change. GPT-6.2 Sol built the starting pages. GPT-6.2 Astra refined them against the references. Both versions use the same sample data. Two affectUI studies informed the review panel itself. We studied selection contrast in Command Menu and the opening gesture in Glass Folder. [Watch it open](https://pandazki.im/vibe-skills/showcase/design-review.mp4?v=relay2) · [Command Menu](https://www.affectui.com/components/command-menu) · [Glass Folder](https://www.affectui.com/illustrations/glass-folder)
 
 ## Try it on your own app
 
 Start with the [general skill](bruh-take-notes/skills/bruh-take-notes/SKILL.md). Bring a screenshot, product, or recording, or describe a user task and let the agent research relevant examples. Ask for a single flow or a full visual audit. By default the agent preserves the product’s design language. You can also ask it to explore a new direction.
 
-Choose a focused edition when you want to study a particular collection.
+Choose a focused edition when you want to study a particular collection. If you install skills individually, include the general skill for its shared audit tools.
 
 | Skill | Where to look |
 | --- | --- |

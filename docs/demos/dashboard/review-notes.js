@@ -16,7 +16,7 @@ window.reviewNotes = {
         }
       },
       after: {
-        src: "review-media/next-incident-after.webp",
+        src: "review-media/next-incident-after.webp?v=relay2",
         width: 756,
         height: 562,
         alt: "A check and the word Resolved sit beside Payments sync. Below it, Search indexing opens with a larger title, Theo’s name and three failed runs.",
@@ -43,7 +43,7 @@ window.reviewNotes = {
         }
       },
       after: {
-        src: "review-media/triage-after.webp",
+        src: "review-media/triage-after.webp?v=relay2",
         width: 756,
         height: 462,
         alt: "The open Payments sync row shows Mina, five failures, the payment-provider timeout, and Acknowledge and Resolve controls.",
@@ -70,7 +70,7 @@ window.reviewNotes = {
         }
       },
       after: {
-        src: "review-media/date-range-after.webp",
+        src: "review-media/date-range-after.webp?v=relay2",
         width: 780,
         height: 206,
         alt: "The Operations dashboard header pairs its closed Last 30 days selector with Nov 1–30, 2026.",
@@ -99,7 +99,7 @@ window.reviewNotes = {
         }
       },
       after: {
-        src: "review-media/failure-breakdown-after.webp",
+        src: "review-media/failure-breakdown-after.webp?v=relay2",
         width: 544,
         height: 504,
         alt: "Eight of 248 runs failed. Five solid cells correspond to Payments sync and three hatched cells to Search indexing. Each workflow has a printed count.",
@@ -126,7 +126,7 @@ window.reviewNotes = {
         }
       },
       after: {
-        src: "review-media/daily-volume-after.webp",
+        src: "review-media/daily-volume-after.webp?v=relay2",
         width: 756,
         height: 256,
         alt: "Seven daily bars are labeled 28, 34, 31, 40, 38, 34 and 43 for November 24 through 30.",

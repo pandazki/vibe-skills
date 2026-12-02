@@ -16,7 +16,7 @@ window.reviewNotes = {
         }
       },
       after: {
-        src: "review-media/composer-after.webp",
+        src: "review-media/composer-after.webp?v=relay2",
         width: 780,
         height: 226,
         alt: "The Rollout checklist.pdf chip sits above the draft. A paperclip starts the typing row and a dark Send arrow ends it.",
@@ -43,7 +43,7 @@ window.reviewNotes = {
         }
       },
       after: {
-        src: "review-media/handoff-edit-after.webp",
+        src: "review-media/handoff-edit-after.webp?v=relay2",
         width: 716,
         height: 408,
         alt: "A dark outline surrounds Fri 2 PM in Alex’s Due cell. Dashed lines mark the other editable fields.",
@@ -70,7 +70,7 @@ window.reviewNotes = {
         }
       },
       after: {
-        src: "review-media/citation-after.webp",
+        src: "review-media/citation-after.webp?v=relay2",
         width: 732,
         height: 302,
         alt: "The Launch brief page 4 link sits beside QA has signed off. The excerpt highlights “QA sign-off: complete.”",
@@ -99,7 +99,7 @@ window.reviewNotes = {
         }
       },
       after: {
-        src: "review-media/thread-header-after.webp",
+        src: "review-media/thread-header-after.webp?v=relay2",
         width: 780,
         height: 108,
         alt: "The mobile chat header shows the conversations menu and Friday handoff on a single line.",
@@ -126,7 +126,7 @@ window.reviewNotes = {
         }
       },
       after: {
-        src: "review-media/deadlines-after.webp",
+        src: "review-media/deadlines-after.webp?v=relay2",
         width: 732,
         height: 386,
         alt: "Thursday at 3 PM lines up with Approve release notes and Priya. Friday at 10 AM lines up with Confirm the rollout window and Alex.",
