@@ -3,15 +3,16 @@ window.reviewNotes = {
   featured: [
     {
       id: "composer",
-      title: "Keep the filename, drop the repeated status",
+      navLabel: "Attachment",
+      title: "Keep the file visible and the draft compact",
       before: {
         src: "review-media/composer-before.webp",
         width: 780,
         height: 432,
         alt: "A message draft, the Rollout checklist PDF card, and the Attach and Send buttons occupy three rows. Ready to send appears twice.",
-        caption: "The queued PDF gets a card of its own. “Ready to send” appears on the card and below the composer.",
+        caption: "The PDF occupies its own card, and Ready to send appears twice.",
         markup: {
-          label: "One file, two status labels",
+          label: "A card for one file",
           strokes: [{ kind: "underline", from: [18.97, 49.28], to: [52.05, 49.28] }]
         }
       },
@@ -20,25 +21,26 @@ window.reviewNotes = {
         width: 780,
         height: 226,
         alt: "The Rollout checklist.pdf chip sits above the draft. A paperclip starts the typing row and a dark Send arrow ends it.",
-        caption: "The filename stays above the draft. The outline shows where you’re typing.",
+        caption: "The filename sits above the draft, with Attach and Send on the typing row.",
         markup: {
-          label: "One file, one chip",
+          label: "The filename is enough",
           strokes: [{ kind: "underline", from: [15.9, 35.84], to: [43.97, 35.84] }]
         }
       },
-      strategy: "The file chip shows what will go out. Put Attach, the draft and Send on one line to free up space for the conversation."
+      strategy: "Rollout checklist.pdf remains visible above the draft, while the two Ready to send labels give way to a shorter composer."
     },
     {
       id: "handoff-edit",
-      title: "Change a deadline in the handoff",
+      navLabel: "Handoff editing",
+      title: "Edit the deadline in the handoff",
       before: {
         src: "review-media/handoff-edit-before.webp",
         width: 684,
         height: 530,
-        alt: "The original reply gives Alex a 10 AM deadline. A later message from the user asks to move it to Friday at 2 PM.",
-        caption: "The correction becomes another message. Friday at 10 AM is still in the original reply.",
+        alt: "The reply still gives Alex a Friday 10 AM deadline. A later user message asks to move it to Friday at 2 PM.",
+        caption: "The correction is a new chat message; the earlier reply still says Friday at 10 AM.",
         markup: {
-          label: "Correction stuck in chat",
+          label: "A correction in chat",
           strokes: [{ kind: "underline", from: [67.5, 91.3], to: [83.3, 91.3] }]
         }
       },
@@ -47,25 +49,26 @@ window.reviewNotes = {
         width: 716,
         height: 408,
         alt: "A dark outline surrounds Fri 2 PM in Alex’s Due cell. Dashed lines mark the other editable fields.",
-        caption: "The outline follows the active field. Alex’s revised time sits beside his name and rollout decision.",
+        caption: "Alex’s due cell now says Fri 2 PM, beside his name and decision.",
         markup: {
-          label: "Edit the due cell",
+          label: "The corrected due cell",
           strokes: [{ kind: "underline", from: [71.65, 77.7], to: [85.47, 77.7] }]
         }
       },
-      strategy: "Open the handoff from the reply and edit the field on the page. Copy and Download use that revised document."
+      strategy: "Alex’s revised Friday 2 PM deadline becomes part of the handoff used by Copy and Download."
     },
     {
       id: "citation",
-      title: "Check the source without moving the reply",
+      navLabel: "Source citation",
+      title: "Check the source beside the claim",
       before: {
         src: "review-media/citation-before.webp",
         width: 652,
         height: 292,
         alt: "The expanded Launch brief PDF card has a Page 4 label above the excerpt inside the card.",
-        caption: "Opening the PDF citation adds the excerpt to the body of the message.",
+        caption: "Opening the source card adds the full excerpt inside the reply.",
         markup: {
-          label: "Quote stretches the reply",
+          label: "Excerpt inside the reply",
           strokes: [{ kind: "underline", from: [7.8, 84.9], to: [46.5, 84.9] }]
         }
       },
@@ -74,27 +77,28 @@ window.reviewNotes = {
         width: 732,
         height: 302,
         alt: "The Launch brief page 4 link sits beside QA has signed off. The excerpt highlights “QA sign-off: complete.”",
-        caption: "Open page 4 beside the QA status. The highlighted words show where the brief confirms it.",
+        caption: "The page reference sits beside the QA claim, with its supporting words highlighted below.",
         markup: {
-          label: "The source’s exact words",
+          label: "The words that confirm it",
           strokes: [{ kind: "underline", from: [7.24, 81.46], to: [46.17, 81.46] }]
         }
       },
-      strategy: "Anchor the quote to its page reference so readers can verify the wording and return to the same spot."
+      strategy: "The page 4 excerpt highlights QA sign-off: complete beside the claim it supports."
     }
   ],
   more: [
     {
       id: "thread-header",
-      title: "Let the thread title stand alone",
+      navLabel: "Thread header",
+      title: "Find the thread by its title",
       before: {
         src: "review-media/thread-header-before.webp",
         width: 780,
         height: 130,
         alt: "The mobile chat header shows Friday handoff above Relay assistant, with a purple Assistant online pill at the far right.",
-        caption: "The thread title shares the header with “Relay assistant” and a fixed “Assistant online” badge.",
+        caption: "The title shares two lines with Relay assistant and an Assistant online badge.",
         markup: {
-          label: "Two lines for identity",
+          label: "Repeated assistant identity",
           strokes: [{ kind: "underline", from: [14.9, 82.3], to: [36.2, 82.3] }]
         }
       },
@@ -103,25 +107,26 @@ window.reviewNotes = {
         width: 780,
         height: 108,
         alt: "The mobile chat header shows the conversations menu and Friday handoff on a single line.",
-        caption: "Friday handoff names the thread in one line beside the conversations menu.",
+        caption: "Friday handoff stands on one line beside the conversation switcher.",
         markup: {
-          label: "Name the thread once",
+          label: "The conversation title",
           strokes: [{ kind: "underline", from: [14.62, 66.67], to: [38.85, 66.67] }]
         }
       },
-      strategy: "Reserve the header for orientation. Readers can see which conversation is open and where to switch."
+      strategy: "Friday handoff occupies a single line beside the switcher, with the repeated assistant name and online badge removed."
     },
     {
       id: "deadlines",
-      title: "Put the deadlines beside the decisions",
+      navLabel: "Deadlines",
+      title: "Scan the deadlines beside each decision",
       before: {
         src: "review-media/deadlines-before.webp",
         width: 680,
         height: 330,
         alt: "Two bullets say Priya must approve the release notes by Thursday at 3 PM and Alex must confirm the rollout window by Friday at 10 AM.",
-        caption: "Each bullet starts with the topic. You have to read to the end to find the deadline.",
+        caption: "Each bullet leads with a topic and puts the deadline later in the sentence.",
         markup: {
-          label: "Time buried in prose",
+          label: "Deadline inside a sentence",
           strokes: [{ kind: "underline", from: [29, 63.9], to: [52.5, 63.9] }]
         }
       },
@@ -130,13 +135,13 @@ window.reviewNotes = {
         width: 732,
         height: 386,
         alt: "Thursday at 3 PM lines up with Approve release notes and Priya. Friday at 10 AM lines up with Confirm the rollout window and Alex.",
-        caption: "Read down the left column for the times. The decision and its owner share a row.",
+        caption: "The times align at the left; each decision and its owner share a row.",
         markup: {
-          label: "Give time a column",
+          label: "Time has its own column",
           strokes: [{ kind: "underline", from: [2.87, 50.52], to: [15.71, 50.52] }]
         }
       },
-      strategy: "Give deadlines a fixed place at the left, start each action with a verb, and put the owner directly beneath it."
+      strategy: "Thursday at 3 PM and Friday at 10 AM align beside their decisions, with Priya and Alex directly beneath their actions."
     }
   ]
 };
