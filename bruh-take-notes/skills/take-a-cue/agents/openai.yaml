@@ -1,6 +1,6 @@
 interface:
   display_name: "Take a Cue"
   short_description: "Alternate name for reference-guided UI refinement"
-  default_prompt: "用 $take-a-cue 参考所附材料打磨当前界面。"
+  default_prompt: "用 $take-a-cue 从我给的资料或你找到的原作研究设计选择，用项目原语打磨当前界面。"
 policy:
   allow_implicit_invocation: false

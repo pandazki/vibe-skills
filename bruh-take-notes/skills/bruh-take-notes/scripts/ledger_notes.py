@@ -204,9 +204,10 @@ def decision_and_note(evidence_pass, row, *, changed):
     if not stable_id(note_id) or evidence_pass.notes.get(note_id) is None:
         raise ValueError("takeNote.id 须指向一条唯一的参考笔记")
     note = evidence_pass.note(note_id)
+    # Old receipts fingerprint an omitted mode as "borrow".
     mode = decision.get("mode", "borrow")
-    if mode not in ("borrow", "recreate"):
-        raise ValueError("takeNote.mode 使用 borrow 或 recreate")
+    if mode not in ("adapt", "visual-match", "borrow", "recreate"):
+        raise ValueError("takeNote.mode 使用 adapt 或 visual-match")
     observation = note["record"]["observation"]
     translation = claim(decision.get("translation"), "takeNote.translation")
     if comparable(translation) == comparable(observation):

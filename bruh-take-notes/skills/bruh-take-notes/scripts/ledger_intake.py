@@ -1,4 +1,4 @@
-"""Confirmed run boundaries, shared by both refinement skills."""
+"""Confirmed run boundaries, shared by the refinement skills."""
 
 
 def require_intake(data):

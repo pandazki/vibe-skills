@@ -6,13 +6,13 @@
   },
   "metadata": {
     "description": "Skills for reference-led UI refinement and contextual illustration.",
-    "version": "2.0.0"
+    "version": "2.1.0"
   },
   "plugins": [
     {
       "name": "bruh-take-notes",
       "source": "./bruh-take-notes",
-      "description": "Audit and refine UI against real references, preserve the product’s design language, and verify changes with a visual checklist. Includes the affectUI edition."
+      "description": "Study visual references, credit the designers, and refine UI in the product’s own design language. Includes optional affectUI and Beautiful UI editions."
     },
     {
       "name": "contextual-illustrator",

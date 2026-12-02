@@ -148,7 +148,7 @@ def render_entry(row, case, media, fields, notes):
                + pair("原件定位", note.get("locator"))
                + pair("参考原文", note.get("excerpt"))
                + pair("亲眼观察到的机制", note.get("observation"))
-               + pair("这一项具体怎么借", decision.get("translation"))
+               + pair("如何用项目原语实现", decision.get("translation"))
                + pair("预期可见结果", decision.get("prediction"))
                + pair("保留依据", row.get("referenceExemption"))
                + pair("操作步骤", steps_list(row.get("steps")), is_html=True)
