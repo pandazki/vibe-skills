@@ -34,7 +34,7 @@ The dashboard studies [affectUI Agent / Model Usage](https://www.affectui.com/sc
 
 **[Drag to compare Dashboard →](https://pandazki.im/vibe-skills/demos/dashboard/)** · [Open the design notes](https://pandazki.im/vibe-skills/demos/dashboard/?review=1)
 
-[Explore both examples](https://pandazki.im/vibe-skills/) · [Watch the design review](https://pandazki.im/vibe-skills/showcase/design-review.mp4?v=review6)
+[Explore both examples](https://pandazki.im/vibe-skills/) · [Watch the design review](https://pandazki.im/vibe-skills/showcase/design-review.mp4?v=review7)
 
 ## Try it on your own app
 
