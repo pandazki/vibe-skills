@@ -11,10 +11,14 @@ import shlex
 import subprocess
 import sys
 import textwrap
+from urllib.error import HTTPError
 from urllib.request import HTTPRedirectHandler, Request, build_opener, urlopen
 
 
 SKILL = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(SKILL.parent / "bruh-take-notes/scripts"))
+from reference_search import search_report, save_report
+
 BASE = "https://www.affectui.com"
 MCP = BASE + "/api/mcp"
 ITEM = re.compile(
@@ -43,7 +47,7 @@ def catalog():
     return items
 
 
-def configured_token(client):
+def configured_token(client, *, allow_helper=True):
     if client == "claude":
         path = Path(os.environ.get("CLAUDE_CONFIG_DIR", str(Path.home()))) / ".claude.json"
         if not path.exists():
@@ -75,7 +79,16 @@ def configured_token(client):
     if config.get("bearer_token_env_var"):
         return os.environ.get(config["bearer_token_env_var"], "")
     if helper:
-        result = subprocess.run(shlex.split(helper), capture_output=True, text=True,
+        args = shlex.split(helper)
+        # Auto-discovery may read the named official server's affectUI item
+        # from macOS Keychain. Never execute a user-defined command implicitly.
+        keychain_read = (len(args) == 7 and args[:3] == ["/usr/bin/security", "find-generic-password", "-s"]
+                         and args[4] == "-a" and args[6] == "-w" and "affectui" in args[3].casefold()
+                         and all(re.fullmatch(r"[A-Za-z0-9_.@:+/-]+", args[i]) and not args[i].startswith("-")
+                                 for i in (3, 5)))
+        if not allow_helper and not keychain_read:
+            raise ValueError("凭据使用客户端助手。指定 --credential " + client + " 可沿用已配置的助手。")
+        result = subprocess.run(args, capture_output=True, text=True,
                                 stdin=subprocess.DEVNULL, timeout=10, check=False)
         if result.returncode:
             raise ValueError("已配置的 affectUI 凭据助手没有返回请求头。")
@@ -106,25 +119,38 @@ def registry_source(slug, token):
 def verified_token(items, credential):
     if credential == "free":
         return None
-    try:
-        if credential == "env":
-            token = os.environ.get("AFFECTUI_TOKEN", "").strip()
-        elif credential == "prompt":
-            if not sys.stdin.isatty():
-                raise ValueError("需要交互终端才能隐藏输入。")
-            token = getpass.getpass("affectUI key: ").strip()
-        else:
-            token = configured_token(credential)
-            if not token:
-                raise ValueError("未取得所选客户端的凭据。")
-        if token:
+    if credential == "auto":
+        # Check passive configuration and the narrow Keychain read first.
+        clients = ["claude", "codex"] if os.environ.get("CLAUDECODE") else ["codex", "claude"]
+        choices = ["env", *clients]
+    else:
+        choices = [credential]
+    seen = set()
+    for choice in choices:
+        try:
+            if choice == "env":
+                token = os.environ.get("AFFECTUI_TOKEN", "").strip()
+            elif choice == "prompt":
+                if not sys.stdin.isatty():
+                    raise ValueError("需要交互终端才能隐藏输入。")
+                token = getpass.getpass("affectUI key: ").strip()
+            else:
+                token = configured_token(choice, allow_helper=credential != "auto")
+            if not token or token in seen:
+                continue
+            seen.add(token)
             pro = [slug for slug, item in items.items() if item["tier"] == "Pro"]
             if pro:
-                slug = "dropzone" if "dropzone" in pro else pro[0]
-                registry_source(slug, token)
+                registry_source("dropzone" if "dropzone" in pro else pro[0], token)
                 return token
-    except (OSError, ValueError, subprocess.SubprocessError, AttributeError, TypeError):
-        print("Pro 授权未能验证，本次只使用 Free。", file=sys.stderr)
+        except HTTPError as error:
+            reason = "授权被拒" if error.code in (401, 403) else "登记处不可用"
+            print(f"{choice}: {reason} (HTTP {error.code})", file=sys.stderr)
+        except FileNotFoundError:
+            pass
+        except (OSError, ValueError, subprocess.SubprocessError, AttributeError, TypeError):
+            print(f"{choice}: 未能读取凭据或验证官方登记处。使用客户端助手请显式指定 --credential {choice}。", file=sys.stderr)
+    print("未验证 Pro，本次只使用 Free。", file=sys.stderr)
     return None
 
 
@@ -169,21 +195,67 @@ def glance(allowed, section=None, category=None):
                                     subsequent_indent="    ", break_on_hyphens=False, break_long_words=False))
 
 
+def words(phrase):
+    return {word.rstrip("s") for word in re.findall(r"[a-z0-9]+", phrase.casefold())
+            if word not in {"a", "an", "the", "for", "and", "of", "to", "with"}}
+
+
+def search_items(query, job, allowed):
+    host = words(query)
+    task = words(job)
+    routes_by_topic = routes()
+    route_slugs = []
+    for key, route in routes_by_topic.items():
+        candidates = route["candidates"].split()
+        if key == query.casefold() or any(host and host <= words(slug) for slug in candidates):
+            route_slugs.extend(candidates)
+    ranked = []
+    for slug, item in allowed.items():
+        title = words(slug + " " + item["name"])
+        category = words(item["category"])
+        body = words(item["summary"])
+        score = (10 * len(host & title) + 5 * len(host & category) + 3 * len(host & body)
+                 + 3 * len(task & title) + len(task & (body | category)))
+        if slug in route_slugs:
+            score += 8 / (1 + route_slugs.index(slug))
+        if score:
+            ranked.append((-score, slug))
+    ranked.sort()
+    ordered = [slug for _, slug in ranked]
+    if not job:
+        return ordered[:6]
+    # Inspect whole layouts as well as details even when wordier components
+    # dominate full-text matches. Selection comes from the live catalog.
+    selected = []
+    for section, limit in (("screens", 2), ("blocks", 2)):
+        selected.extend([slug for slug in ordered if allowed[slug]["url"].split("/")[-2] == section][:limit])
+    return list(dict.fromkeys([*selected, *ordered]))[:6]
+
+
+def find_report(query, job, allowed, access):
+    slugs = search_items(query, job, allowed)
+    return search_report("affectui", BASE + "/llms.txt", query, job,
+                         [allowed[slug] for slug in slugs], access)
+
+
 def run(args):
     if args.command == "routes":
         for key, row in routes().items():
             print(f"{key}\t{row['journey']}")
         return 0
     if args.command in ("brief", "finish"):
-        sys.path.insert(0, str(SKILL.parent / "bruh-take-notes/scripts"))
         from ledger import load_ledger, run as run_ledger
         from ledger_intake import require_intake
         root = args.audit.resolve()
-        data = load_ledger(root).data
+        ledger = load_ledger(root)
+        data = ledger.data
         require_intake(data)
     items = catalog()
     token = verified_token(items, args.credential)
     allowed = {slug: item for slug, item in items.items() if token or item["tier"] == "Free"}
+    access = "Pro" if token else "Free"
+    if args.command in ("glance", "pick", "find"):
+        print(f"affectUI · {access}")
     if args.command == "glance":
         glance(allowed, args.section, args.category)
         return 0
@@ -197,40 +269,45 @@ def run(args):
         print(f"已保存参考源码：{args.out}")
         return 0
     if args.command in ("pick", "find"):
-        if args.command == "pick":
-            route = routes().get(args.topic)
-            if not route:
-                raise ValueError("未知任务，请用 routes 查看一级索引。")
+        query = args.topic if args.command == "pick" else " ".join(args.terms)
+        job = getattr(args, "job", "") or ""
+        route = routes().get(query)
+        if args.command == "pick" and route:
             print(route["observe"])
-            slugs = [slug for slug in route["candidates"].split() if slug in allowed]
+        if args.command == "pick" and route and not job:
+            slugs = [slug for slug in route["candidates"].split() if slug in allowed][:6]
         else:
-            words = " ".join(args.terms).casefold().split()
-            slugs = []
-            for slug, item in allowed.items():
-                terms = " ".join((slug, item["name"], item["category"], item["url"].split("/")[-2], item["summary"]))
-                if all(word in terms.casefold() for word in words):
-                    slugs.append(slug)
-            slugs.sort(key=lambda slug: sum(word not in slug for word in words))
+            slugs = search_items(query, job, allowed)
         if not slugs:
-            print("当前范围没有匹配项。换一个动作或英文关键词查找。")
-        for slug in slugs[:6]:
+            print("当前权限没有匹配项。按宿主名称与任务换词，或查看相邻的项目页面。")
+        for slug in slugs:
             item = allowed[slug]
             print(f"{item['tier']}\t{slug}\t{item['url']}")
+        report = search_report("affectui", BASE + "/llms.txt", query, job,
+                               [allowed[slug] for slug in slugs], access)
+        save_report(report, getattr(args, "save", None))
         return 0
+    from ledger_fit import provider_studies
+    def check(rows):
+        candidates = provider_studies(ledger, rows, "affectui",
+                                      lambda host, job: find_report(host, job, allowed, access),
+                                      finishing=args.command == "finish")
+        extra = [{"id": c["source"], "takeNote": {"id": c.get("note")}} for c in candidates]
+        check_sources(data, [*rows, *extra], allowed)
     entries = data.get("entries", [])
     if args.command == "brief":
         selected = set(args.entries)
         rows = [row for row in entries if row.get("id") in selected]
         if {row.get("id") for row in rows} != selected:
             raise ValueError("brief 包含未知条目。")
-        check_sources(data, rows, allowed)
+        check(rows)
         for row in rows:
-            result = run_ledger("brief", root, key=row["id"])
+            result = run_ledger("brief", root, key=row["id"], verified_provider="affectui")
             if result:
                 return result
         return 0
-    check_sources(data, [row for row in entries if row.get("status") in ("accepted", "implemented", "keep")], allowed)
-    return run_ledger("finish", root)
+    check([row for row in entries if row.get("status") in ("accepted", "implemented", "keep")])
+    return run_ledger("finish", root, verified_provider="affectui")
 
 
 def main():
@@ -239,7 +316,10 @@ def main():
     commands.add_parser("routes")
     for name in ("glance", "pick", "find", "source", "brief", "finish"):
         sub = commands.add_parser(name)
-        sub.add_argument("--credential", choices=("env", "free", "prompt", "claude", "codex"), default="env")
+        sub.add_argument("--credential", choices=("auto", "env", "free", "prompt", "claude", "codex"), default="auto")
+        if name in ("pick", "find"):
+            sub.add_argument("--job", help="Search for the host noun and its primary job")
+            sub.add_argument("--save", type=Path, help="Save these results to a new JSON file")
         if name == "glance":
             sub.add_argument("--section", help="Only show this library section, e.g. Components")
             sub.add_argument("--category", help="Expand this category with descriptions and official links")

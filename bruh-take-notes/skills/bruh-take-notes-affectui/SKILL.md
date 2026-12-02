@@ -5,7 +5,7 @@ description: Study visual and interaction design in affectUI when the user choos
 
 # Bruh, Take Notes. · affectUI
 
-先和用户[确认范围和改动深度](../bruh-take-notes/SKILL.md#启动先确认两件事)，等答案齐了再查库。选择这个版本后，从 affectUI 寻找贴近任务的原件。Refine 保留项目原有设计语言；重做按已确认的视觉方向落实。
+先和用户[确认范围和改动深度](../bruh-take-notes/SKILL.md#启动先确认两件事)，等答案齐了再查库。建账时用 `--provider affectui`。Refine 保留项目原有设计语言；重做按已确认的视觉方向落实。
 
 ## 先扫全库，再挑原件
 
@@ -14,12 +14,13 @@ description: Study visual and interaction design in affectUI when the user choos
 ```sh
 python3 scripts/affectui.py glance
 python3 scripts/affectui.py glance --category Feedback
+python3 scripts/affectui.py find "file browser" --job "compare versions" --save /path/to/audit/discovery/files.json
 python3 scripts/affectui.py pick files
 ```
 
-默认 Free。`AFFECTUI_TOKEN` 验证成功后包含 Pro。用户指定已配置的客户端时，各命令沿用 `--credential codex` 或 `--credential claude`。本地终端可用 `--credential prompt` 隐藏输入；`--credential free` 固定免费范围。验证失败就说明并按 Free 继续，key 留在凭据通道。
+命令显示实际验证的 Pro 或 Free。默认读取环境及本机已配置的官方客户端凭据，自动模式只读取请求头、环境变量和指定的 affectUI 钥匙串项。使用自定义凭据助手时按所在客户端加 `--credential codex` 或 `--credential claude`。显式 `--credential free` 限于 Free。授权拒绝或网络失败时记录原因，仍可检查可用的免费原件。保留凭据在配置中。
 
-精选里没找到？用 `find "upload retry"` 搜当前可用目录。打开贴近任务的原件，亲手点、退、再来一次。用官方预览或 MCP 的 `get_component` 对照作者说明。记录你亲眼看到的层级、视觉反馈和动线，再用本项目的原语独立实现。只找到相邻机制，就写清它能证明哪一步。
+整页先用短名词搜页面，主要任务另填 `--job`。从分类发现更合适的布局时，按其名称继续 `find … --job … --save …`，将新结果加入 `moreSearches`。打开搜索返回的相关 Screens 看全页次序、Blocks 看哪些数据应放在一起，再用 Components 解决具体动作。保存搜索结果，在 [referenceStudies](../bruh-take-notes/references/reference-fit.md) 记录逐项去向、整屏可见的区域、改前能回答的问题与成品预期。只改控件时照常挑最贴合该动作的原件。用官方预览或 MCP 对照作者说明，亲手操作再保存实拍。
 
 ## 记下做法，回产品验
 

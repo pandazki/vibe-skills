@@ -5,11 +5,13 @@
 在 skill 目录运行，使用 Python 3.9 或更新版本。
 
 ```sh
-python3 scripts/ledger.py init /path/to/audit --scope interaction --target "消息输入框" --mode refine
+python3 scripts/ledger.py init /path/to/audit --scope interaction --target "消息输入框" --mode refine --scale component
 python3 scripts/ledger.py check /path/to/audit
 python3 scripts/ledger.py render /path/to/audit
 python3 scripts/ledger.py finish /path/to/audit
 ```
+
+默认局部范围是完整页面。仅打磨具体控件时显式选 component。库专版加 `--provider`，从用户原话用 `--request-file` 记录链接，用 `--supplied` 补附件。保留 `reference-intake.json` 与本轮回执。既有台账添加新一轮可用 `init 原目录 --new-round ID` 加本轮参数。[研究记录与验收示例](reference-fit.md)
 
 | 命令 | 行为 |
 | --- | --- |

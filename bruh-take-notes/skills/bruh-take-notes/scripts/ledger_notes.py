@@ -103,6 +103,10 @@ class EvidencePass:
         self.media_kinds = {}
         self.source_texts = {}
         self.verified_notes = {}
+        self.fit = None
+        if ledger.reference_intake and "scale" in ledger.reference_intake:
+            from ledger_fit import ReferenceFit
+            self.fit = ReferenceFit(self, ledger.reference_intake)
 
     def file_fingerprint(self, value, field, *, media=False, kind=None):
         try:
@@ -254,6 +258,8 @@ def preflight_snapshot(evidence_pass, row):
     if evidence_pass.ledger.data.get("controlProtocol") == 1:
         from ledger_controls import planned_contexts
         target["controlContexts"] = planned_contexts(evidence_pass.ledger.data, case)
+    if evidence_pass.fit:
+        target["referenceFit"] = evidence_pass.fit.snapshot(cases[0])
     return {"schema": 1, "entry": row["id"], "revision": row["revision"], "case": target,
             "decision": decision, "note": note, "referencePolicy": policy,
             "beforeAlignment": before, "baseline": baseline,
@@ -343,7 +349,7 @@ def post_comparison(row, snapshot):
             raise ValueError("acceptance.verdict 须记录独立复核的实测结论")
 
 
-def note_issues(ledger, *, finishing=False):
+def note_issues(ledger, *, finishing=False, final_fit=True):
     """Check opted-in rows, including all legacy rows when finishing is true.
 
     Open drafts can omit evidence. If a draft has a receipt, check that it is
@@ -385,4 +391,9 @@ def note_issues(ledger, *, finishing=False):
                         pass
         except (OSError, ValueError) as error:
             issues.append(f"条目 {row_id} · {error}")
+    if finishing and final_fit and evidence_pass.fit:
+        try:
+            evidence_pass.fit.finish()
+        except (OSError, ValueError) as error:
+            issues.append(f"referenceFit · {error}")
     return issues

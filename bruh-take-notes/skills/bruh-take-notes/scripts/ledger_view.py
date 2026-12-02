@@ -312,6 +312,43 @@ def render_controls(data, media):
     return ('<section><h2>输入控件状态</h2>' + ''.join(sections) + '</section>') if sections else ''
 
 
+def render_reference_studies(data, notes, media):
+    studies = []
+    for study in rows(data.get("referenceStudies")):
+        review = study.get("review")
+        review = review if isinstance(review, dict) else {}
+        answers = review.get("answers")
+        answers = answers if isinstance(answers, dict) else {}
+        questions = []
+        for q in rows(study.get("questions")):
+            answer = answers.get(str(q.get("id")))
+            answer = answer if isinstance(answer, dict) else {}
+            reference = notes.get(str(q.get("note")), {})
+            location = reference_source(reference.get("source")) + " · " + html(q.get("region"))
+            before, after = q.get("actions"), answer.get("actions")
+            actions = f"改前 {before} 次" if type(before) is int else ""
+            if type(after) is int:
+                actions += f" · 改后 {after} 次"
+            questions.append('<h4>' + html(q.get("question")) + '</h4><dl>'
+                             + pair("原页", q.get("before")) + pair("原件区域", location, is_html=True)
+                             + pair("预期", q.get("prediction")) + pair("成品答案", answer.get("answer"))
+                             + pair("实拍位置", answer.get("locator")) + pair("看到答案前的操作", actions) + '</dl>')
+        candidates = []
+        for c in rows(study.get("candidates")):
+            note = notes.get(str(c.get("note")), {})
+            candidates.append('<li>' + reference_source(c.get("source")) + ' · ' + html(c.get("use"))
+                              + '<p>' + html(c.get("why")) + '</p>' + html(note.get("locator"))
+                              + '<p>' + html(note.get("observation")) + '</p>'
+                              + assets(note.get("media"), media, "参考实拍") + '</li>')
+        studies.append('<article class="entry"><h3>' + html(study.get("surface")) + ' · '
+                       + html(study.get("host")) + '</h3><p>' + html(study.get("translation")) + '</p>'
+                       + ''.join(questions) + '<div class="comparison">'
+                       + asset(study.get("before"), media, "整页改前") + asset(review.get("image"), media, "整页改后")
+                       + '</div><details><summary>参考原件与取舍</summary><ul>' + ''.join(candidates)
+                       + '</ul></details></article>')
+    return '<section><h2>页面参考与实测答案</h2>' + ''.join(studies) + '</section>' if studies else ''
+
+
 def write_dashboard(root, data, media, errors, finish_issues, fields):
     entries, cases, stories = (rows(data.get(key)) for key in ("entries", "index", "stories"))
     notes = {n["id"]: n for n in rows(data.get("takeNotes")) if isinstance(n.get("id"), str)}
@@ -332,7 +369,8 @@ def write_dashboard(root, data, media, errors, finish_issues, fields):
     view = Template(TEMPLATE.read_text(encoding="utf-8")).substitute(
         title=html(data.get("title")) or "界面走查",
         metadata=f'<dl class="hero-details">{metadata}</dl>' if metadata else "",
-        product=inventory_panel(data, root=root) + render_product(data, media) + render_controls(data, media),
+        product=(inventory_panel(data, root=root) + render_product(data, media)
+                 + render_reference_studies(data, notes, media) + render_controls(data, media)),
         state="终验通过" if not (errors or finish_issues) else "走查进行中",
         metrics=metrics(entries, stories),
         status_options=status_options,

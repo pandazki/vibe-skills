@@ -2,10 +2,14 @@
 import argparse
 from html.parser import HTMLParser
 from pathlib import Path
+import re
 import sys
 from urllib.request import urlopen
 
 SKILL = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(SKILL.parent / 'bruh-take-notes/scripts'))
+from reference_search import search_report, save_report
+
 BASE = 'https://www.beautifului.dev/'
 ROUTES = {
     'waiting': ('等待、过程与完成', 'loading-state thinking-state streaming-text tool-chips task-rows'),
@@ -57,6 +61,23 @@ def catalog():
     return items
 
 
+def find_report(host, job, items):
+    def terms(text):
+        return set(re.findall(r'[a-z0-9]+', text.casefold()))
+    host_words, job_words = terms(host), terms(job)
+    ranked = []
+    for key, item in items.items():
+        label = terms(key + ' ' + item['name'])
+        score = 4 * len(host_words & label) + len(job_words & label)
+        for route, (_, members) in ROUTES.items():
+            if route in host_words | job_words and key in members.split():
+                score += 2
+        if score:
+            ranked.append((-score, key))
+    ranked.sort()
+    return search_report('beautifului', BASE, host, job, [items[k] for _, k in ranked[:6]], 'Public')
+
+
 def check_sources(data, rows, items):
     policy = data.get('referencePolicy') or {}
     if policy.get('mode') != 'supplied' or not isinstance(policy.get('sources'), dict):
@@ -76,11 +97,11 @@ def run(args):
             print(f'{key}\t{label}')
         return 0
     if args.command in ('brief', 'finish'):
-        sys.path.insert(0, str(SKILL.parent / 'bruh-take-notes/scripts'))
         from ledger import load_ledger, run as ledger_run
         from ledger_intake import require_intake
         root = args.audit.resolve()
-        data = load_ledger(root).data
+        ledger = load_ledger(root)
+        data = ledger.data
         require_intake(data)
     items = catalog()
     if args.command == 'glance':
@@ -93,8 +114,10 @@ def run(args):
         print(label)
         keys = [key for key in candidates.split() if key in items]
     elif args.command == 'find':
-        words = ' '.join(args.terms).casefold().split()
-        keys = [key for key, item in items.items() if all(word in (key + ' ' + item['name']).casefold() for word in words)]
+        host, job = ' '.join(args.terms), getattr(args, 'job', '') or ''
+        report = find_report(host, job, items)
+        save_report(report, getattr(args, 'save', None))
+        keys = [r['source'].split('#')[-1] for r in report['results']]
     else:
         rows = data.get('entries', [])
         if args.command == 'brief':
@@ -104,11 +127,15 @@ def run(args):
                 raise ValueError('brief 包含未知条目。')
         else:
             rows = [row for row in rows if row.get('status') in ('accepted', 'implemented', 'keep')]
-        check_sources(data, rows, items)
+        from ledger_fit import provider_studies
+        candidates = provider_studies(ledger, rows, 'beautifului', lambda host, job: find_report(host, job, items),
+                                      finishing=args.command == 'finish')
+        extra = [{'id': c['source'], 'takeNote': {'id': c.get('note')}} for c in candidates]
+        check_sources(data, [*rows, *extra], items)
         if args.command == 'finish':
-            return ledger_run('finish', root)
+            return ledger_run('finish', root, verified_provider='beautifului')
         for row in rows:
-            result = ledger_run('brief', root, key=row['id'])
+            result = ledger_run('brief', root, key=row['id'], verified_provider='beautifului')
             if result:
                 return result
         return 0
@@ -128,6 +155,8 @@ def main():
             sub.add_argument('topic')
         elif name == 'find':
             sub.add_argument('terms', nargs='+')
+            sub.add_argument('--job')
+            sub.add_argument('--save', type=Path)
         elif name in ('brief', 'finish'):
             sub.add_argument('audit', type=Path)
             if name == 'brief':

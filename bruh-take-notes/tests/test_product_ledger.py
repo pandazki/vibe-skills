@@ -182,7 +182,7 @@ class ProductLedgerTests(unittest.TestCase):
 
     def test_exact_cli_scope_commands(self):
         for command in ('init', 'check', 'render'):
-            result = subprocess.run([sys.executable, str(SCRIPTS/'ledger.py'), command, str(self.root), '--scope', 'product'], capture_output=True)
+            result = subprocess.run([sys.executable, str(SCRIPTS/'ledger.py'), command, str(self.root/'new-audit'), '--scope', 'product'], capture_output=True)
             self.assertEqual(result.returncode, 0, result.stderr)
         data = fixture()
         (self.root/'audit.json').write_text(json.dumps(data))

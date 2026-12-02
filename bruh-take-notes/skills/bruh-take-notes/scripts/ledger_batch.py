@@ -10,7 +10,7 @@ from pathlib import Path
 from tempfile import NamedTemporaryFile
 
 
-SECTIONS = ("coverageSources", "index", "entries", "stories", "takeNotes")
+SECTIONS = ("coverageSources", "index", "entries", "stories", "takeNotes", "referenceStudies")
 
 
 def stamp(record):
