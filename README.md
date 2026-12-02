@@ -25,10 +25,12 @@ The reply shows who owes each decision and when. Open the handoff, change Alex�
 
 <a href="https://pandazki.im/vibe-skills/demos/dashboard/"><picture>
   <source media="(max-width: 960px)" srcset="docs/showcase/dashboard-stack.webp">
-  <img src="docs/showcase/dashboard-wide.webp" alt="The same dashboard before and after. Before, four metrics and a donut push the incidents below the charts. After, five of the eight failures point to Payments sync beside Mina’s open incident.">
+  <img src="docs/showcase/dashboard-wide.webp" alt="Both dashboards show total runs, success rate, failed runs and open incidents together. The revised queue lists the owner and affected runs for each incident, with Payments sync open for action.">
 </picture></a>
 
-Resolve Payments sync. Its row folds away and Search indexing opens with Theo’s name and three failed runs. [Design reference: affectUI Decision Inbox](https://www.affectui.com/components/decision-inbox)
+The overview shows 248 runs, 8 failures, and 2 open incidents. Resolve Payments sync. The next incident opens, and the week still has 8 failed runs.
+
+Overview references: [affectUI Analytics](https://www.affectui.com/screens/analytics) and [Metrics Dashboard](https://www.affectui.com/blocks/metrics-dashboard). Queue interaction: [Decision Inbox](https://www.affectui.com/components/decision-inbox).
 
 **[Drag to compare Dashboard →](https://pandazki.im/vibe-skills/demos/dashboard/)** · [Open the design notes](https://pandazki.im/vibe-skills/demos/dashboard/?review=1)
 
