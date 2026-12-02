@@ -1,46 +1,42 @@
 # Bruh! Take notes.
 
-“Bruh, take notes” is what you say when someone gets a detail so right you want your teammate to see it too. Give your coding agent a design you admire, or ask it to find one. It credits the original, explains the design choice, and works out how to implement it with your product’s own components.
-
-Install for Codex and Claude Code in your project.
+Refine your UI with Codex or Claude Code. Bring a design reference, or ask your agent to find one.
 
 ```sh
 npx skills add pandazki/vibe-skills -a codex claude-code -y
 ```
 
-[Explore two working examples and their design references →](https://pandazki.im/vibe-skills/)
-
 ## Agent Chat · bring a webpage
 
-> **Bruh! Take notes, look at [Claude’s Artifacts](https://claude.com/features/artifacts). Who owes me a decision before Friday? Show me right here. I’ll open the handoff when I need it!**
+> Bruh, take notes on [Claude Artifacts](https://claude.com/features/artifacts). Let me edit Alex’s deadline right in the handoff.
 
 <a href="https://pandazki.im/vibe-skills/demos/agent-chat/"><picture>
   <source media="(max-width: 960px)" srcset="docs/showcase/chat-stack.webp">
   <img src="docs/showcase/chat-wide.webp" alt="Same Friday chat and same decisions. The original has a bulleted reply in a message card. The refined reply lines up Thursday and Friday with the decisions and owners. The handoff opens on demand.">
 </picture></a>
 
-Same question, same two decisions. **Thu 3 PM · Priya. Fri 10 AM · Alex.** Read both straight from the reply on your phone. Need to change the handoff? Open the document, edit the deadline on the page, and download it. Your draft is still there when you return.
+The reply shows who owes each decision and when. Open the handoff, change Alex’s deadline to Friday at 2 PM, and download the updated document.
 
 **[Drag to compare Agent Chat →](https://pandazki.im/vibe-skills/demos/agent-chat/)** · [Open the design notes](https://pandazki.im/vibe-skills/demos/agent-chat/?review=1) · [Watch the handoff edit](https://pandazki.im/vibe-skills/showcase/edit-a-handoff.mp4?v=relay2)
 
 ## Dashboard · let the agent find a reference
 
-> **Bruh, take notes. Find a good incident queue. Eight runs failed. Which one needs my attention, and what happens when I resolve it?**
+> Bruh, take notes. Find a good incident queue. When I resolve one incident, show me the next.
 
 <a href="https://pandazki.im/vibe-skills/demos/dashboard/"><picture>
   <source media="(max-width: 960px)" srcset="docs/showcase/dashboard-stack.webp">
   <img src="docs/showcase/dashboard-wide.webp" alt="The same dashboard before and after. Before, four metrics and a donut push the incidents below the charts. After, five of the eight failures point to Payments sync beside Mina’s open incident.">
 </picture></a>
 
-**Payments sync accounts for five failures. Search indexing accounts for three.** Resolve Payments sync. The queue moves to Search indexing, and the report still counts all eight failures. The reference for this case was affectUI’s Decision Inbox. Watch what happens to a decision after you answer it, then try resolving Payments in the demo. [Study the original](https://www.affectui.com/components/decision-inbox).
+Resolve Payments sync. Its row folds away and Search indexing opens with Theo’s name and three failed runs. [Design reference: affectUI Decision Inbox](https://www.affectui.com/components/decision-inbox)
 
 **[Drag to compare Dashboard →](https://pandazki.im/vibe-skills/demos/dashboard/)** · [Open the design notes](https://pandazki.im/vibe-skills/demos/dashboard/?review=1)
 
-Drag the divider to reveal the same part of each page. Choose **Before** or **After** to use it. Open **Review changes** for close-ups of the original, the revision, and the design choice behind each change. GPT-6.2 Sol built the starting pages. GPT-6.2 Astra refined them against the references. Both versions use the same sample data. Two affectUI studies informed the review panel itself. We studied selection contrast in Command Menu and the opening gesture in Glass Folder. [Watch it open](https://pandazki.im/vibe-skills/showcase/design-review.mp4?v=relay2) · [Command Menu](https://www.affectui.com/components/command-menu) · [Glass Folder](https://www.affectui.com/illustrations/glass-folder)
+[Explore both examples](https://pandazki.im/vibe-skills/) · [Watch the design review open](https://pandazki.im/vibe-skills/showcase/design-review.mp4?v=relay2)
 
 ## Try it on your own app
 
-Start with the [general skill](bruh-take-notes/skills/bruh-take-notes/SKILL.md). Bring a screenshot, product, or recording, or describe a user task and let the agent research relevant examples. Ask for a single flow or a full visual audit. By default the agent preserves the product’s design language. You can also ask it to explore a new direction.
+Use the [general skill](bruh-take-notes/skills/bruh-take-notes/SKILL.md) with a link, screenshot, recording, or just a task. Ask for one interaction or a full UI audit. Your current style is the default.
 
 Choose a focused edition when you want to study a particular collection. If you install skills individually, include the general skill for its shared audit tools.
 
@@ -52,6 +48,8 @@ Choose a focused edition when you want to study a particular collection. If you 
 ## Thank you to the designers
 
 We love the care the **affectUI** team puts into what happens *after* a click. Answer an item in Decision Inbox and watch it fold away. That small decision gives the next item room and taught us something concrete about our own queue. Thank you for making those interactions available to explore. [Visit affectUI](https://www.affectui.com/) · [Try Decision Inbox](https://www.affectui.com/components/decision-inbox)
+
+The review panel also draws on affectUI’s [Command Menu](https://www.affectui.com/components/command-menu) and [Glass Folder](https://www.affectui.com/illustrations/glass-folder).
 
 We love **Beautiful UI** by **Turbo Product design studio** for a different reason. Switch Task Rows between *Capsules* and *List*. The tasks stay the same, so you can feel how much their grouping changes what catches your eye. Thank you, Turbo, for putting that level of craft into examples people can play with and learn from. [Explore Beautiful UI](https://www.beautifului.dev/#task-rows) · [Meet Turbo](https://turbodesign.co/)
 
