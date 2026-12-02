@@ -110,18 +110,18 @@ OTHER DEALINGS IN THE FONT SOFTWARE.  -->
 
     :root {
       color-scheme: light;
-      font-family: Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-      color: #302d34;
-      background: #fdfcfa;
-      --canvas: #fdfcfa;
-      --line: #e3e0df;
-      --muted: #69646b;
-      --ink: #302d34;
-      --violet: #695184;
-      --violet-deep: #523965;
-      --violet-wash: #f1edf5;
-      --focus: #80619a;
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      --canvas: #faf9f6;
       --paper: #fffefa;
+      --ink: #262724;
+      --muted: #666660;
+      --line: #dcdad3;
+      --rule: #a7a69e;
+      --wash: #eeede7;
+      --focus: #34352f;
+      --graphite: #252624;
+      color: var(--ink);
+      background: var(--canvas);
       --thread-width: 656px;
       --rail-width: clamp(180px, 16.7vw, 226px);
     }
@@ -133,8 +133,8 @@ OTHER DEALINGS IN THE FONT SOFTWARE.  -->
     button, summary, textarea, [contenteditable] { -webkit-tap-highlight-color: transparent; }
     button:active:not(:disabled), summary:active { filter: brightness(.94); }
     :focus-visible { outline: 2px solid var(--focus); outline-offset: 3px; }
-    ::selection { color: #332440; background: #e1d4ec; }
-    textarea, [contenteditable] { caret-color: var(--violet-deep); }
+    ::selection { color: var(--ink); background: #d9d7ca; }
+    textarea, [contenteditable] { caret-color: var(--ink); }
     [hidden], .symbols { display: none !important; }
     .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
     .icon { width: 18px; height: 18px; flex: none; vertical-align: middle; }
@@ -148,47 +148,49 @@ OTHER DEALINGS IN THE FONT SOFTWARE.  -->
 
     .sidebar {
       display: flex; flex-direction: column; min-height: 0; padding: 28px 14px 17px;
-      color: #eeeaf0; background: #302c36;
+      color: #f2f1ec; background: var(--graphite);
     }
-    .sidebar :focus-visible { outline-color: #d7c3ec; }
+    .sidebar :focus-visible { outline-color: #f5f4eb; }
     .brand { display: flex; align-items: center; gap: 9px; width: fit-content; padding-left: 6px; }
     .brand-icon, .avatar, .artifact-card-mark, .artifact-type { display: grid; place-items: center; flex: none; }
-    .brand-icon, .agent { color: #e5d9ef; }
-    .brand-icon .icon { width: 29px; height: 29px; }
-    .brand strong { font-size: 24px; font-weight: 650; letter-spacing: -.06em; }
+    .brand-icon { width: 29px; height: 29px; border: 1px solid #73746b; border-radius: 4px; color: #f1f0e8; }
+    .brand-icon .icon { width: 23px; height: 23px; }
+    .brand strong { font-size: 24px; font-weight: 650; letter-spacing: -.04em; }
     .new-chat {
       display: flex; align-items: center; gap: 9px; margin: 32px 0 29px; padding: 10px 13px;
-      min-height: 40px; border: 1px solid #514b59; border-radius: 8px;
-      color: #f6f3f8; background: #3c3643; font-size: 13px; font-weight: 560;
+      min-height: 40px; border: 1px solid #565752; border-radius: 6px;
+      color: #f2f1eb; background: transparent; font-size: 13px; font-weight: 560;
     }
-    .new-chat:hover, .conversation-button:hover { background: #49424f; }
+    .new-chat:hover, .conversation-button:hover { background: #383935; }
     .new-chat .icon { width: 16px; height: 16px; }
-    .sidebar nav { min-height: 0; overflow-y: auto; scrollbar-color: #635b6b transparent; }
-    .nav-label { margin: 0 11px 10px; color: #b8b0bd; font-size: 11px; font-weight: 550; }
+    .sidebar nav { min-height: 0; overflow-y: auto; scrollbar-color: #666761 transparent; }
+    .nav-label { margin: 0 11px 10px; color: #b0b1a8; font-size: 11px; font-weight: 550; }
     #conversation-list { display: grid; gap: 4px; }
     .conversation-button {
       display: flex; align-items: center; gap: 9px; min-height: 38px; padding: 8px 11px;
-      border-radius: 7px; color: #d2ccd6; text-align: left; font-size: 13px; line-height: 1.35;
+      border-radius: 7px; color: #d1d1c9; text-align: left; font-size: 13px; line-height: 1.35;
     }
-    .conversation-button .icon { width: 15px; height: 15px; opacity: .72; }
+    .conversation-button::before {
+      content: ""; width: 5px; height: 5px; margin-inline: 5px; flex: none; border-radius: 50%;
+    }
+    .conversation-button[aria-current="true"]::before { background: currentColor; }
     .conversation-button span { min-width: 0; overflow-wrap: anywhere; }
-    .conversation-button[aria-current="true"] { color: #faf8fc; background: #48404f; font-weight: 580; }
-    .conversation-button[aria-current="true"] .icon { color: #e5c9f8; opacity: 1; }
+    .conversation-button[aria-current="true"] { color: #faf9f2; background: #41423e; font-weight: 580; }
     .conversation-button:focus-visible { outline-offset: -2px; }
-    .sidebar-footer { display: flex; align-items: center; gap: 10px; margin-top: auto; padding: 17px 5px 0; border-top: 1px solid #4b4552; }
-    .sidebar-footer .avatar { width: 31px; height: 31px; border-radius: 50%; color: #efe6f5; background: #55485e; font-size: 11px; font-weight: 600; }
+    .sidebar-footer { display: flex; align-items: center; gap: 10px; margin-top: auto; padding: 17px 5px 0; border-top: 1px solid #484945; }
+    .sidebar-footer .avatar { width: 31px; height: 31px; border-radius: 50%; color: #eeede8; background: #474944; font-size: 11px; font-weight: 600; }
     .sidebar-footer div { min-width: 0; }
     .sidebar-footer strong, .sidebar-footer small { display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
     .sidebar-footer strong { font-size: 12px; font-weight: 580; }
-    .sidebar-footer small { margin-top: 2px; color: #bcb3c2; font-size: 11px; }
+    .sidebar-footer small { margin-top: 2px; color: #b9bab2; font-size: 11px; white-space: normal; }
 
     main { display: grid; grid-template-rows: auto minmax(0, 1fr) auto; min-width: 0; min-height: 0; }
     .topbar, .artifact-toolbar { display: flex; align-items: center; gap: 10px; min-height: 58px; border-bottom: 1px solid var(--line); }
     .topbar { padding: 0 28px; }
-    .topbar > .icon { width: 16px; height: 16px; color: #8f8893; }
+    .topbar > .icon { width: 16px; height: 16px; color: var(--muted); }
     .topbar h1, .artifact-heading h2 { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; font-weight: 600; letter-spacing: -.014em; }
     .mobile-menu, .back-label { display: none !important; }
-    .thread-viewport, .artifact-viewport { min-height: 0; overflow: auto; scrollbar-width: thin; scrollbar-color: #c0b8c4 transparent; }
+    .thread-viewport, .artifact-viewport { min-height: 0; overflow: auto; scrollbar-width: thin; scrollbar-color: #bbb9b2 transparent; }
     .thread-viewport:focus-visible, .artifact-viewport:focus-visible { outline-offset: -3px; }
     .thread, .composer-shell { width: min(var(--thread-width), calc(100% - 52px)); margin-inline: auto; }
     .thread { padding: clamp(24px, 5.6vh, 58px) 0 24px; }
@@ -197,106 +199,105 @@ OTHER DEALINGS IN THE FONT SOFTWARE.  -->
     .message.user { display: flex; justify-content: flex-end; }
     .message-content { min-width: 0; }
     .user .message-content { max-width: min(88%, 535px); }
-    .message-label { display: flex; align-items: center; gap: 8px; margin-bottom: 11px; color: #54465b; font-size: 13px; font-weight: 640; }
-    .message-label .agent { color: var(--violet); }
+    .message-label { display: flex; align-items: center; gap: 8px; margin-bottom: 11px; color: var(--ink); font-size: 13px; font-weight: 640; }
+    .message-label .agent { color: var(--ink); }
     .message-label .agent .icon { width: 22px; height: 22px; }
-    .message-label time { color: #797379; font-size: 11px; font-weight: 430; font-variant-numeric: tabular-nums; }
+    .message-label time { color: var(--muted); font-size: 11px; font-weight: 430; font-variant-numeric: tabular-nums; }
     .user .message-label { justify-content: flex-end; margin: 6px 4px 0; gap: 5px; color: var(--muted); font-size: 11px; font-weight: 500; }
     .bubble { font-size: 15px; line-height: 1.55; overflow-wrap: anywhere; }
-    .user .bubble { padding: 11px 17px; border-radius: 17px 17px 4px 17px; background: #eeeaf0; font-size: 15px; }
+    .user .bubble { padding: 11px 17px; border-radius: 12px 12px 3px 12px; background: var(--wash); font-size: 15px; }
     .bubble > p { white-space: pre-wrap; }
     .answer-title {
       font-family: Newsreader, Georgia, serif; font-weight: 400;
       font-size: clamp(36px, 4.05vw, 51px); line-height: 1.05; letter-spacing: -.035em;
     }
-    .agenda { margin: 15px 0 0; padding: 0; list-style: none; }
-    .decision { display: grid; grid-template-columns: 78px minmax(0, 1fr); align-items: center; gap: 20px; min-height: 76px; border-top: 1px solid var(--line); }
-    .decision:last-child { border-bottom: 1px solid var(--line); }
-    .deadline { padding-inline: 1px 14px; border-right: 1px solid #d8cede; color: var(--violet-deep); font-variant-numeric: tabular-nums; }
+    .agenda { margin: 18px 0 0; padding: 0; border-top: 1px solid var(--rule); list-style: none; }
+    .decision { display: grid; grid-template-columns: 78px minmax(0, 1fr); align-items: center; gap: 20px; min-height: 78px; border-bottom: 1px solid var(--line); }
+    .deadline { padding-inline: 1px 0; color: var(--ink); font-variant-numeric: tabular-nums; }
     .deadline span { display: block; }
-    .day { margin-bottom: 3px; color: var(--muted); font-size: 12px; line-height: 1.2; font-weight: 550; }
-    .hour { white-space: nowrap; font-size: 18px; font-weight: 600; line-height: 1.2; letter-spacing: -.04em; }
+    .day { margin-bottom: 4px; color: var(--muted); font-size: 12px; line-height: 1; font-weight: 550; }
+    .hour { white-space: nowrap; font-family: Newsreader, Georgia, serif; font-size: 24px; font-weight: 400; line-height: 1; letter-spacing: -.025em; }
     .decision h3 { font-size: clamp(17px, 1.6vw, 21px); line-height: 1.25; font-weight: 590; letter-spacing: -.027em; }
-    .owner { display: flex; align-items: center; gap: 6px; margin-top: 4px; color: #655c65; font-size: 13px; line-height: 1.3; }
-    .owner-mark { display: grid; place-items: center; width: 17px; height: 17px; border-radius: 50%; background: #eae3ee; color: #635173; font-size: 10px; font-weight: 630; }
-    .decision:nth-child(2) .owner-mark { background: #ebe4da; color: #6d5946; }
-    .reply-notes { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; column-gap: 14px; margin-top: 6px; }
-    .readiness { display: flex; align-items: center; gap: 7px; color: #615c61; font-size: 13px; }
-    .readiness .icon { width: 15px; height: 15px; color: #536d60; }
+    .owner { margin-top: 4px; color: var(--muted); font-size: 13px; line-height: 1.3; }
+    .reply-notes { display: flex; align-items: center; flex-wrap: wrap; column-gap: 14px; margin-top: 6px; }
+    .readiness { display: flex; align-items: center; gap: 7px; color: var(--muted); font-size: 13px; }
+    .readiness .icon { width: 15px; height: 15px; color: var(--ink); }
     .source { display: inline-block; color: var(--muted); font-size: 12px; }
     .source summary { display: inline-flex; align-items: center; gap: 5px; min-height: 32px; padding: 2px 4px; border-radius: 5px; cursor: pointer; list-style: none; }
     .source summary::-webkit-details-marker { display: none; }
     .source summary strong { font-weight: 520; }
-    .source summary:hover, .source[open] summary { color: var(--violet-deep); background: var(--violet-wash); }
+    .source summary:hover, .source[open] summary { color: var(--ink); background: var(--wash); }
     .source summary .icon { width: 13px; height: 13px; }
     .source[open] summary > .icon:last-child { transform: rotate(180deg); }
-    .source-page { color: var(--muted); white-space: nowrap; }
+    .source-page { border-bottom: 1px solid var(--rule); line-height: 1.2; white-space: nowrap; }
+    .source[open] .source-page { border-color: var(--ink); }
     .citation { position: fixed; inset: auto; width: min(295px, calc(100vw - 24px)); margin: 0; padding: 15px 17px;
-      border: 1px solid #d7cedb; border-radius: 9px; color: #4e4850; background: #fffefd;
-      box-shadow: 0 6px 24px #30283716; font-size: 13px; line-height: 1.5; }
-    .citation p { padding-left: 10px; border-left: 2px solid #b6a4bf; }
+      border: 1px solid #bcbcb3; border-radius: 9px; color: var(--ink); background: var(--paper);
+      box-shadow: 0 6px 24px #24251e15; font-size: 13px; line-height: 1.5; }
+    .citation mark { display: inline-block; max-width: 100%; color: inherit; background: #e7e4d8; font-weight: 600; }
+    .reply-notes:has(.source[open]) .readiness { color: var(--ink); }
     .artifact-card {
-      display: flex; align-items: center; gap: 12px; width: 100%; min-height: 63px; margin-top: 19px; padding: 9px 14px;
-      border: 1px solid #ded7df; border-radius: 9px; color: #483d50; background: #f6f3f6; text-align: left;
+      display: flex; align-items: center; gap: 11px; max-width: 100%; width: 320px; min-height: 57px; margin-top: 15px; padding: 8px 12px;
+      border: 1px solid var(--line); border-radius: 5px; color: var(--ink); background: var(--paper); text-align: left;
     }
-    .artifact-card:hover, .artifact-card[aria-expanded="true"] { border-color: #c3b5cd; background: #efebf2; }
-    .artifact-card-mark { width: 29px; height: 35px; position: relative; border: 1px solid #c4b5cf; border-radius: 3px; color: #7f668f; background: #fffdfd; box-shadow: 2px 2px #e2d9e6; }
+    .artifact-card:hover, .artifact-card[aria-expanded="true"] { border-color: var(--rule); background: var(--wash); }
+    .artifact-card-mark { width: 29px; height: 35px; position: relative; border: 1px solid var(--rule); border-radius: 2px; color: var(--muted); background: var(--canvas); }
     .artifact-card-mark .icon { width: 20px; height: 20px; }
     .artifact-card-label { display: grid; gap: 2px; min-width: 0; flex: 1; }
     .artifact-card-label strong { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 14px; line-height: 1.25; font-weight: 610; }
     .artifact-card-label small { color: var(--muted); font-size: 11px; line-height: 1.2; }
-    .artifact-open-label { font-size: 12px; color: var(--violet-deep); font-weight: 540; }
-    .artifact-card > .icon { width: 15px; height: 15px; margin-left: -7px; color: var(--violet-deep); }
+    .artifact-open-label { font-size: 12px; color: var(--ink); font-weight: 540; }
+    .artifact-card > .icon { width: 15px; height: 15px; margin-left: -7px; color: var(--ink); }
     .empty { margin: 44px 0; color: var(--muted); text-align: center; font-size: 14px; }
 
     .composer-shell { padding: 8px 0 max(20px, env(safe-area-inset-bottom)); }
-    .composer { padding: 9px 11px 8px; border: 1px solid #d6d1d6; border-radius: 17px; background: #fffefd; box-shadow: 0 3px 12px #3c324109; }
-    .composer:focus-within { border-color: var(--focus); box-shadow: 0 0 0 2px #dcd0e4; }
+    .composer { padding: 9px 11px 8px; border: 1px solid #c2c1b8; border-radius: 12px; background: var(--paper); }
+    .composer:focus-within { border-color: var(--focus); box-shadow: inset 0 0 0 1px var(--focus); }
     .compose-line { display: flex; align-items: flex-end; gap: 5px; }
     .composer textarea {
       display: block; flex: 1; min-width: 0; max-height: 115px; height: 36px; padding: 6px 5px; resize: none;
       overflow-y: auto; border: 0; border-radius: 0; box-shadow: none; outline: none; color: var(--ink);
       background: transparent; font-size: 15px; line-height: 24px; scrollbar-width: thin;
     }
-    .composer textarea::placeholder { color: #777077; opacity: 1; }
+    .composer textarea::placeholder { color: var(--muted); opacity: 1; }
     .attachments { display: flex; flex-wrap: wrap; gap: 6px; max-height: 78px; overflow-y: auto; scrollbar-width: thin; }
     .composer .attachments:not(:empty) { margin: 0 4px 5px; }
     .bubble .attachments:not(:first-child) { margin-top: 8px; }
-    .attachment { display: inline-flex; align-items: center; gap: 6px; min-width: 0; max-width: 100%; padding: 1px 4px 1px 8px; border: 1px solid #e3dde4; border-radius: 6px; color: #514953; background: #f8f6f8; }
-    .attachment > .icon { width: 13px; height: 13px; color: #796a81; }
+    .attachment { display: inline-flex; align-items: center; gap: 6px; min-width: 0; max-width: 100%; padding: 1px 4px 1px 8px; border: 1px solid var(--line); border-radius: 6px; color: var(--ink); background: #f4f3ee; }
+    .attachment > .icon { width: 13px; height: 13px; color: var(--muted); }
     .attachment-name { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: 11px; line-height: 1.4; font-weight: 520; }
     .icon-button, .tool-button, .send { display: inline-flex; justify-content: center; align-items: center; flex: none; border-radius: 7px; }
-    .icon-button { width: 34px; height: 36px; color: #6d6370; }
-    .icon-button:hover, .tool-button:hover { color: var(--violet-deep); background: var(--violet-wash); }
+    .icon-button { width: 34px; height: 36px; color: var(--muted); }
+    .icon-button:hover, .tool-button:hover { color: var(--ink); background: var(--wash); }
     .remove { width: 23px; height: 23px; }
     .remove:focus-visible { outline-offset: -2px; }
     .remove .icon { width: 12px; height: 12px; }
-    .send { width: 34px; height: 34px; border-radius: 50%; background: var(--violet-deep); color: #fff; }
-    .send:hover:not(:disabled) { background: #40284f; }
-    .send:disabled { color: #8b838d; background: #ede9ed; }
+    .send { width: 34px; height: 34px; border-radius: 50%; background: var(--ink); color: #fff; }
+    .send:hover:not(:disabled) { background: #474942; }
+    .send:disabled { color: #74756f; background: var(--wash); }
     .send .icon { width: 16px; height: 16px; }
 
     .artifact {
       display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: auto minmax(0, 1fr); min-width: 0; min-height: 0; position: relative;
-      border-left: 1px solid var(--line); background: #eeebed;
+      border-left: 1px solid var(--line); background: #e9e8e2;
     }
-    .artifact-toolbar { padding: 0 10px; gap: 7px; background: #f8f6f7; }
+    .artifact-toolbar { padding: 0 10px; gap: 7px; background: var(--canvas); }
     .artifact-heading { display: flex; align-items: center; gap: 6px; flex: 1; min-width: 0; }
-    .artifact-type { color: #887891; }
+    .artifact-type { color: var(--muted); }
     .artifact-type .icon { width: 16px; height: 16px; }
     .artifact-actions { display: flex; align-items: center; gap: 3px; }
-    .tool-button { min-width: 33px; min-height: 33px; gap: 5px; padding: 0 7px; color: #635868; font-size: 12px; font-weight: 550; }
+    .tool-button { min-width: 33px; min-height: 33px; gap: 5px; padding: 0 7px; color: var(--ink); font-size: 12px; font-weight: 550; }
     .tool-button .icon { width: 16px; height: 16px; }
-    .tool-button.edit { min-width: 66px; border: 1px solid #d7ceda; background: #fffefd; color: var(--violet-deep); }
-    .tool-button.edit[data-editing="true"] { border-color: var(--violet-deep); background: var(--violet-deep); color: white; }
+    .tool-button.edit { min-width: 66px; border: 1px solid var(--rule); background: var(--paper); color: var(--ink); }
+    .tool-button.edit[data-editing="true"] { border-color: var(--ink); background: var(--ink); color: white; }
     .tool-text { display: none; }
     .artifact-viewport { padding: clamp(15px, 2vw, 32px); }
     .paper { width: min(100%, 660px); min-height: 100%; margin: 0 auto; padding: 48px clamp(23px, 3vw, 46px) 40px;
-      border: 1px solid #e2dedc; background: var(--paper); overflow-wrap: anywhere; box-shadow: 0 2px 9px #3c324109; }
+      border: 1px solid var(--line); background: var(--paper); overflow-wrap: anywhere; box-shadow: 0 2px 9px #28292008; }
     .paper h1, .paper h2 { font-family: Newsreader, Georgia, serif; font-weight: 400; letter-spacing: -.035em; }
     .paper h1 { font-size: clamp(37px, 4.3vw, 60px); line-height: 1.05; }
     .paper h2 { margin: 35px 0 10px; font-size: 27px; line-height: 1.1; }
-    .paper h1 + p { margin-top: 13px; color: #645b66; font-size: 14px; line-height: 1.6; }
+    .paper h1 + p { margin-top: 13px; color: var(--muted); font-size: 14px; line-height: 1.6; }
     .paper table { width: 100%; border-collapse: collapse; table-layout: fixed; text-align: left; font-size: 13px; line-height: 1.45; }
     .paper .decision-column { width: 53%; }
     .paper .owner-column { width: 19%; }
@@ -305,18 +306,18 @@ OTHER DEALINGS IN THE FONT SOFTWARE.  -->
     .paper th:last-child, .paper td:last-child { padding-right: 0; }
     .paper th { border-top: 1px solid var(--line); color: var(--muted); font-size: 12px; font-weight: 550; }
     .paper td:first-child { font-weight: 560; }
-    .paper td:last-child { color: var(--violet-deep); font-variant-numeric: tabular-nums; }
+    .paper td:last-child { font-weight: 560; font-variant-numeric: tabular-nums; }
     .task-list { margin: 0; padding: 0; list-style: none; }
     .task { display: flex; align-items: center; gap: 7px; font-size: 13px; }
-    .task .icon { width: 15px; height: 15px; color: #536d60; }
+    .task .icon { width: 15px; height: 15px; color: var(--ink); }
     .paper [data-field] { display: inline-block; min-width: .6em; min-height: 1em; max-width: 100%; }
     .paper :is(th, td) [data-field] { display: block; }
-    .paper [contenteditable] { border-radius: 2px; box-shadow: 0 1px #beabc8; cursor: text; }
-    .paper [contenteditable]:hover { background: #f3eef6; }
-    .paper [contenteditable]:focus { outline: 2px solid var(--focus); outline-offset: 2px; background: #f2edf5; box-shadow: none; }
-    #copy-artifact[data-copied="true"] { color: #44654f; }
+    .paper [contenteditable] { border-bottom: 1px dashed var(--rule); cursor: text; }
+    .paper [contenteditable]:hover { background: var(--wash); }
+    .paper [contenteditable]:focus { border-bottom-color: transparent; outline: 2px solid var(--focus); outline-offset: 2px; background: var(--wash); }
+    #copy-artifact[data-copied="true"] { color: var(--ink); }
     .artifact-status { position: absolute; }
-    .artifact-status:not(:empty) { bottom: 18px; left: 50%; transform: translateX(-50%); width: max-content; max-width: calc(100% - 32px); padding: 8px 12px; border-radius: 7px; background: #3c3540; color: white; font-size: 12px; }
+    .artifact-status:not(:empty) { bottom: 18px; left: 50%; transform: translateX(-50%); width: max-content; max-width: calc(100% - 32px); padding: 8px 12px; border-radius: 7px; background: var(--ink); color: white; font-size: 12px; }
     @media (prefers-reduced-motion: no-preference) {
       .artifact:not([hidden]) { animation: reveal-paper 180ms cubic-bezier(.2,.7,.2,1); }
       .composer, .artifact-card { transition: background-color 130ms, border-color 130ms, box-shadow 130ms; }
@@ -333,7 +334,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.  -->
       main { height: 100%; }
       .sidebar { display: none; position: fixed; z-index: 3; inset: var(--mobile-header) auto 0 0; width: min(253px, 85vw); padding-top: 21px; }
       .sidebar[data-open="true"] { display: flex; }
-      .sidebar-backdrop { position: fixed; z-index: 2; inset: var(--mobile-header) 0 0; background: #29232e30; }
+      .sidebar-backdrop { position: fixed; z-index: 2; inset: var(--mobile-header) 0 0; background: #26272038; }
       .conversation-button { min-height: 43px; }
       .topbar { min-height: var(--mobile-header); padding: 0 13px; gap: 5px; }
       .topbar > .icon { display: none; }
@@ -348,17 +349,18 @@ OTHER DEALINGS IN THE FONT SOFTWARE.  -->
       .agenda { margin-top: 11px; }
       .decision { min-height: 66px; grid-template-columns: 62px minmax(0, 1fr); gap: 15px; }
       .deadline { padding-right: 4px; }
-      .hour { font-size: 17px; }
+      .hour { font-size: 21px; }
       .decision h3 { font-size: 17px; }
       .readiness { font-size: 12px; }
-      .reply-notes { column-gap: 4px; }
+      .reply-notes { column-gap: 10px; }
       .source { font-size: 11px; }
+      .citation { width: 350px; }
       .source summary > .icon:first-child { display: none; }
       .source summary { min-height: 37px; }
-      .artifact-card { margin-top: 10px; min-height: 55px; padding: 7px 12px; }
+      .artifact-card { width: 100%; margin-top: 10px; min-height: 55px; padding: 7px 12px; }
       .artifact-card-mark { width: 26px; height: 32px; }
       .composer-shell { padding-bottom: max(12px, env(safe-area-inset-bottom)); }
-      .composer { padding: 7px 8px; border-radius: 15px; }
+      .composer { padding: 7px 8px; }
       .composer textarea { font-size: 16px; height: 38px; }
       .compose-line { align-items: center; }
       .remove { width: 26px; height: 26px; }
@@ -383,7 +385,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.  -->
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-    <symbol id="spark" viewBox="0 0 24 24"><path d="M12 2.5 14.4 9.6 21.5 12l-7.1 2.4-2.4 7.1-2.4-7.1L2.5 12l7.1-2.4L12 2.5Z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.6"/></symbol>
+    <symbol id="relay-mark" viewBox="0 0 24 24"><path d="M4 4h10.24L20 10.72h-6.4l-3.68-4H4v10.56h6.4v-3.52H20L14.4 20H4Z" fill="currentColor" transform="rotate(-12 12 12)"/></symbol>
     <symbol id="plus" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-linecap="round" stroke-width="1.7"/></symbol>
     <symbol id="chat" viewBox="0 0 24 24"><path d="M5 4.5h14a2 2 0 0 1 2 2v9a2 2 0 0 1-2 2h-8l-5 3v-3H5a2 2 0 0 1-2-2v-9a2 2 0 0 1 2-2Z" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-width="1.6"/></symbol>
     <symbol id="file" viewBox="0 0 24 24"><path d="M6 3h8l4 4v14H6V3Zm8 0v5h4M9 12h6m-6 4h6" fill="none" stroke="currentColor" stroke-linejoin="round" stroke-linecap="round" stroke-width="1.6"/></symbol>
@@ -406,7 +408,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.  -->
   <div class="layout" id="layout">
     <aside class="sidebar" id="sidebar">
       <div class="brand">
-        <span class="brand-icon"><svg class="icon" aria-hidden="true"><use href="#spark"/></svg></span>
+        <span class="brand-icon"><svg class="icon" aria-hidden="true"><use href="#relay-mark"/></svg></span>
         <strong>Relay</strong>
       </div>
       <button class="new-chat" id="new-chat" type="button">
@@ -560,6 +562,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.  -->
             decisions: handoff.decisions.map(decision => ({ ...decision })),
             readiness: "QA has signed off.",
             source: launchSource,
+            citedText: "QA sign-off: complete.",
             artifact: handoff
           }
         ],
@@ -572,7 +575,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.  -->
         title: "Release notes draft",
         messages: [
           { author: "user", time: "9:12 AM", text: "Who is reviewing the release notes?" },
-          { author: "assistant", time: "9:12 AM", text: "Priya is reviewing the release notes. Approval is due Thu at 3 PM.", source: launchSource }
+          { author: "assistant", time: "9:12 AM", text: "Priya is reviewing the release notes. Approval is due Thu at 3 PM.", source: launchSource, citedText: "Priya, Thu at 3 PM." }
         ],
         draft: "",
         pending: []
@@ -655,7 +658,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.  -->
         button.dataset.conversation = conversation.id;
         button.title = conversation.title;
         if (conversation === active) button.setAttribute("aria-current", "true");
-        button.append(icon("chat"), element("span", "", conversation.title));
+        button.append(element("span", "", conversation.title));
         button.addEventListener("click", () => selectConversation(conversation));
         return button;
       }));
@@ -674,22 +677,31 @@ OTHER DEALINGS IN THE FONT SOFTWARE.  -->
     function positionSource(details) {
       const popover = details.querySelector(".citation");
       const anchor = details.querySelector("summary").getBoundingClientRect();
+      const column = thread.getBoundingClientRect();
+      popover.style.maxWidth = column.width + "px";
       const box = popover.getBoundingClientRect();
       const bounds = threadViewport.getBoundingClientRect();
       const below = anchor.bottom + 5;
       const above = anchor.top - box.height - 5;
       popover.style.top = (below + box.height <= bounds.bottom || above < bounds.top ? below : above) + "px";
-      popover.style.left = Math.max(12, Math.min(anchor.right - box.width, innerWidth - box.width - 12)) + "px";
+      popover.style.left = Math.max(column.left, Math.min(anchor.right - box.width, column.right - box.width)) + "px";
     }
 
-    function renderSource(source) {
+    function renderSource(source, citedText) {
       const details = element("details", "source");
       const summary = element("summary");
-      summary.append(icon("file"), element("strong", "", source.name), element("span", "source-page", "· " + source.page.replace(/^Page /, "p. ")), icon("down"));
+      summary.append(icon("file"), element("strong", "", source.name), element("span", "source-page", source.page.replace(/^Page /, "p. ")), icon("down"));
       summary.setAttribute("aria-label", source.name + ", " + source.page);
       const citation = element("div", "citation");
       citation.popover = "manual";
-      citation.append(element("p", "", source.excerpt));
+      const quote = element("p");
+      const start = citedText ? source.excerpt.indexOf(citedText) : -1;
+      if (start >= 0) {
+        quote.append(source.excerpt.slice(0, start), element("mark", "", citedText), source.excerpt.slice(start + citedText.length));
+      } else {
+        quote.textContent = source.excerpt;
+      }
+      citation.append(quote);
       details.append(summary, citation);
       details.addEventListener("toggle", () => {
         if (!details.isConnected) return;
@@ -712,9 +724,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.  -->
         const deadline = element("div", "deadline");
         deadline.append(element("span", "sr-only", "Due "), element("span", "day", day), element("span", "hour", hour.join(" ")));
         const owner = element("div", "owner");
-        const initial = element("span", "owner-mark", item.owner[0]);
-        initial.setAttribute("aria-hidden", "true");
-        owner.append(initial, element("span", "sr-only", "Owner "), element("span", "", item.owner));
+        owner.append(element("span", "sr-only", "Owner "), item.owner);
         const decision = element("div", "decision-copy");
         decision.append(element("h3", "", item.action), owner);
         const row = element("li", "decision");
@@ -766,7 +776,7 @@ OTHER DEALINGS IN THE FONT SOFTWARE.  -->
       const label = element("div", "message-label");
       if (!userMessage) {
         const mark = element("span", "avatar agent");
-        mark.append(icon("spark"));
+        mark.append(icon("relay-mark"));
         label.append(mark);
       }
       label.append(element("span", "", userMessage ? "You" : "Relay"), element("time", "", message.time));
@@ -775,11 +785,11 @@ OTHER DEALINGS IN THE FONT SOFTWARE.  -->
         const notes = element("div", "reply-notes");
         const readiness = element("p", "readiness");
         readiness.append(icon("ready"), element("span", "", message.readiness));
-        notes.append(readiness, renderSource(message.source));
+        notes.append(readiness, renderSource(message.source, message.citedText));
         bubble.append(element("h2", "answer-title", message.text), renderAgenda(message), notes, renderArtifactCard(message.artifact));
       } else {
         if (message.text) bubble.append(element("p", "", message.text));
-        if (message.source) bubble.append(renderSource(message.source));
+        if (message.source) bubble.append(renderSource(message.source, message.citedText));
       }
       if (message.files?.length) {
         const attachments = element("div", "attachments");
