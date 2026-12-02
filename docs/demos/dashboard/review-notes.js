@@ -16,14 +16,14 @@ window.reviewNotes = {
         }
       },
       after: {
-        src: "review-media/next-incident-after.webp?v=relay2",
+        src: "review-media/next-incident-after.webp?v=overview3",
         width: 756,
-        height: 562,
-        alt: "A check and the word Resolved sit beside Payments sync. Below it, Search indexing opens with a larger title, Theo’s name and three failed runs.",
-        caption: "Payments takes one line once it’s resolved. Search indexing opens below with its cause and actions.",
+        height: 630,
+        alt: "A Resolved status sits beside Payments sync. Below it, Search indexing opens with Theo's name, three affected runs, its cause and actions.",
+        caption: "Payments folds to its summary. Search indexing opens below with its cause and actions.",
         markup: {
-          label: "Payments folds to one row",
-          strokes: [{ kind: "underline", from: [3.84, 26.16], to: [30.03, 26.16] }]
+          label: "Payments folds to its summary",
+          strokes: [{ kind: "underline", from: [7.0106, 29.6825], to: [36.3757, 29.6825] }]
         }
       },
       strategy: "Advance to the next open case after confirmation. Keep the finished row available for activity and undo."
@@ -43,18 +43,57 @@ window.reviewNotes = {
         }
       },
       after: {
-        src: "review-media/triage-after.webp?v=relay2",
+        src: "review-media/triage-after.webp?v=overview3",
         width: 756,
-        height: 462,
+        height: 486,
         alt: "The open Payments sync row shows Mina, five failures, the payment-provider timeout, and Acknowledge and Resolve controls.",
         caption: "Read the cause of Mina’s incident, then acknowledge or resolve it on the same row.",
         markup: {
           label: "Resolve in the row",
-          strokes: [{ kind: "underline", from: [35.85, 84.2], to: [48.02, 84.2] }]
+          strokes: [{ kind: "underline", from: [43.1217, 86.0082], to: [55.6878, 86.0082] }]
         }
       },
       strategy: "Expand the incident with the most affected runs on arrival. Keep its cause, owner and controls together for the first decision."
     },
+    {
+      id: "headline-figures",
+      title: "Keep the four headline figures together",
+      before: {
+        src: "review-media/headline-figures-before.webp",
+        width: 756,
+        height: 634,
+        alt: "Four colored cards group 248 total runs, a 96.8 percent success rate, 8 failed runs and 2 open incidents.",
+        caption: "The original already makes all four figures easy to compare in colored cards.",
+        markup: {
+          label: "Compare the same four figures",
+          strokes: [
+            { kind: "underline", from: [5.5556, 52.6814], to: [17.4603, 52.6814] },
+            { kind: "underline", from: [54.8942, 52.6814], to: [74.6032, 52.6814] },
+            { kind: "underline", from: [5.5556, 86.4353], to: [9.3915, 86.4353] },
+            { kind: "underline", from: [54.8942, 86.2776], to: [58.4656, 86.2776] }
+          ]
+        }
+      },
+      after: {
+        src: "review-media/headline-figures-after.webp?v=overview3",
+        width: 756,
+        height: 612,
+        alt: "Four grouped figures show the same 248 total runs, 96.8 percent success rate, 8 failed runs and 2 open incidents, with period and live labels.",
+        caption: "The same four figures stay together. Three describe the selected period; open incidents is a live count.",
+        markup: {
+          label: "Compare the same four figures",
+          strokes: [
+            { kind: "underline", from: [7.1429, 55.5556], to: [21.0317, 55.5556] },
+            { kind: "underline", from: [55.4233, 55.5556], to: [77.7778, 55.5556] },
+            { kind: "underline", from: [6.8783, 92.4837], to: [11.3757, 92.4837] },
+            { kind: "underline", from: [55.5556, 92.3203], to: [59.6561, 92.3203] }
+          ]
+        }
+      },
+      strategy: "affectUI Metrics Dashboard keeps headline KPIs together for comparison. Preserve the original's clear group at the top and label Relay's period figures separately from live open incidents."
+    }
+  ],
+  more: [
     {
       id: "date-range",
       title: "Show the selected period’s actual dates",
@@ -70,20 +109,18 @@ window.reviewNotes = {
         }
       },
       after: {
-        src: "review-media/date-range-after.webp?v=relay2",
+        src: "review-media/date-range-after.webp?v=overview3",
         width: 780,
-        height: 206,
+        height: 180,
         alt: "The Operations dashboard header pairs its closed Last 30 days selector with Nov 1–30, 2026.",
         caption: "The same selection puts November 1–30 beside the closed filter.",
         markup: {
           label: "Print the actual dates",
-          strokes: [{ kind: "underline", from: [4.74, 72.82], to: [28.08, 72.82] }]
+          strokes: [{ kind: "underline", from: [4.359, 87.7778], to: [31.0256, 87.7778] }]
         }
       },
       strategy: "Keep the active interval in the header throughout the report. Show the dates under each option when the filter opens."
-    }
-  ],
-  more: [
+    },
     {
       id: "failure-breakdown",
       title: "Trace eight failures to two workflows",
@@ -99,17 +136,17 @@ window.reviewNotes = {
         }
       },
       after: {
-        src: "review-media/failure-breakdown-after.webp?v=relay2",
-        width: 544,
-        height: 504,
-        alt: "Eight of 248 runs failed. Five solid cells correspond to Payments sync and three hatched cells to Search indexing. Each workflow has a printed count.",
-        caption: "The three hatched cells match the Search indexing row. The five solid cells belong to Payments sync.",
+        src: "review-media/failure-breakdown-after.webp?v=overview3",
+        width: 628,
+        height: 308,
+        alt: "Two horizontal bars show five failed runs for Payments sync and three for Search indexing in the last seven days.",
+        caption: "The same eight failures split into five for Payments sync and three for Search indexing.",
         markup: {
-          label: "Match the hatch to the workflow",
-          strokes: [{ kind: "underline", from: [9.01, 93.65], to: [43.93, 93.65] }]
+          label: "Name the workflow and its count",
+          strokes: [{ kind: "underline", from: [8.4395, 86.039], to: [42.8344, 86.039] }]
         }
       },
-      strategy: "Give each failed run one cell. Repeat each fill pattern beside the workflow name and print its count."
+      strategy: "Rank workflows by failed runs in the selected period. Print each count beside its name so a bar never has to carry the number alone."
     },
     {
       id: "daily-volume",
@@ -126,14 +163,14 @@ window.reviewNotes = {
         }
       },
       after: {
-        src: "review-media/daily-volume-after.webp?v=relay2",
+        src: "review-media/daily-volume-after.webp?v=overview3",
         width: 756,
-        height: 256,
+        height: 324,
         alt: "Seven daily bars are labeled 28, 34, 31, 40, 38, 34 and 43 for November 24 through 30.",
         caption: "Each of the seven bars carries its count. The final day stands out at 43 runs.",
         markup: {
           label: "Print the count here",
-          strokes: [{ kind: "underline", from: [88.89, 17.58], to: [91.8, 17.58] }]
+          strokes: [{ kind: "underline", from: [84.9206, 18.2099], to: [88.8889, 18.2099] }]
         }
       },
       strategy: "Use a separate bar for each day and print the count above it in the weekly view."
