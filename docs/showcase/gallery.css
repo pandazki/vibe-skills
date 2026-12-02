@@ -38,6 +38,7 @@ button { font: inherit; }
 .brand { gap: 9px; font-weight: 650; font-size: 19px; letter-spacing: -.045em; }
 .brand-mark { width: 32px; height: 32px; stroke-width: 1.7; }
 .masthead nav { gap: 26px; font-size: 13px; font-weight: 510; }
+.masthead a { white-space: nowrap; }
 .masthead nav a { gap: 5px; min-height: 42px; }
 .masthead .install-link { min-height: 36px; padding: 7px 13px 7px 15px; color: #171717; background: #eeede8; border-radius: 5px; }
 .intro { display: grid; grid-template-columns: 1.2fr 1fr; gap: 5%; align-items: end; padding: clamp(34px, 3.1vw, 53px) 1% clamp(31px, 2.8vw, 48px); }
@@ -53,11 +54,19 @@ h1 em { font-weight: 400; color: #c7c5c0; }
   background: radial-gradient(ellipse at 83% 3%, #414141 0%, #303030 30%, transparent 65%), linear-gradient(125deg, #252525 0%, #212121 45%, #1b1b1b 100%);
   box-shadow: inset 0 1px rgb(255 255 255 / .09), 0 12px 24px -16px rgb(0 0 0 / .45);
 }
-.case-switch { gap: 3px; width: max-content; padding: 4px; margin-block: 20px; background: #171717; border: 1px solid #474747; border-radius: 8px; }
+.case-switch { position: relative; isolation: isolate; display: grid; grid-template-columns: repeat(2, 1fr); gap: 2px; width: max-content; padding: 4px; margin-block: 20px; background: #171717; border: 1px solid #474747; border-radius: 8px; }
 .case-switch a { gap: 8px; justify-content: center; min-height: 35px; padding: 5px 14px; border-radius: 4px; color: #c2c2bf; font-size: 13px; font-weight: 530; }
-.case-switch a[aria-selected="true"], .notebook:not([data-ready]) .case-switch a:first-child {
-  color: #fbfaf4; background: linear-gradient(#444444, #353535);
-  box-shadow: inset 0 1px #606060, 0 1px 3px #08080870;
+.case-switch a[aria-selected="true"] { color: #fcfbf7; }
+.notebook[data-ready] .case-switch::before {
+  content: ""; position: absolute; z-index: -1; inset: 4px auto 4px 4px;
+  width: calc((100% - 10px) / 2); border-radius: 4px;
+  background: linear-gradient(#444, #353535); box-shadow: inset 0 1px #606060, 0 1px 3px #08080870;
+}
+.case-switch:has(a:nth-child(2)[aria-selected="true"])::before { transform: translateX(calc(100% + 2px)); }
+@media (prefers-reduced-motion: no-preference) {
+  .notebook[data-ready] .case-switch::before { transition: transform 240ms cubic-bezier(.22,.75,.25,1); }
+  .notebook[data-switched] .study:not([hidden]) :is(.case-intro,.spread) { animation: turn-page 260ms cubic-bezier(.22,.75,.25,1); }
+  @keyframes turn-page { from { opacity: .35; transform: translateY(4px); } to { opacity: 1; transform: none; } }
 }
 .study { display: grid; grid-template-columns: minmax(0,.87fr) minmax(0,2.25fr); column-gap: clamp(26px, 3.2vw, 56px); align-items: start; border-top: 1px solid #ffffff2b; scroll-margin-top: 85px; }
 .case-intro { padding-block: clamp(28px, 2.8vw, 47px); min-width: 0; }
@@ -91,7 +100,7 @@ figure p { max-width: 40ch; margin-top: 12px; }
 @media (hover: hover) {
   .repository:hover, .source:hover, .case-links a:hover { text-decoration: underline; text-underline-offset: 4px; }
   .masthead .install-link:hover { background: #d3d2cc; }
-  .case-switch a:hover { color: white; background: #323232; }
+  .case-switch a:not([aria-selected="true"]):hover { color: white; background: #323232; }
   .command button:hover { background: #464644; }
 }
 @media (max-width: 1090px) {
@@ -125,7 +134,7 @@ figure p { max-width: 40ch; margin-top: 12px; }
   .intro > p { max-width: 43ch; width: auto; margin-top: 13px; padding: 0; font-size: 15px; line-height: 1.45; }
   .notebook { --pad: 17px; border-radius: 8px; }
   .case-switch { width: 100%; margin-block: 13px; }
-  .case-switch a { flex: 1; min-height: 36px; }
+  .case-switch a { min-height: 42px; }
   .case-intro { display: block; padding-block: 19px 0; }
   .route { font-size: 12px; }
   .case-intro h2 { margin-top: 6px; font-size: clamp(26px,7.5vw,35px); }
@@ -145,7 +154,9 @@ figure p { max-width: 40ch; margin-top: 12px; }
 @media (max-width: 350px) {
   :root { --page-width: calc(100% - 24px); }
   .masthead nav { gap: 9px; }
-  .masthead .repository .icon { display: none; }
+  .brand { font-size: 15px; gap: 4px; }
+  .brand-mark { width: 22px; height: 22px; }
+  .masthead .repository .icon, .masthead .install-link .icon { display: none; }
   .notebook { --pad: 13px; }
   .case-links { gap: 12px; }
   .intro { padding-top: 27px; }

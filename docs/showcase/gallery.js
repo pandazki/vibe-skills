@@ -13,6 +13,7 @@ function showStudy(index) {
 }
 
 function selectStudy(index) {
+  notebook.dataset.switched = "";
   if (location.hash !== links[index].hash) history.pushState(null, "", links[index].hash);
   showStudy(index);
   links[index].focus({ preventScroll: true });
@@ -31,7 +32,6 @@ links.forEach((link, index) => {
   link.setAttribute("aria-controls", study.id);
   study.setAttribute("role", "tabpanel");
   study.setAttribute("aria-labelledby", link.id);
-  study.tabIndex = 0;
   link.addEventListener("click", event => {
     if (event.ctrlKey || event.metaKey || event.altKey || event.shiftKey) return;
     event.preventDefault();
