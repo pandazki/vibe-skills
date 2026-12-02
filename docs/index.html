@@ -1,17 +1,34 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Bruh! Take notes. · Relay demos</title>
-<style>
-  body { max-width: 44rem; margin: 12vh auto; padding: 0 1.5rem; color: #232136; font: 17px/1.6 system-ui,sans-serif; }
-  h1 { line-height: 1.12; font-size: clamp(2rem, 6vw, 3rem); } h2 { margin-bottom: 0; font-size: 1.25rem; }
-  p { margin-top: .3rem; } a { color: #5136a5; } footer { margin-top: 3rem; } a:focus-visible { outline: 2px solid currentColor; outline-offset: 4px; }
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#101010">
+  <title>Bruh! Take notes. · Showcase</title>
+  <link rel="stylesheet" href="showcase/gallery.css?v=graphite1">
 </head>
-<body><main>
-<h1>Bruh! Take notes.</h1>
-<h2><a href="demos/agent-chat/index.html">Agent Chat</a></h2><p>Drag to compare the Friday reply. See who owes a decision, then open the editable handoff.</p>
-<h2><a href="demos/dashboard/index.html">Dashboard</a></h2><p>Drag to compare the same eight failed runs. Find the workflow, its owner and the next action.</p>
-</main><footer><a href="https://github.com/pandazki/vibe-skills">Install the skills</a></footer></body>
+<body>
+  <header class="site-bar">
+    <div class="site-nav">
+      <span class="home"><span class="showcase-mark" aria-hidden="true"></span>Showcase</span>
+      <a href="https://github.com/pandazki/vibe-skills">Install the skills <span aria-hidden="true">↗</span></a>
+    </div>
+  </header>
+  <main>
+    <header class="intro">
+      <h1>Bruh! <span>Take notes.</span></h1>
+      <p>Drag to compare each interface. Open the design notes for a closer look at what changed.</p>
+    </header>
+    <div class="examples">
+      <a class="example" href="demos/agent-chat/">
+        <div class="mount mount-chat"><img src="showcase/gallery-chat.webp" alt="" width="657" height="375"></div>
+        <div class="caption"><div><h2>Agent Chat</h2><p>From a Friday reply to an editable handoff.</p></div><span aria-hidden="true">→</span></div>
+      </a>
+      <a class="example" href="demos/dashboard/">
+        <div class="mount mount-dashboard"><img src="showcase/gallery-dashboard.webp" alt="" width="725" height="317"></div>
+        <div class="caption"><div><h2>Dashboard</h2><p>Trace eight failed runs to the incident and its owner.</p></div><span aria-hidden="true">→</span></div>
+      </a>
+    </div>
+  </main>
+</body>
 </html>
