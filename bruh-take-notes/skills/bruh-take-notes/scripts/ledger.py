@@ -13,6 +13,7 @@ from ledger_controls import control_issues
 from ledger_inventory import coverage_for_case, inventory_issues, next_work
 from ledger_notes import note_issues, prepare_note, receipt_path
 from ledger_media import evidence_path, media_kind
+from ledger_fit import INTAKE_FILE, read_intake
 from ledger_intake import confirm_intake, require_intake
 from ledger_product import product_issues
 from ledger_view import ENTRY_STATES, STORY_STATES, write_dashboard
@@ -54,6 +55,7 @@ class Ledger:
     def __init__(self, root, data):
         self.root = root
         self.data = data
+        self.reference_intake = read_intake(root, data)
         self.errors = []
         self.media = {}
         self.media_errors = {}
@@ -269,7 +271,7 @@ class Ledger:
             issues.extend(inventory_issues(self))
         elif self.data.get("intakeConfirmed") is True and "coverageSources" in self.data:
             issues.extend(inventory_issues(self))
-        if not self._checked_all_notes:
+        if self.reference_intake or not self._checked_all_notes:
             reported = set(self.errors)
             issues.extend(msg for msg in note_issues(self, finishing=True) if msg not in reported)
         issues.extend(control_issues(self))
@@ -302,19 +304,50 @@ def apply_scope(root, data, requested):
             write_json(root / "audit.json", data)
 
 
-def initialize(root, scope=None, *, target=None, mode=None, style_reference=None):
+def initialize(root, scope=None, *, target=None, mode=None, style_reference=None,
+               scale=None, provider=None, supplied=None, new_round=None):
+    if new_round is not None:
+        if not identifier(new_round) or not (root / "audit.json").is_file():
+            raise ValueError("--new-round 需要已有台账和稳定的轮次 ID")
+        root = root / "rounds" / new_round
     root.mkdir(parents=True, exist_ok=True)
     with ledger_lock(root):
         path = root / "audit.json"
         if path.exists():
-            data = load_ledger(root).data
+            existing = load_ledger(root)
+            data, intake = existing.data, existing.reference_intake
             original = json.dumps(data, sort_keys=True, ensure_ascii=False)
         else:
-            data = {"title": "界面走查", "index": [], "entries": [], "stories": [], "takeNotes": [],
+            intake = {"version": 1}
+            data = {"referenceProtocol": 1, "title": "界面走查", "index": [], "entries": [], "stories": [], "takeNotes": [],
                     "controlProtocol": 1, "controlPlan": [],
                     "referencePolicy": {"mode": "undecided", "sources": {}}, "intakeConfirmed": False}
             original = None
         confirm_intake(data, scope, target, mode, style_reference)
+        options = (scale, provider, supplied)
+        if intake is None and any(v is not None for v in options):
+            raise ValueError("历史台账请用 init 原目录 --new-round ID 启动新的参考研究")
+        if intake is not None:
+            if data.get("intakeConfirmed") is True:
+                chosen = scale or intake.get("scale") or ("product" if data["scope"] == "product" else "screen")
+                if chosen not in ("screen", "component", "product") or (data["scope"] == "product") != (chosen == "product"):
+                    raise ValueError("--scale 与本轮 --scope 不符")
+                library = provider or intake.get("provider", "general")
+                if library not in ("general", "affectui", "beautifului"):
+                    raise ValueError("未知 --provider")
+                sources = supplied if supplied is not None else intake.get("supplied", [])
+                if not isinstance(sources, list) or not all(nonempty(v) for v in sources):
+                    raise ValueError("--supplied 逐项填写真实材料")
+                updated = dict(version=1, scope=data["scope"], target=data["target"], scale=chosen,
+                               provider=library, supplied=sorted(set(sources)))
+                if "scale" in intake and intake != updated:
+                    raise ValueError("已确认参考范围；使用 --new-round 开始新一轮")
+                intake = updated
+            elif any(v is not None for v in options):
+                raise ValueError("确认范围和深度后才能登记参考")
+            ipath = root / INTAKE_FILE
+            if not ipath.exists() or json.loads(ipath.read_text(encoding="utf-8")) != intake:
+                write_json(ipath, intake)
         if data.get("scope") == "product":
             data.setdefault("coverageSources", [])
         (root / "media").mkdir(exist_ok=True)
@@ -331,17 +364,23 @@ def report_issues(issues, limit):
     return int(bool(issues))
 
 
-def run(command, root, scope=None, *, key=None, section=None, batch_file=None, limit=12, target=None, mode=None, style_reference=None):
+def run(command, root, scope=None, *, key=None, section=None, batch_file=None, limit=12, target=None, mode=None, style_reference=None,
+        scale=None, provider=None, supplied=None, new_round=None, verified_provider=None):
     if command == "init":
-        initialize(root, scope, target=target, mode=mode, style_reference=style_reference)
+        initialize(root, scope, target=target, mode=mode, style_reference=style_reference,
+                   scale=scale, provider=provider, supplied=supplied, new_round=new_round)
         return 0
 
-    if any(value is not None for value in (target, mode, style_reference)):
+    if any(value is not None for value in (target, mode, style_reference, scale, provider, supplied, new_round)):
         raise ValueError("--target、--mode 和 --style-reference 仅用于 init")
     if limit < 1:
         raise ValueError("--limit 必须大于零")
     if command in {"apply", "plan", "brief", "finish", "inventory"}:
-        intake_data = load_ledger(root).data
+        initial = load_ledger(root)
+        intake_data = initial.data
+        library = (initial.reference_intake or {}).get("provider")
+        if command in ("brief", "finish") and library in ("affectui", "beautifului") and library != verified_provider:
+            raise ValueError(f"本轮请用 {library}.py {command} 核对当前官方目录与访问范围")
         require_intake(intake_data)
         if intake_data.get("intakeConfirmed") is True and scope is not None and scope != intake_data.get("scope"):
             raise ValueError("scope 与已确认范围冲突，请新建走查目录")
@@ -350,7 +389,7 @@ def run(command, root, scope=None, *, key=None, section=None, batch_file=None, l
             raise ValueError("apply 需要 --file 批次.json")
         def validate_transition(data, submitted):
             prefixes = tuple(f"条目 {key} ·" for key in submitted)
-            problems = [issue for issue in note_issues(Ledger(root, data), finishing=True)
+            problems = [issue for issue in note_issues(Ledger(root, data), finishing=True, final_fit=False)
                         if issue.startswith(prefixes) or not issue.startswith("条目 ")]
             if problems:
                 raise ValueError("状态转换被拒绝，本批未写入：" + "；".join(problems[:limit]))
@@ -432,6 +471,11 @@ def main():
     parser.add_argument("audit_dir", type=Path, metavar="台账目录")
     parser.add_argument("--scope", choices=("interaction", "product"),
                         help="产品级走查使用 product；记录后继续沿用，不能降级")
+    parser.add_argument("--scale", choices=("component", "screen", "product"))
+    parser.add_argument("--provider", choices=("general", "affectui", "beautifului"))
+    parser.add_argument("--supplied", action="append", help="用户给的一个精确网址或文件，每项重复一次")
+    parser.add_argument("--request-file", type=Path, help="从用户原请求自动登记其中所有 HTTP(S) 链接")
+    parser.add_argument("--new-round", help="在已有台账的 rounds/ID 下从当前宿主开新一轮")
     parser.add_argument("--target")
     parser.add_argument("--mode", choices=("refine", "redesign"))
     parser.add_argument("--style-reference")
@@ -441,9 +485,16 @@ def main():
     parser.add_argument("--limit", type=int, default=12, help="终端列出的待办或诊断条数")
     args = parser.parse_args()
     try:
+        if args.request_file:
+            if args.command != "init":
+                raise ValueError("--request-file 仅用于 init")
+            request = args.request_file.read_text(encoding="utf-8")
+            urls = [u.rstrip(").,，。；;！!") for u in re.findall(r'https?://[^\s<>"《》【】、，。；]+', request)]
+            args.supplied = [*(args.supplied or []), *urls]
         return run(args.command, args.audit_dir.resolve(), args.scope, key=args.key, section=args.section,
                    batch_file=args.batch_file, limit=args.limit, target=args.target, mode=args.mode,
-                   style_reference=args.style_reference)
+                   style_reference=args.style_reference, scale=args.scale, provider=args.provider,
+                   supplied=args.supplied, new_round=args.new_round)
     except (OSError, ValueError) as error:
         print(f"台账操作失败 · {error}", file=sys.stderr)
         return 1

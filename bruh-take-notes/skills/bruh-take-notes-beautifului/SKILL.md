@@ -10,7 +10,7 @@ description: Refine or redesign UI using Beautiful UI by Turbo Product design st
 Codex 调用：`用 $bruh-take-notes-beautifului refine 当前项目的任务列表。`
 Claude Code 调用：`/bruh-take-notes-beautifului refine 当前项目的任务列表。`
 
-先按[主流程确认范围和深度](../bruh-take-notes/SKILL.md#启动先确认两件事)。Refine 从项目自己的视觉语言出发；重做再按用户指定的参考方向对齐。范围和深度已说明就直接记录。
+先按[主流程确认范围和深度](../bruh-take-notes/SKILL.md#启动先确认两件事)。Refine 从项目自己的视觉语言出发；重做再按用户指定的参考方向对齐。范围和深度已说明就直接记录，建账用 `--provider beautifului`。
 
 ## 先扫目录，再打开原件
 
@@ -20,8 +20,10 @@ Claude Code 调用：`/bruh-take-notes-beautifului refine 当前项目的任务�
 python3 scripts/beautifului.py glance
 python3 scripts/beautifului.py routes
 python3 scripts/beautifului.py pick compose
-python3 scripts/beautifului.py find task
+python3 scripts/beautifului.py find workspace --job "monitor agent" --save /path/to/audit/discovery/workspace.json
 ```
+
+先查宿主名和用户任务，打开可比的整体布局，再挑局部交互。Agent Screen 可研究工作区，Task Rows 可研究任务行。如果用户要整页打磨，当前权限和目录只有局部参考，保存查询结果并用项目或用户提供的可比整屏补证据。按[整页研究和验收](../bruh-take-notes/references/reference-fit.md)记录可见区域和原页问题。
 
 按[任务索引与实测起点](references/index.md)缩小范围，打开命令返回的完整链接。亲手切换 demo 实际提供的变体，展开内容、输入、选择、退出再回来。菜单打开后也要看，别只凭默认截图判断。记录当前真正存在的控件与状态；示例动画不证明生产后端能力。官方公开网页可以直接操作，无需密钥。
 

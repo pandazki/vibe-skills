@@ -4,6 +4,8 @@
 
 在 `referencePolicy.sources` 用稳定 ID 登记来源。用户指定的材料用 `mode: "supplied"`，默认选择的材料用 `"fallback"`。发现阶段可留 `"undecided"`，派工前须选定。静态外观看截图；时序、焦点和恢复看录像或有定位的规范、源码，并区分实测与推断。
 
+单个控件用 `--scale component`，下面给出一行的笔记。页面、模块和产品先完成[宿主参考研究](reference-fit.md)，每行回执会同时锁定该宿主选中的整屏原件与问题。
+
 ## 实施前记录和预检
 
 1. 先从这个用户故事登记[要进入的宿主与状态](control-states.md)，包含点开以后才出现的输入和选项。目标条目使用 `open`，登记唯一的 `id` 和当前 `revision`。实际打开目标宿主，保存 `before` 截图，填写 `captureOrigin: "real-host"`。新设计截修改前的接入点或空宿主，在 `alignment.before` 写下现场观察和取舍。涉及动作或时序时设 `temporal: true`，补 `videoBefore`。确有录像限制时填写 `videoBeforeException` 并保留实拍截图。

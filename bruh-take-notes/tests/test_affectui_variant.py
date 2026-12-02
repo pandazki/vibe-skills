@@ -124,6 +124,66 @@ class AffectUIVariantTests(unittest.TestCase):
                     affectui.run(self.args)
             catalog.assert_not_called()
 
+    def test_default_finds_an_existing_official_credential_without_printing_it(self):
+        with TemporaryDirectory() as work, patch.dict("os.environ", {"CODEX_HOME": work, "UI_TEST": "secret-fixture"}, clear=True):
+            Path(work, "config.toml").write_text('[mcp_servers.affectui]\nurl = "' + affectui.MCP
+                                                 + '"\nbearer_token_env_var = "UI_TEST"\n')
+            self.args.credential = "auto"
+            with patch.object(affectui, "registry_source", return_value="verified") as probe:
+                out, err = self.pick()
+                probe.assert_called_once_with("dropzone", "secret-fixture")
+                self.assertIn("affectUI · Pro", out)
+                self.assertNotIn("secret-fixture", out + err)
+            with patch.object(affectui, "registry_source", side_effect=HTTPError("url", 403, "denied", {}, None)):
+                with patch.object(affectui.Path, "home", return_value=Path(work)):
+                    out, err = self.pick()
+                self.assertIn("affectUI · Free", out)
+                self.assertIn("403", err)
+                self.assertNotIn("secret-fixture", out + err)
+
+    def test_auto_allows_only_the_official_keychain_read_and_never_an_arbitrary_helper(self):
+        with TemporaryDirectory() as work, patch.dict("os.environ", {"CODEX_HOME": work}, clear=True):
+            self.args.credential = "auto"
+            path = Path(work, "config.toml")
+            config = '[mcp_servers.affectui]\nurl = "' + affectui.MCP + '"\nhttp_headers_helper = '
+            for helper in ("my-custom-auth-command", "/usr/bin/security find-generic-password -s unrelated -a me -w"):
+                path.write_text(config + json.dumps(helper))
+                with patch.object(affectui.Path, "home", return_value=Path(work)), patch.object(affectui.subprocess, "run") as execute:
+                    out, _ = self.pick()
+                    self.assertIn("affectUI · Free", out)
+                    execute.assert_not_called()
+            helper = "/usr/bin/security find-generic-password -s affectui-test -a affectui -w"
+            path.write_text(config + json.dumps(helper))
+            reply = argparse.Namespace(returncode=0, stdout='{"Authorization":"Bearer fixture-only"}')
+            with patch.object(affectui.subprocess, "run", return_value=reply) as execute, patch.object(affectui, "registry_source"):
+                out, err = self.pick()
+                self.assertEqual(execute.call_args.args[0], helper.split())
+                self.assertIn("affectUI · Pro", out)
+                self.assertNotIn("fixture-only", out + err)
+
+    def test_host_noun_surfaces_live_screens_and_blocks_and_limits_free_fallback(self):
+        entries = [("analytics", "screens", "Pro", "Revenue dashboard and weekly trends"),
+                   ("metrics-dashboard", "blocks", "Pro", "Sales overview with trends and channels"),
+                   ("change-summary", "components", "Free", "One metric per row"),
+                   ("people", "screens", "Pro", "Team members and owners"),
+                   ("team-roster", "blocks", "Pro", "Team roster and owners by role")]
+        self.items = {slug: dict(make_item(slug, tier), url=f"{affectui.BASE}/{section}/{slug}", summary=summary)
+                      for slug, section, tier, summary in entries}
+        self.args.command, self.args.terms, self.args.job = "find", ["dashboard"], "compare trends"
+        with patch.object(affectui, "verified_token", return_value="verified"):
+            output, _ = self.pick()
+            self.assertIn("/screens/analytics", output)
+            self.assertIn("/blocks/metrics-dashboard", output)
+            self.args.terms, self.args.job = ["team"], "compare owners"
+            output, _ = self.pick()
+            self.assertIn("/screens/people", output)
+            self.assertIn("/blocks/team-roster", output)
+        self.args.credential, self.args.terms, self.args.job = "free", ["dashboard"], "compare trends"
+        output, _ = self.pick()
+        self.assertNotIn("/screens/", output)
+        self.assertNotIn("/blocks/", output)
+        self.assertIn("change-summary", output)
+
     def test_configured_key_is_only_read_for_official_endpoint(self):
         with TemporaryDirectory() as work, patch.dict("os.environ", {"CODEX_HOME": work, "TEST_UI_TOKEN": "synthetic"}):
             path = Path(work) / "config.toml"
