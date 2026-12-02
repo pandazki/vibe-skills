@@ -18,7 +18,8 @@ window.reviewNotes = {
               "from": [48.2906, 59.1667],
               "to": [76.9231, 59.1667]
             }
-          ]
+          ],
+          "onDark": true
         }
       },
       "after": {
@@ -35,7 +36,8 @@ window.reviewNotes = {
               "from": [10.9504, 46.6102],
               "to": [40.0826, 46.6102]
             }
-          ]
+          ],
+          "onDark": true
         }
       },
       "strategy": "Bring the open selector into the dashboard theme. Keep both periods and add their dates so the choice is clear before selection."
@@ -143,7 +145,8 @@ window.reviewNotes = {
               "from": [54.4974, 85.4],
               "to": [57.8042, 85.4]
             }
-          ]
+          ],
+          "onDark": true
         }
       },
       "strategy": "affectUI Metrics Dashboard keeps headline KPIs together for comparison. Preserve the original's clear group at the top and label Relay's period figures separately from live open incidents."
@@ -184,7 +187,8 @@ window.reviewNotes = {
               "from": [5.0265, 27.4194],
               "to": [30.9524, 27.4194]
             }
-          ]
+          ],
+          "onDark": true
         }
       },
       "strategy": "Advance to the next open case after confirmation. Keep the finished row available for activity and undo."
@@ -223,7 +227,8 @@ window.reviewNotes = {
               "from": [6.7308, 57.9137],
               "to": [37.0192, 57.9137]
             }
-          ]
+          ],
+          "onDark": true
         }
       },
       "strategy": "Rank workflows by failed runs in the selected period. Print each count beside its name so a bar never has to carry the number alone."
@@ -262,7 +267,8 @@ window.reviewNotes = {
               "from": [90.3439, 16.3551],
               "to": [93.5185, 16.3551]
             }
-          ]
+          ],
+          "onDark": true
         }
       },
       "strategy": "Use a separate bar for each day and print the count above it in the weekly view."
