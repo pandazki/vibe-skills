@@ -27,7 +27,7 @@ window.reviewNotes = {
           strokes: [{ kind: "underline", from: [15.9, 35.84], to: [43.97, 35.84] }]
         }
       },
-      strategy: "Use a filename chip for the attachment and put typing and sending on one row, leaving more room for the conversation."
+      strategy: "Rollout checklist.pdf remains visible above the draft, while the two Ready to send labels give way to a shorter composer."
     },
     {
       id: "handoff-edit",
@@ -55,7 +55,7 @@ window.reviewNotes = {
           strokes: [{ kind: "underline", from: [71.65, 77.7], to: [85.47, 77.7] }]
         }
       },
-      strategy: "Let readers correct the document itself so the revised deadline carries through to Copy and Download."
+      strategy: "Alex’s revised Friday 2 PM deadline becomes part of the handoff used by Copy and Download."
     },
     {
       id: "citation",
@@ -83,7 +83,7 @@ window.reviewNotes = {
           strokes: [{ kind: "underline", from: [7.24, 81.46], to: [46.17, 81.46] }]
         }
       },
-      strategy: "Anchor the excerpt to its page reference and highlight the supporting words so readers can check the claim without losing their place."
+      strategy: "The page 4 excerpt highlights QA sign-off: complete beside the claim it supports."
     }
   ],
   more: [
@@ -113,7 +113,7 @@ window.reviewNotes = {
           strokes: [{ kind: "underline", from: [14.62, 66.67], to: [38.85, 66.67] }]
         }
       },
-      strategy: "Give the conversation name and switcher the header, removing repeated assistant identity and the fixed online badge."
+      strategy: "Friday handoff occupies a single line beside the switcher, with the repeated assistant name and online badge removed."
     },
     {
       id: "deadlines",
@@ -141,7 +141,7 @@ window.reviewNotes = {
           strokes: [{ kind: "underline", from: [2.87, 50.52], to: [15.71, 50.52] }]
         }
       },
-      strategy: "Align times in a left column and keep each action with its owner, so readers can scan what is due and who must act."
+      strategy: "Thursday at 3 PM and Friday at 10 AM align beside their decisions, with Priya and Alex directly beneath their actions."
     }
   ]
 };

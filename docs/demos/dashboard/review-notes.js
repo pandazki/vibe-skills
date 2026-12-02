@@ -30,7 +30,7 @@ window.reviewNotes = {
         "alt": "The open date menu shows Last 7 days with November 24–30, 2026 and a check mark, followed by Last 30 days with November 1–30, 2026.",
         "caption": "Both choices include their dates; a check marks the current range.",
         "markup": {
-          "label": "Dates under each choice",
+          "label": "Same week, dates below",
           "strokes": [
             {
               "kind": "underline",
@@ -41,7 +41,7 @@ window.reviewNotes = {
           "onDark": false
         }
       },
-      "strategy": "Keep the familiar period choices and show the dates beneath each, so readers know which days they are about to compare."
+      "strategy": "The report stays on November 24–30 while you check which dates the 30-day option includes."
     },
     {
       "id": "triage",
@@ -82,7 +82,7 @@ window.reviewNotes = {
           "onDark": true
         }
       },
-      "strategy": "Keep the cause, owner and impact together as before, and bring the actions into the queue so readers retain their place."
+      "strategy": "Payments opens within the queue, with Mina, five affected runs and the timeout cause still beside its actions."
     },
     {
       "id": "headline-figures",
@@ -153,7 +153,7 @@ window.reviewNotes = {
           "onDark": false
         }
       },
-      "strategy": "Preserve the original four-card group and distinguish the selected period from the live incident count."
+      "strategy": "The 248 runs, 96.8% success rate and eight failures share a reporting period; the two open incidents are explicitly live."
     }
   ],
   "more": [
@@ -196,7 +196,7 @@ window.reviewNotes = {
           "onDark": false
         }
       },
-      "strategy": "After resolution, open the next case and retain a summary of the finished one so readers can continue through the queue."
+      "strategy": "Search indexing opens after Payments is resolved, while the completed case remains visible in the queue."
     },
     {
       "id": "failure-breakdown",
@@ -237,7 +237,7 @@ window.reviewNotes = {
           "onDark": false
         }
       },
-      "strategy": "Break the failure total down by workflow, with names and counts that point readers toward the cases to investigate."
+      "strategy": "The eight failures now split into five for Payments sync and three for Search indexing."
     },
     {
       "id": "daily-volume",
@@ -278,7 +278,7 @@ window.reviewNotes = {
           "onDark": false
         }
       },
-      "strategy": "Keep the weekly pattern visible and label every point so exact counts no longer require a separate table."
+      "strategy": "November 30 shows 43 runs on the point itself, without a lookup in Daily totals."
     }
   ]
 };
