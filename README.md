@@ -19,18 +19,18 @@ The reply shows who owes each decision and when. Open the handoff, change Alex鈥
 
 **[Drag to compare Agent Chat 鈫抅(https://pandazki.im/vibe-skills/demos/agent-chat/)** 路 [Open the design notes](https://pandazki.im/vibe-skills/demos/agent-chat/?review=1) 路 [Watch the handoff edit](https://pandazki.im/vibe-skills/showcase/edit-a-handoff.mp4?v=relay2)
 
-## Dashboard 路 let the agent find a reference
+## Dashboard 路 start with a reference library
 
-> Bruh, take notes. Find a good incident queue. When I resolve one incident, show me the next.
+> Bruh, take notes. Give our dashboard the affectUI treatment. Open the date picker, too.
 
 <a href="https://pandazki.im/vibe-skills/demos/dashboard/"><picture>
   <source media="(max-width: 960px)" srcset="docs/showcase/dashboard-stack.webp">
-  <img src="docs/showcase/dashboard-wide.webp" alt="Both dashboards show total runs, success rate, failed runs and open incidents together. The revised queue lists the owner and affected runs for each incident, with Payments sync open for action.">
+  <img src="docs/showcase/dashboard-wide.webp" alt="Before and after the same weekly report. The light original uses violet actions. The dark operations workspace puts four key figures above the blue activity plot and the incident queue.">
 </picture></a>
 
-The overview shows 248 runs, 8 failures, and 2 open incidents. Resolve Payments sync. The next incident opens, and the week still has 8 failed runs.
+Open the date range on each dashboard. The original opens the browser鈥檚 menu. The new field shows the exact dates under each option and marks the current period. In the queue, resolve Payments sync to see the next incident while the week鈥檚 failure count stays at eight.
 
-Overview references: [affectUI Analytics](https://www.affectui.com/screens/analytics) and [Metrics Dashboard](https://www.affectui.com/blocks/metrics-dashboard). Queue interaction: [Decision Inbox](https://www.affectui.com/components/decision-inbox).
+The dashboard studies [affectUI Agent / Model Usage](https://www.affectui.com/screens/agent-analytics), [Analytics](https://www.affectui.com/screens/analytics) and [Metrics Dashboard](https://www.affectui.com/blocks/metrics-dashboard). The date picker follows [Select](https://www.affectui.com/components/select?style=clean). The queue takes its cue from [Decision Inbox](https://www.affectui.com/components/decision-inbox).
 
 **[Drag to compare Dashboard 鈫抅(https://pandazki.im/vibe-skills/demos/dashboard/)** 路 [Open the design notes](https://pandazki.im/vibe-skills/demos/dashboard/?review=1)
 
