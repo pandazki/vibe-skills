@@ -11,7 +11,6 @@
     <div class="review-scrim" aria-hidden="true"></div>
     <section class="review-panel">
       <div class="review-edge" aria-hidden="true"></div>
-      <div class="review-lightwell" aria-hidden="true"></div>
       <header class="review-bar">
         <h2 id="review-heading"><span class="review-folder" aria-hidden="true"></span>Design review<span class="review-project"></span></h2>
         <div class="review-tools">${inkControl}<button class="review-close review-x" type="button" aria-label="Close design review" autofocus></button></div>
@@ -199,9 +198,7 @@
         frame = 0;
         const box = surface.getBoundingClientRect();
         const x = Math.max(0, Math.min(1, (latest.clientX - box.left) / box.width));
-        const y = Math.max(0, Math.min(1, (latest.clientY - box.top) / box.height));
         surface.style.setProperty("--light-x", (100 * x).toFixed(1) + "%");
-        surface.style.setProperty("--light-y", (100 * y).toFixed(1) + "%");
         surface.style.setProperty("--tip", (6 * x - 3).toFixed(2) + "deg");
         surface.toggleAttribute("data-lit", true);
       });
