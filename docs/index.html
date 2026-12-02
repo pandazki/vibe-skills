@@ -7,8 +7,8 @@
   <meta name="description" content="Try two before-and-after UI examples from Bruh! Take notes, a skill for Codex and Claude Code.">
   <title>Bruh! Take notes. · UI refinements</title>
   <link rel="preload" href="showcase/type/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="showcase/gallery.css?v=theme4">
-  <script defer src="showcase/gallery.js?v=notebook1"></script>
+  <link rel="stylesheet" href="showcase/gallery.css?v=layout1">
+  <script defer src="showcase/gallery.js?v=layout1"></script>
 </head>
 <body>
   <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
@@ -36,55 +36,54 @@
         <a href="#agent-chat"><svg class="icon" aria-hidden="true"><use href="#chat"/></svg>Agent Chat</a>
         <a href="#dashboard"><svg class="icon" aria-hidden="true"><use href="#dashboard-icon"/></svg>Dashboard</a>
       </nav>
-      <article class="study" id="agent-chat" aria-labelledby="chat-title">
-        <div class="case-intro">
-          <p class="route">Bring a reference</p>
-          <h2 id="chat-title">“Bruh, take notes on Claude Artifacts. Let me edit Alex’s deadline in the handoff.”</h2>
-          <a class="source" href="https://claude.com/features/artifacts">Claude Artifacts <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
-          <p class="move">Claude Artifacts lets you edit the document itself. In Relay, that means changing the deadline in the handoff you share.</p>
-        </div>
-        <div class="spread">
-          <figure class="before">
-            <figcaption><strong>Before</strong><span>In the thread</span></figcaption>
-            <div class="print"><img src="demos/agent-chat/review-media/handoff-edit-before.webp" width="684" height="530" alt="The original reply gives Alex a 10 AM deadline. A later message asks to move his deadline to 2 PM."></div>
-            <p>The reply still says 10 AM. The correction sits in a later message.</p>
-          </figure>
-          <figure class="after">
-            <figcaption><strong>After</strong><span>In the handoff</span><a class="try-demo" href="demos/agent-chat/#after">Try the demo <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></figcaption>
-            <div class="print"><picture>
-              <source media="(max-width: 600px)" srcset="demos/agent-chat/review-media/handoff-edit-after.webp?v=relay2" width="716" height="408">
-              <img src="showcase/edited-handoff.webp?v=relay2" width="1308" height="1005" alt="The Friday handoff document, in edit mode. Alex’s focused Due cell reads Fri 2 PM beside his rollout decision.">
-            </picture></div>
-            <p>Change Alex’s Due cell to 2 PM. The next export carries the new time.</p>
-          </figure>
-        </div>
-        <nav class="case-links" aria-label="Explore Agent Chat">
-          <a href="demos/agent-chat/?review=1"><svg class="icon" aria-hidden="true"><use href="#notes"/></svg>Design notes</a>
-        </nav>
-      </article>
-      <article class="study" id="dashboard" aria-labelledby="dashboard-title">
-        <div class="case-intro">
-          <p class="route">Start with a reference library</p>
-          <h2 id="dashboard-title">“Bruh, take notes. Give our dashboard the affectUI treatment. Open the date picker, too.”</h2>
-          <a class="source" href="https://www.affectui.com/components/select?style=clean">affectUI Select <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
-          <p class="move">Which dates count as “last week”? The open menu puts the dates under each option.</p>
-        </div>
-        <div class="spread">
-          <figure class="before">
-            <figcaption><strong>Before</strong><span>Browser menu</span></figcaption>
-            <div class="print"><img src="demos/dashboard/review-media/date-range-before.webp?v=theme4" width="468" height="240" alt="Original light dashboard with its native Chromium menu open on Last 7 days."></div>
-            <p>The browser lists two periods by name.</p>
-          </figure>
-          <figure class="after">
-            <figcaption><strong>After</strong><span>Dashboard menu</span><a class="try-demo" href="demos/dashboard/#after">Try the demo <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></figcaption>
-            <div class="print"><img src="demos/dashboard/review-media/date-range-after.webp?v=light5" width="484" height="354" alt="The open date menu shows both periods on white, with exact dates and a check beside Last 7 days."></div>
-            <p>Check both intervals before choosing. November 24–30 is selected.</p>
-          </figure>
-        </div>
-        <nav class="case-links" aria-label="Explore Dashboard">
-          <a href="demos/dashboard/?review=1"><svg class="icon" aria-hidden="true"><use href="#notes"/></svg>Design notes</a>
-        </nav>
-      </article>
+      <div class="case-stage">
+        <article class="study" id="agent-chat" aria-labelledby="chat-title">
+          <div class="case-intro">
+            <p class="route">Bring a reference</p>
+            <h2 id="chat-title">“Bruh, take notes on Claude Artifacts. Let me edit Alex’s deadline in the handoff.”</h2>
+            <a class="source" href="https://claude.com/features/artifacts">Claude Artifacts <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+            <p class="move">Claude Artifacts lets you edit the document itself. In Relay, that means changing the deadline in the handoff you share.</p>
+          </div>
+          <div class="spread">
+            <figure class="before">
+              <figcaption><strong>Before</strong><span>In the thread</span></figcaption>
+              <div class="print"><img src="demos/agent-chat/review-media/handoff-edit-before.webp" width="684" height="530" alt="The original reply gives Alex a 10 AM deadline. A later message asks to move his deadline to 2 PM."></div>
+              <p>The reply still says 10 AM. The correction sits in a later message.</p>
+            </figure>
+            <figure class="after">
+              <figcaption><strong>After</strong><span>In the handoff</span><a class="try-demo" href="demos/agent-chat/#after">Try the demo <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></figcaption>
+              <div class="print"><img src="showcase/edited-handoff.webp?v=relay2" width="1308" height="1005" alt="The Friday handoff document, in edit mode. Alex’s focused Due cell reads Fri 2 PM beside his rollout decision."></div>
+              <p>Change Alex’s Due cell to 2 PM. The next export carries the new time.</p>
+            </figure>
+          </div>
+          <nav class="case-links" aria-label="Explore Agent Chat">
+            <a href="demos/agent-chat/?review=1"><svg class="icon" aria-hidden="true"><use href="#notes"/></svg>Design notes</a>
+          </nav>
+        </article>
+        <article class="study" id="dashboard" aria-labelledby="dashboard-title">
+          <div class="case-intro">
+            <p class="route">Start with a reference library</p>
+            <h2 id="dashboard-title">“Bruh, take notes. Give our dashboard the affectUI treatment. Open the date picker, too.”</h2>
+            <a class="source" href="https://www.affectui.com/components/select?style=clean">affectUI Select <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+            <p class="move">Which dates count as “last week”? The open menu puts the dates under each option.</p>
+          </div>
+          <div class="spread">
+            <figure class="before">
+              <figcaption><strong>Before</strong><span>Browser menu</span></figcaption>
+              <div class="print"><img src="showcase/range-before.webp" width="486" height="378" alt="Original light dashboard with its native Chromium menu open on Last 7 days."></div>
+              <p>The browser lists two periods by name.</p>
+            </figure>
+            <figure class="after">
+              <figcaption><strong>After</strong><span>Dashboard menu</span><a class="try-demo" href="demos/dashboard/#after">Try the demo <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></figcaption>
+              <div class="print"><img src="showcase/range-after.webp" width="486" height="378" alt="The open date menu shows both periods on white, with exact dates and a check beside Last 7 days."></div>
+              <p>Check both intervals before choosing. November 24–30 is selected.</p>
+            </figure>
+          </div>
+          <nav class="case-links" aria-label="Explore Dashboard">
+            <a href="demos/dashboard/?review=1"><svg class="icon" aria-hidden="true"><use href="#notes"/></svg>Design notes</a>
+          </nav>
+        </article>
+      </div>
     </section>
     <section class="installation" id="install" aria-labelledby="install-title">
       <div><h2 id="install-title">Try it in your project.</h2><p>Start with one interaction or ask for a full UI audit.</p></div>
