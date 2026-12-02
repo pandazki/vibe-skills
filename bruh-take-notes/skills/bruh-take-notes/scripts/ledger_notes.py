@@ -107,6 +107,10 @@ class EvidencePass:
         if ledger.reference_intake and "scale" in ledger.reference_intake:
             from ledger_fit import ReferenceFit
             self.fit = ReferenceFit(self, ledger.reference_intake)
+        self.continuity = None
+        if (ledger.reference_intake or {}).get("continuityProtocol") == 1 or "continuityPlan" in ledger.data:
+            from ledger_continuity import Continuity
+            self.continuity = Continuity(self)
 
     def file_fingerprint(self, value, field, *, media=False, kind=None):
         try:
@@ -258,6 +262,13 @@ def preflight_snapshot(evidence_pass, row):
     if evidence_pass.ledger.data.get("controlProtocol") == 1:
         from ledger_controls import planned_contexts
         target["controlContexts"] = planned_contexts(evidence_pass.ledger.data, case)
+    if evidence_pass.continuity:
+        contexts = evidence_pass.continuity.snapshot(case)
+        switchers = evidence_pass.continuity.switcher_issues(case)
+        if switchers:
+            raise ValueError(switchers[0])
+        if contexts:
+            target["continuity"] = contexts
     if evidence_pass.fit:
         target["referenceFit"] = evidence_pass.fit.snapshot(cases[0])
     return {"schema": 1, "entry": row["id"], "revision": row["revision"], "case": target,
@@ -349,7 +360,7 @@ def post_comparison(row, snapshot):
             raise ValueError("acceptance.verdict 须记录独立复核的实测结论")
 
 
-def note_issues(ledger, *, finishing=False, final_fit=True):
+def note_issues(ledger, *, finishing=False, final_reviews=True):
     """Check opted-in rows, including all legacy rows when finishing is true.
 
     Open drafts can omit evidence. If a draft has a receipt, check that it is
@@ -391,9 +402,12 @@ def note_issues(ledger, *, finishing=False, final_fit=True):
                         pass
         except (OSError, ValueError) as error:
             issues.append(f"条目 {row_id} · {error}")
-    if finishing and final_fit and evidence_pass.fit:
-        try:
-            evidence_pass.fit.finish()
-        except (OSError, ValueError) as error:
-            issues.append(f"referenceFit · {error}")
+    if finishing and final_reviews:
+        if evidence_pass.fit:
+            try:
+                evidence_pass.fit.finish()
+            except (OSError, ValueError) as error:
+                issues.append(f"referenceFit · {error}")
+        if evidence_pass.continuity:
+            issues.extend(evidence_pass.continuity.finish())
     return issues

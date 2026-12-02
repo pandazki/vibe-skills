@@ -68,6 +68,51 @@ def image_header(stream, size, extension):
             and header[12:16] in {b"VP8 ", b"VP8L", b"VP8X"})
 
 
+def jpeg_size(stream):
+    stream.seek(2)
+    while stream.read(1) == b"\xff":
+        marker = stream.read(1)
+        while marker == b"\xff":
+            marker = stream.read(1)
+        if not marker or marker in (b"\xd9", b"\xda"):
+            break
+        length = int.from_bytes(stream.read(2), "big")
+        if length < 2:
+            break
+        if marker[0] in range(0xC0, 0xD0) and marker[0] not in (0xC4, 0xC8, 0xCC) and length >= 7:
+            dimensions = stream.read(5)
+            if len(dimensions) == 5:
+                height, width = unpack(">HH", dimensions[1:])
+                return width, height
+            break
+        stream.seek(length - 2, 1)
+
+
+def image_size(path):
+    with path.open("rb") as stream:
+        header = stream.read(30)
+        extension = path.suffix.lower()
+        if extension == ".png":
+            return unpack(">II", header[16:24])
+        if extension == ".gif":
+            return unpack("<HH", header[6:10])
+        if extension in (".jpg", ".jpeg"):
+            size = jpeg_size(stream)
+            if size is not None:
+                return size
+        if extension == ".webp":
+            codec = header[12:16]
+            if codec == b"VP8X" and len(header) == 30:
+                return 1 + int.from_bytes(header[24:27], "little"), 1 + int.from_bytes(header[27:30], "little")
+            if codec == b"VP8L" and len(header) >= 25 and header[20] == 0x2F:
+                bounds = int.from_bytes(header[21:25], "little")
+                return 1 + (bounds & 0x3FFF), 1 + ((bounds >> 14) & 0x3FFF)
+            if codec == b"VP8 " and len(header) == 30 and header[23:26] == b"\x9d\x01\x2a":
+                width, height = unpack("<HH", header[26:30])
+                return width & 0x3FFF, height & 0x3FFF
+    raise ValueError("无法读取截图尺寸")
+
+
 def mp4_boxes(stream, start, end):
     while start + 8 <= end:
         stream.seek(start)

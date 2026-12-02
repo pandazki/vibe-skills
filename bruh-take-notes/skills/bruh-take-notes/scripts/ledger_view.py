@@ -312,6 +312,36 @@ def render_controls(data, media):
     return ('<section><h2>输入控件状态</h2>' + ''.join(sections) + '</section>') if sections else ''
 
 
+def render_continuity(data, media):
+    groups = []
+    for plan in rows(data.get("continuityPlan")):
+        states = plan.get("states")
+        if not isinstance(states, dict) or len(states) < 2:
+            continue
+        review = plan.get("review")
+        review = review if isinstance(review, dict) else {}
+        frames = review.get("frames")
+        frames = frames if isinstance(frames, dict) else {}
+        captures = []
+        for key, step in states.items():
+            frame = frames.get(key)
+            frame = frame if isinstance(frame, dict) else {}
+            captures.append(f'<div><strong>{html(key)}</strong><p>{html(step)}</p>'
+                            + asset(frame.get("image"), media, key) + '</div>')
+        motion = review.get("motion")
+        motion = motion if isinstance(motion, dict) else {}
+        phases = motion.get("phases")
+        observations = [
+            f'{key} · {phase.get("at")}s · {phase.get("direction")} · {phase.get("observed")}'
+            for key, phase in phases.items() if isinstance(phase, dict)
+        ] if isinstance(phases, dict) else []
+        groups.append(f'<article class="entry"><h3>{html(plan.get("id"))} · {html(plan.get("host"))}</h3><dl>'
+                      + pair("允许变化", plan.get("variation")) + pair("实测", review.get("observed"))
+                      + '</dl><div class="comparison">' + ''.join(captures) + '</div>'
+                      + asset(motion.get("video"), media, "切换实拍") + steps_list(observations) + '</article>')
+    return '<section><h2>同组状态对照</h2>' + ''.join(groups) + '</section>' if groups else ''
+
+
 def render_reference_studies(data, notes, media):
     studies = []
     for study in rows(data.get("referenceStudies")):
@@ -370,7 +400,8 @@ def write_dashboard(root, data, media, errors, finish_issues, fields):
         title=html(data.get("title")) or "界面走查",
         metadata=f'<dl class="hero-details">{metadata}</dl>' if metadata else "",
         product=(inventory_panel(data, root=root) + render_product(data, media)
-                 + render_reference_studies(data, notes, media) + render_controls(data, media)),
+                 + render_reference_studies(data, notes, media) + render_controls(data, media)
+                 + render_continuity(data, media)),
         state="终验通过" if not (errors or finish_issues) else "走查进行中",
         metrics=metrics(entries, stories),
         status_options=status_options,

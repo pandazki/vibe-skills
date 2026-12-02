@@ -43,3 +43,5 @@ python3 scripts/beautifului.py finish /path/to/audit
 ```
 
 本版入口先核对每行引用是否来自当前官方目录，再调用共享 ledger，生成本次修订回执并检查证据。保留项也用对应原件解释。实现后重新打开同一 demo 和宿主，重做预测动作，对照改前改后及相邻界面。核对展开、焦点、选择、禁用、退出和恢复，记录真实差异。[控件与实拍对账](../bruh-take-notes/references/control-states.md)
+
+在宿主有同级视图或切换时，按[同组状态与切换](../bruh-take-notes/references/visual-review.md#同组状态与切换)登记参照的入口和共享基准，终验对照同视口的实拍。

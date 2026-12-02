@@ -189,6 +189,8 @@ class Ledger:
             self.identify(case, location, case_ids)
             self.text(case, "surface", location)
             self.text(case, "state", location)
+            if "family" in case and not identifier(case["family"]):
+                self.error(f"{location}.family", "使用同组状态共用的稳定 ASCII ID")
             self.details(case, location)
 
         entry_ids = set()
@@ -271,7 +273,7 @@ class Ledger:
             issues.extend(inventory_issues(self))
         elif self.data.get("intakeConfirmed") is True and "coverageSources" in self.data:
             issues.extend(inventory_issues(self))
-        if self.reference_intake or not self._checked_all_notes:
+        if self.reference_intake or not self._checked_all_notes or "continuityPlan" in self.data:
             reported = set(self.errors)
             issues.extend(msg for msg in note_issues(self, finishing=True) if msg not in reported)
         issues.extend(control_issues(self))
@@ -318,9 +320,9 @@ def initialize(root, scope=None, *, target=None, mode=None, style_reference=None
             data, intake = existing.data, existing.reference_intake
             original = json.dumps(data, sort_keys=True, ensure_ascii=False)
         else:
-            intake = {"version": 1}
+            intake = {"version": 1, "continuityProtocol": 1}
             data = {"referenceProtocol": 1, "title": "界面走查", "index": [], "entries": [], "stories": [], "takeNotes": [],
-                    "controlProtocol": 1, "controlPlan": [],
+                    "controlProtocol": 1, "controlPlan": [], "continuityPlan": [],
                     "referencePolicy": {"mode": "undecided", "sources": {}}, "intakeConfirmed": False}
             original = None
         confirm_intake(data, scope, target, mode, style_reference)
@@ -340,6 +342,8 @@ def initialize(root, scope=None, *, target=None, mode=None, style_reference=None
                     raise ValueError("--supplied 逐项填写真实材料")
                 updated = dict(version=1, scope=data["scope"], target=data["target"], scale=chosen,
                                provider=library, supplied=sorted(set(sources)))
+                if "continuityProtocol" in intake:
+                    updated["continuityProtocol"] = intake["continuityProtocol"]
                 if "scale" in intake and intake != updated:
                     raise ValueError("已确认参考范围；使用 --new-round 开始新一轮")
                 intake = updated
@@ -389,7 +393,7 @@ def run(command, root, scope=None, *, key=None, section=None, batch_file=None, l
             raise ValueError("apply 需要 --file 批次.json")
         def validate_transition(data, submitted):
             prefixes = tuple(f"条目 {key} ·" for key in submitted)
-            problems = [issue for issue in note_issues(Ledger(root, data), finishing=True, final_fit=False)
+            problems = [issue for issue in note_issues(Ledger(root, data), finishing=True, final_reviews=False)
                         if issue.startswith(prefixes) or not issue.startswith("条目 ")]
             if problems:
                 raise ValueError("状态转换被拒绝，本批未写入：" + "；".join(problems[:limit]))
