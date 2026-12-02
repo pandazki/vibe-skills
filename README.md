@@ -6,6 +6,8 @@ Install in your project for Codex and Claude Code:
 npx skills add pandazki/vibe-skills -a codex claude-code -y
 ```
 
+[See what the agent borrowed in two working examples →](https://pandazki.im/vibe-skills/)
+
 ## Agent Chat · bring a webpage
 
 > **Bruh! Take notes, look at [Claude’s Artifacts](https://claude.com/features/artifacts). Who owes me a decision before Friday? Show me right here. I’ll open the handoff when I need it!**

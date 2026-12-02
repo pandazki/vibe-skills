@@ -3,32 +3,97 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <meta name="theme-color" content="#101010">
-  <title>Bruh! Take notes. · Showcase</title>
-  <link rel="stylesheet" href="showcase/gallery.css?v=graphite1">
+  <meta name="theme-color" content="#141414">
+  <meta name="description" content="Teach Codex or Claude Code to study an interaction and adapt it to your own UI. Try two working examples of Bruh! Take notes.">
+  <title>Bruh! Take notes. · Show your agent what to borrow.</title>
+  <link rel="preload" href="showcase/type/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="showcase/gallery.css?v=notebook1">
+  <script defer src="showcase/gallery.js?v=notebook1"></script>
 </head>
 <body>
-  <header class="site-bar">
-    <div class="site-nav">
-      <span class="home"><span class="showcase-mark" aria-hidden="true"></span>Showcase</span>
-      <a href="https://github.com/pandazki/vibe-skills">Install the skills <span aria-hidden="true">↗</span></a>
-    </div>
+  <svg class="symbols" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+    <symbol id="notebook" viewBox="0 0 32 32"><path d="M7 5.2 23.4 3l2.2 20.4-16.4 2.3z"/><path d="m10 8 16.4-2.2 1.9 20.3L12 28.4M7.5 10.6l4.4-.6m-3.9 5.1 4.5-.6m-4 5.2 4.5-.6"/></symbol>
+    <symbol id="external" viewBox="0 0 20 20"><path d="M5 15 15 5M6 5h9v9"/></symbol>
+    <symbol id="arrow" viewBox="0 0 20 20"><path d="M3 10h14M11 4l6 6-6 6"/></symbol>
+    <symbol id="down" viewBox="0 0 20 20"><path d="M10 3v14m-6-6 6 6 6-6"/></symbol>
+    <symbol id="copy" viewBox="0 0 20 20"><rect x="7" y="7" width="10" height="11" rx="1.5"/><path d="M13 4V3H3v10h1"/></symbol>
+    <symbol id="check" viewBox="0 0 20 20"><path d="m3 10 5 5L17 5"/></symbol>
+    <symbol id="chat" viewBox="0 0 20 20"><path d="M4 3.5h12a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5H9l-4.5 3v-3H4A1.5 1.5 0 0 1 2.5 13V5A1.5 1.5 0 0 1 4 3.5Z"/></symbol>
+    <symbol id="dashboard-icon" viewBox="0 0 20 20"><rect x="2.5" y="3.5" width="15" height="13" rx="1.5"/><path d="M3 8h14M9 8v8"/></symbol>
+    <symbol id="notes" viewBox="0 0 20 20"><path d="M4 2.5h8l4 4v11H4zM12 2.5v4h4M7 10h6m-6 3h4"/></symbol>
+  </svg>
+  <header class="masthead">
+    <a class="brand" href="./"><svg class="brand-mark" aria-hidden="true"><use href="#notebook"/></svg>Bruh! Take notes.</a>
+    <nav aria-label="Site"><a class="repository" href="https://github.com/pandazki/vibe-skills">GitHub <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a><a class="install-link" href="#install">Install skill <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a></nav>
   </header>
   <main>
     <header class="intro">
-      <h1>Bruh! <span>Take notes.</span></h1>
-      <p>Drag to compare each interface. Open the design notes for a closer look at what changed.</p>
+      <h1>Show your agent<br><em>what to borrow.</em></h1>
+      <p>Give Codex or Claude Code a reference, or let the skill find one in affectUI. It adapts the interaction to your product’s own style.</p>
     </header>
-    <div class="examples">
-      <a class="example" href="demos/agent-chat/">
-        <div class="mount mount-chat"><img src="showcase/gallery-chat.webp" alt="" width="657" height="375"></div>
-        <div class="caption"><div><h2>Agent Chat</h2><p>From a Friday reply to an editable handoff.</p></div><span aria-hidden="true">→</span></div>
-      </a>
-      <a class="example" href="demos/dashboard/">
-        <div class="mount mount-dashboard"><img src="showcase/gallery-dashboard.webp" alt="" width="725" height="317"></div>
-        <div class="caption"><div><h2>Dashboard</h2><p>Trace eight failed runs to the incident and its owner.</p></div><span aria-hidden="true">→</span></div>
-      </a>
-    </div>
+    <section class="notebook" aria-label="Two examples of the skill at work">
+      <nav class="case-switch" aria-label="Choose an example">
+        <a href="#agent-chat"><svg class="icon" aria-hidden="true"><use href="#chat"/></svg>Agent Chat</a>
+        <a href="#dashboard"><svg class="icon" aria-hidden="true"><use href="#dashboard-icon"/></svg>Dashboard</a>
+      </nav>
+      <article class="study" id="agent-chat" aria-labelledby="chat-title">
+        <div class="case-intro">
+          <p class="route">Bring a reference</p>
+          <h2 id="chat-title">“Bruh, take notes on Claude Artifacts. Let me edit Alex’s deadline in the handoff.”</h2>
+          <a class="source" href="https://claude.com/features/artifacts">Claude Artifacts <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+          <p class="move">Claude Artifacts lets you edit the document itself. In Relay, that means changing the deadline in the handoff you share.</p>
+        </div>
+        <div class="spread">
+          <figure class="before">
+            <figcaption><strong>Before</strong><span>In the thread</span></figcaption>
+            <div class="print"><img src="demos/agent-chat/review-media/handoff-edit-before.webp" width="684" height="530" alt="The original reply gives Alex a 10 AM deadline. A later message asks to move his deadline to 2 PM."></div>
+            <p>The reply still says 10 AM. The correction sits in a later message.</p>
+          </figure>
+          <figure class="after">
+            <figcaption><strong>After</strong><span>In the handoff</span><a class="try-demo" href="demos/agent-chat/#after">Try the demo <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></figcaption>
+            <div class="print"><picture>
+              <source media="(max-width: 600px)" srcset="demos/agent-chat/review-media/handoff-edit-after.webp" width="716" height="400">
+              <img src="showcase/edited-handoff.webp" width="872" height="658" alt="The Friday handoff document, in edit mode. Alex’s focused Due cell reads Fri 2 PM beside his rollout decision.">
+            </picture></div>
+            <p>Change Alex’s Due cell to 2 PM. The next export carries the new time.</p>
+          </figure>
+        </div>
+        <nav class="case-links" aria-label="Explore Agent Chat">
+          <a href="demos/agent-chat/?review=1"><svg class="icon" aria-hidden="true"><use href="#notes"/></svg>Design notes</a>
+        </nav>
+      </article>
+      <article class="study" id="dashboard" aria-labelledby="dashboard-title">
+        <div class="case-intro">
+          <p class="route">Let the agent find a reference</p>
+          <h2 id="dashboard-title">“Bruh, take notes. Find a reference in affectUI. When I resolve an incident, show me the next one.”</h2>
+          <a class="source" href="https://www.affectui.com/components/decision-inbox">affectUI Decision Inbox <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a>
+          <p class="move">Decision Inbox folds away a handled item. Here, resolving Payments also opens the next incident.</p>
+        </div>
+        <div class="spread">
+          <figure class="before">
+            <figcaption><strong>Before</strong><span>In a dialog</span></figcaption>
+            <div class="print"><img src="demos/dashboard/review-media/next-incident-before.webp" width="724" height="730" alt="The resolved Payments sync incident remains open in a dialog."></div>
+            <p>Payments is resolved, but its dialog stays open until you close it.</p>
+          </figure>
+          <figure class="after">
+            <figcaption><strong>After</strong><span>In the queue</span><a class="try-demo" href="demos/dashboard/#after">Try the demo <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></figcaption>
+            <div class="print"><img src="demos/dashboard/review-media/next-incident-after.webp" width="756" height="576" alt="Payments sync has collapsed to a resolved row. Search indexing is open beneath it, with owner Theo and three failed runs."></div>
+            <p>Payments folds away. Search indexing opens with its owner and three failed runs.</p>
+          </figure>
+        </div>
+        <nav class="case-links" aria-label="Explore Dashboard">
+          <a href="demos/dashboard/?review=1"><svg class="icon" aria-hidden="true"><use href="#notes"/></svg>Design notes</a>
+        </nav>
+      </article>
+    </section>
+    <section class="installation" id="install" aria-labelledby="install-title">
+      <div><h2 id="install-title">Try it in your project.</h2><p>Start with one interaction or ask for a full UI audit.</p></div>
+      <div class="command">
+        <code id="install-command">npx skills add pandazki/vibe-skills -a codex claude-code -y</code>
+        <button type="button" aria-label="Copy install command" title="Copy install command" hidden><svg class="icon" aria-hidden="true"><use href="#copy"/></svg></button>
+        <span class="sr-only" role="status"></span>
+      </div>
+    </section>
   </main>
 </body>
 </html>
