@@ -18,12 +18,12 @@ window.reviewNotes = {
       after: {
         src: "review-media/next-incident-after.webp",
         width: 756,
-        height: 576,
-        alt: "The queue shows one open incident. Payments is collapsed and marked Resolved. Search indexing is expanded with owner Theo and three failed runs.",
-        caption: "Payments folds into a resolved row. Search indexing opens beneath it, with one incident left.",
+        height: 562,
+        alt: "A check and the word Resolved sit beside Payments sync. Below it, Search indexing opens with a larger title, Theo’s name and three failed runs.",
+        caption: "Payments takes one line once it’s resolved. Search indexing opens below with its cause and actions.",
         markup: {
           label: "Payments folds to one row",
-          strokes: [{ kind: "underline", from: [18.52, 26.74], to: [47.35, 26.74] }]
+          strokes: [{ kind: "underline", from: [3.84, 26.16], to: [30.03, 26.16] }]
         }
       },
       strategy: "Advance to the next open case after confirmation. Keep the finished row available for activity and undo."
@@ -45,12 +45,12 @@ window.reviewNotes = {
       after: {
         src: "review-media/triage-after.webp",
         width: 756,
-        height: 444,
+        height: 462,
         alt: "The open Payments sync row shows Mina, five failures, the payment-provider timeout, and Acknowledge and Resolve controls.",
-        caption: "The first row opens with the provider timeout and both actions beside the incident.",
+        caption: "Read the cause of Mina’s incident, then acknowledge or resolve it on the same row.",
         markup: {
           label: "Resolve in the row",
-          strokes: [{ kind: "underline", from: [43.7, 84.2], to: [56.5, 84.2] }]
+          strokes: [{ kind: "underline", from: [35.85, 84.2], to: [48.02, 84.2] }]
         }
       },
       strategy: "Expand the incident with the most affected runs on arrival. Keep its cause, owner and controls together for the first decision."
@@ -72,12 +72,12 @@ window.reviewNotes = {
       after: {
         src: "review-media/date-range-after.webp",
         width: 780,
-        height: 186,
+        height: 206,
         alt: "The Operations dashboard header pairs its closed Last 30 days selector with Nov 1–30, 2026.",
         caption: "The same selection puts November 1–30 beside the closed filter.",
         markup: {
           label: "Print the actual dates",
-          strokes: [{ kind: "underline", from: [4.9, 79.6], to: [28.1, 79.6] }]
+          strokes: [{ kind: "underline", from: [4.74, 72.82], to: [28.08, 72.82] }]
         }
       },
       strategy: "Keep the active interval in the header throughout the report. Show the dates under each option when the filter opens."
@@ -100,17 +100,16 @@ window.reviewNotes = {
       },
       after: {
         src: "review-media/failure-breakdown-after.webp",
-        width: 704,
-        height: 646,
-        alt: "A Failed runs panel shows 8 of 248 total runs, with five purple cells for Payments sync and three peach cells for Search indexing.",
-        caption: "Five of the eight failures belong to Payments sync. The other three belong to Search indexing.",
+        width: 544,
+        height: 504,
+        alt: "Eight of 248 runs failed. Five solid cells correspond to Payments sync and three hatched cells to Search indexing. Each workflow has a printed count.",
+        caption: "The three hatched cells match the Search indexing row. The five solid cells belong to Payments sync.",
         markup: {
-          label: "Three Search failures",
-          onDark: true,
-          strokes: [{ kind: "arrow", from: [66.5, 70.4], to: [62.1, 67.2] }]
+          label: "Match the hatch to the workflow",
+          strokes: [{ kind: "underline", from: [9.01, 93.65], to: [43.93, 93.65] }]
         }
       },
-      strategy: "Count each failed run once in the strip and label each workflow’s share. Keep the success rate with run activity below."
+      strategy: "Give each failed run one cell. Repeat each fill pattern beside the workflow name and print its count."
     },
     {
       id: "daily-volume",
@@ -129,12 +128,12 @@ window.reviewNotes = {
       after: {
         src: "review-media/daily-volume-after.webp",
         width: 756,
-        height: 240,
+        height: 256,
         alt: "Seven daily bars are labeled 28, 34, 31, 40, 38, 34 and 43 for November 24 through 30.",
         caption: "Each of the seven bars carries its count. The final day stands out at 43 runs.",
         markup: {
           label: "Print the count here",
-          strokes: [{ kind: "underline", from: [88.5, 18.3], to: [92.1, 18.3] }]
+          strokes: [{ kind: "underline", from: [88.89, 17.58], to: [91.8, 17.58] }]
         }
       },
       strategy: "Use a separate bar for each day and print the count above it in the weekly view."
