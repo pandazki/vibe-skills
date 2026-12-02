@@ -7,211 +7,256 @@
 <link rel="icon" href="data:,">
 <style>
   :root {
-    color-scheme: light;
-    --ink: #252720;
-    --muted: #62645a;
-    --rule: #d3d4c9;
-    --paper: #f7f7f1;
-    --surface: #fffefa;
-    --tonal: #eeefe7;
-    --amber: #845115;
-    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
-    font: 15px/1.45 var(--sans);
+    color-scheme: dark;
+    --canvas: #141416;
+    --rail: #101012;
+    --panel: #1c1c1f;
+    --inset: #232326;
+    --hover: #2b2b30;
+    --edge: #303034;
+    --border: #444449;
+    --ink: #f1f1f3;
+    --soft: #ceced2;
+    --muted: #aaaab2;
+    --blue: #53acff;
+    --amber: #edb363;
+    --green: #75c9a2;
+    background: var(--canvas);
     color: var(--ink);
-    background: var(--paper);
+    font: 14px/1.45 Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
     font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
   }
   * { box-sizing: border-box; }
   body, h1, h2, h3, p, dl, dd, ol, ul { margin: 0; }
   a { color: inherit; text-decoration: none; }
-  button { color: inherit; font: inherit; cursor: pointer; }
+  button { appearance: none; color: inherit; font: inherit; cursor: pointer; }
   button, a { -webkit-tap-highlight-color: transparent; }
   :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
   [hidden] { display: none !important; }
-  .sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
-  .icon { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.7; stroke-linecap: round; stroke-linejoin: round; }
-  .frame { width: min(1200px, calc(100% - 80px)); margin-inline: auto; }
-  .topbar { background: var(--surface); border-bottom: 1px solid var(--rule); }
-  .topbar-inner { display: flex; align-items: center; min-height: 60px; gap: 46px; }
-  .brand { display: inline-flex; align-items: center; gap: 8px; font-weight: 720; font-size: 23px; letter-spacing: -.055em; }
-  .brand-mark { display: grid; place-items: center; width: 27px; height: 27px; color: var(--surface); background: var(--ink); border-radius: 5px; }
-  .brand-mark::before { content: ""; width: 16px; height: 16px; background: currentColor; clip-path: polygon(0 0, 64% 0, 100% 42%, 60% 42%, 37% 17%, 0 17%, 0 83%, 40% 83%, 40% 61%, 100% 61%, 65% 100%, 0 100%); transform: rotate(-12deg); }
-  .nav { display: flex; gap: 25px; align-self: stretch; }
-  .nav a { position: relative; display: grid; align-items: center; color: var(--muted); font-size: 14px; }
-  .nav a:hover, .nav a[aria-current] { color: var(--ink); }
-  .nav a[aria-current] { font-weight: 640; }
-  .nav a[aria-current]::after { content: ""; position: absolute; inset: auto 0 -1px; height: 3px; background: var(--ink); }
-  .identity { display: flex; align-items: center; gap: 13px; margin-left: auto; color: var(--muted); font-size: 13px; }
-  .avatar { display: grid; place-items: center; width: 29px; height: 29px; background: var(--tonal); border-radius: 50%; font-size: 12px; font-weight: 650; color: var(--ink); }
-  main { padding-block: 30px 40px; }
-  section[id] { scroll-margin-top: 16px; }
-  .masthead { display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 4px 16px; margin-bottom: 17px; }
-  h1 { font-size: clamp(29px, 3vw, 38px); font-weight: 680; line-height: 1.13; letter-spacing: -.045em; }
-  .interval, .period-label { color: var(--muted); font-size: 14px; }
-  .range-field { position: relative; grid-column: 2; grid-row: 1 / 3; }
-  .range { display: flex; align-items: center; gap: 9px; min-height: 41px; padding: 0 12px; border: 1px solid #b8bbad; border-radius: 6px; background: var(--surface); font-size: 14px; font-weight: 550; white-space: nowrap; }
-  .range .chevron, .row-chevron { width: 14px; height: 14px; color: var(--muted); transition: transform .18s ease; }
-  .range:hover, .range[aria-expanded=true] { border-color: var(--ink); }
+  .sr-only, .field-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .icon { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; }
+
+  body { display: grid; grid-template-columns: 188px minmax(0, 1fr); min-height: 100vh; }
+  .sidebar { position: sticky; top: 0; height: 100vh; height: 100dvh; display: flex; flex-direction: column; padding: 22px 12px 12px; background: var(--rail); border-right: 1px solid var(--edge); }
+  .brand { display: inline-flex; align-items: center; align-self: flex-start; gap: 9px; margin-left: 7px; font-size: 21px; font-weight: 670; line-height: 1.2; letter-spacing: -.055em; }
+  .brand-mark { display: grid; place-items: center; width: 27px; height: 27px; color: #171719; background: #efeff1; border-radius: 7px; }
+  .brand-mark svg { width: 18px; height: 18px; fill: currentColor; }
+  .workspace { margin: 43px 9px 9px; font-size: 11px; color: var(--muted); font-weight: 550; letter-spacing: .01em; }
+  .nav { display: grid; gap: 3px; }
+  .nav a { display: flex; align-items: center; gap: 9px; min-height: 36px; padding: 7px 10px; border-radius: 6px; color: var(--muted); font-size: 13px; font-weight: 500; }
+  .nav a:hover { color: var(--ink); background: var(--panel); }
+  .nav a[aria-current] { color: var(--ink); background: var(--hover); font-weight: 600; }
+  .identity { display: flex; align-items: center; gap: 9px; margin-top: auto; padding: 14px 6px 3px; border-top: 1px solid var(--edge); color: var(--soft); font-size: 13px; font-weight: 540; }
+  .avatar, .owner-initial { display: inline-grid; place-items: center; border-radius: 50%; background: #343438; color: var(--soft); font-size: 10px; font-weight: 620; }
+  .avatar { width: 28px; height: 28px; font-size: 11px; }
+
+  main { min-width: 0; width: 100%; max-width: 1536px; margin: 0 auto; padding: 24px clamp(18px, 2.4vw, 40px) 32px; }
+  section[id] { scroll-margin-top: 12px; }
+  .masthead { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 3px 14px; margin-bottom: 19px; }
+  h1 { font-size: clamp(24px, 2.1vw, 32px); font-weight: 610; line-height: 1.18; letter-spacing: -.045em; }
+  h2 { font-size: 16px; font-weight: 610; line-height: 1.32; letter-spacing: -.025em; }
+  .interval, .period-label, .chart-label { color: var(--muted); font-size: 12px; }
+  .range-field { position: relative; grid-column: 2; grid-row: 1 / 3; z-index: 3; }
+  .range, .action, .data-toggle, .history-toggle { display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 6px 11px; min-height: 32px; border: 1px solid var(--border); border-radius: 6px; background: var(--inset); color: var(--ink); font-size: 12px; font-weight: 550; line-height: 1.35; }
+  .range { min-height: 36px; padding-inline: 11px; gap: 8px; font-size: 13px; }
+  .range > .icon, .data-toggle .icon { color: var(--soft); }
+  .range .chevron, .row-chevron { width: 13px; height: 13px; color: var(--muted); transition: transform .18s ease; }
+  .range:hover, .range[aria-expanded=true], .data-toggle:hover, .action:hover { border-color: #606067; background: var(--hover); }
   .range[aria-expanded=true] .chevron, .incident-toggle[aria-expanded=true] .row-chevron { transform: rotate(180deg); }
-  .range-list { position: absolute; z-index: 5; top: calc(100% + 5px); right: 0; width: 210px; list-style: none; padding: 4px; border: 1px solid #a6a89c; border-radius: 7px; background: var(--surface); box-shadow: 0 5px 16px #25251f16; }
-  .range-list [role=option] { display: flex; align-items: center; justify-content: space-between; min-height: 56px; padding: 7px 10px; cursor: pointer; border-radius: 4px; }
-  .range-list [data-active] { background: var(--tonal); }
+  .range-list { position: absolute; right: 0; top: calc(100% + 6px); z-index: 1; width: 222px; max-width: calc(100vw - 24px); padding: 4px; border: 1px solid var(--border); border-radius: 9px; background: #222225; box-shadow: 0 9px 24px #0006; list-style: none; }
+  .range-list:not([hidden]) { animation: appear .14s ease-out; }
+  @keyframes appear { from { opacity: 0; transform: translateY(-3px); } }
+  .range-list [role=option] { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; padding: 7px 10px; border-radius: 5px; cursor: pointer; }
+  .range-list [data-active] { background: #36363b; }
   .range-list strong, .range-list small { display: block; }
-  .range-list strong { font-weight: 620; font-size: 14px; }
-  .range-list small { margin-top: 2px; font-size: 12px; color: var(--muted); }
+  .range-list strong { color: var(--ink); font-size: 13px; font-weight: 570; }
+  .range-list small { margin-top: 2px; color: var(--muted); font-size: 12px; }
   .range-list .check { visibility: hidden; }
   .range-list [aria-selected=true] .check { visibility: visible; }
 
-  .metrics { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
-  .metric { padding: 15px 19px 17px; background: var(--surface); border: 1px solid var(--rule); border-radius: 7px; }
-  .metric dt { display: flex; align-items: center; gap: 9px; font-size: 15px; font-weight: 560; }
-  .metric dd { display: flex; align-items: baseline; flex-wrap: wrap; gap: 3px 12px; margin-top: 8px; }
-  .metric strong { font-size: clamp(30px, 3.2vw, 40px); font-weight: 640; letter-spacing: -.045em; line-height: 1.05; }
-  .metric-note, .live-label { font-size: 13px; color: var(--muted); }
-  .live-label { display: inline-flex; align-items: center; gap: 5px; font-weight: 500; }
-  .live-label::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: currentColor; }
+  .metrics { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); grid-auto-rows: 1fr; gap: 10px; }
+  .metric, .run-section, .failure-report, .queue { background: var(--panel); border: 1px solid var(--edge); border-radius: 9px; }
+  .metric { min-width: 0; padding: 15px 16px; }
+  .metric dt { display: flex; align-items: center; gap: 6px; line-height: 1.4; font-size: 13px; font-weight: 510; color: var(--soft); }
+  .metric dt > .icon { width: 15px; height: 15px; margin-left: auto; color: var(--muted); }
+  .metric dd { margin-top: 9px; }
+  .metric dd strong, .failure-total strong { display: block; font-size: clamp(25px,2.25vw,34px); line-height: 1.08; font-weight: 570; letter-spacing: -.055em; }
+  .metric-note { display: block; margin-top: 5px; color: var(--muted); font-size: 12px; }
+  .live-label, .open-count { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 530; }
+  .live-label { color: var(--green); }
+  .live-label::before, .status-label::before, .series-dot { content: ""; width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
 
-  .incident-desk { display: grid; grid-template-columns: minmax(0, 2fr) minmax(270px, .92fr); align-items: start; gap: 18px; margin-block: 22px 18px; }
-  .queue, .failure-report, .run-section { min-width: 0; background: var(--surface); border: 1px solid var(--rule); border-radius: 8px; }
-  h2 { font-size: 20px; font-weight: 640; line-height: 1.24; letter-spacing: -.027em; }
-  .section-heading, .activity-header { display: flex; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 4px 9px; padding: 17px 19px; }
-  .open-count { font-size: 14px; color: var(--muted); }
-  .queue-columns, .incident-toggle { display: grid; grid-template-columns: minmax(126px, 1.6fr) minmax(88px, .8fr) minmax(55px,.6fr) minmax(106px,.9fr) 14px; align-items: center; gap: 10px; padding-inline: 19px; }
-  .queue-columns { padding-block: 8px; background: var(--tonal); border-block: 1px solid var(--rule); color: var(--muted); font-size: 13px; font-weight: 550; }
-  .incident-row + .incident-row { border-top: 1px solid var(--rule); }
-  .incident-toggle { width: 100%; min-height: 52px; text-align: left; background: transparent; border: 0; font-size: 15px; font-weight: 400; }
-  .name { font-size: 17px; font-weight: 625; line-height: 1.25; letter-spacing: -.022em; }
-  .incident-toggle:hover .name { text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: .15em; }
-  .field-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
-  .status-label { display: inline-flex; align-items: center; gap: 6px; color: var(--amber); font-size: 14px; font-weight: 550; }
-  .status-label::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
-  .incident-row[data-status=acknowledged] .status-label { color: var(--ink); }
-  .incident-row[data-status=acknowledged] .status-label::before { border: 1.5px solid currentColor; background: transparent; }
-  .state-check { width: 15px; height: 15px; }
-  .incident-row[data-status=resolved] .incident-toggle, .incident-row[data-status=resolved] .status-label { color: var(--muted); }
-  .incident-row[data-status=resolved] .name { font-weight: 500; }
+  .panels { display: grid; grid-template-columns: minmax(0,2.1fr) minmax(250px,1fr); grid-template-areas: "activity failures" "queue queue"; gap: 14px; align-items: start; margin-top: 14px; }
+  .run-section { grid-area: activity; min-width: 0; }
+  .failure-report { grid-area: failures; min-height: 259px; }
+  .panels:has(#daily-table[hidden]) .failure-report { align-self: stretch; }
+  .queue { grid-area: queue; min-width: 0; }
+  .section-heading, .activity-header { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 17px 19px; }
+  .activity-header { align-items: flex-start; padding-bottom: 12px; }
+  .chart-label { display: flex; align-items: center; gap: 6px; margin-top: 5px; }
+  .series-dot { color: var(--blue); width: 7px; height: 7px; }
+  .data-toggle { min-height: 29px; padding: 4px 8px; font-size: 11px; }
+  .data-toggle[aria-expanded=true] { border-color: #727278; }
+  .data-toggle .icon { width: 13px; height: 13px; }
+  .activity-body { padding: 2px 17px 13px 13px; }
+  #trend { display: block; width: 100%; height: 178px; }
+  .daily-table { width: calc(100% - 38px); margin: 0 19px 15px; border-spacing: 0; text-align: left; font-size: 13px; }
+  .daily-table th, .daily-table td { padding: 6px 0; border-bottom: 1px solid var(--edge); }
+  .daily-table th { color: var(--muted); font-weight: 500; }
+  .daily-table :is(th,td):last-child { text-align: right; }
+  .failure-report .section-heading { align-items: baseline; padding-bottom: 8px; }
+  .period-label { font-size: 11px; white-space: nowrap; }
+  .breakdown { padding: 0 19px 16px; }
+  .failure-total { display: flex; align-items: baseline; gap: 6px; color: var(--muted); font-size: 12px; }
+  .failure-total strong { display: inline; color: var(--ink); font-size: 25px; }
+  .legend { display: grid; gap: 14px; margin-top: 19px; padding: 0; list-style: none; }
+  .legend li { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: baseline; gap: 6px 12px; color: var(--soft); font-size: 13px; }
+  .legend strong { font-size: 13px; font-weight: 600; color: var(--ink); }
+  .bar-track { grid-column: 1 / -1; height: 5px; background: #30353b; border-radius: 2px; overflow: hidden; }
+  .bar-track i { display: block; height: 100%; background: var(--blue); border-radius: inherit; }
+  .scale { display: flex; justify-content: space-between; margin-top: 9px; color: var(--muted); font-size: 10px; }
+
+  .queue .section-heading { padding-block: 14px; justify-content: flex-start; gap: 9px; }
+  .open-count { padding: 2px 7px; border: 1px solid var(--border); border-radius: 5px; color: var(--soft); line-height: 1.35; gap: 3px; }
+  .queue-columns, .incident-toggle { display: grid; grid-template-columns: minmax(145px,1.7fr) minmax(83px,.85fr) minmax(77px,.85fr) minmax(110px,.8fr) 15px; align-items: center; gap: 11px; padding-inline: 19px; }
+  .queue-columns { padding-block: 8px; border-block: 1px solid var(--edge); color: var(--muted); font-size: 11px; font-weight: 510; }
+  .incident-row + .incident-row { border-top: 1px solid var(--edge); }
+  .incident-toggle { width: 100%; min-height: 46px; background: transparent; border: 0; color: var(--soft); text-align: left; font-size: 13px; font-weight: 450; }
+  .incident-toggle:hover, .incident-toggle:focus-visible { background: var(--inset); }
+  .incident-toggle:focus-visible { outline-offset: -3px; }
+  .name { color: var(--ink); font-size: 14px; font-weight: 580; letter-spacing: -.012em; }
+  .owner { display: inline-flex; align-items: center; gap: 6px; }
+  .owner-initial { flex: none; width: 21px; height: 21px; }
+  .status-label { display: inline-flex; justify-self: start; align-items: center; gap: 6px; padding: 2px 7px; border-radius: 5px; color: var(--amber); background: #302a22; font-size: 11px; font-weight: 540; }
+  .status-label::before { width: 5px; height: 5px; }
+  .incident-row[data-status=acknowledged] .status-label { color: var(--soft); background: #303034; }
+  .incident-row[data-status=acknowledged] .status-label::before { box-sizing: border-box; width: 7px; height: 7px; border: 1.35px solid currentColor; background: transparent; }
+  .incident-row[data-status=resolved] .status-label { color: var(--green); background: #21312a; }
   .incident-row[data-status=resolved] .status-label::before { display: none; }
-  .incident-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .24s ease; }
+  .incident-row[data-status=resolved] .name { color: var(--soft); }
+  .state-check { width: 12px; height: 12px; }
+  .incident-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .22s ease; }
   .incident-panel[data-expanded] { grid-template-rows: 1fr; }
   .panel-clip { overflow: hidden; min-height: 0; }
-  .case-body { margin: 0 19px 18px; padding-left: 13px; border-left: 2px solid #c5c8b8; }
-  .detail-description { color: #484b41; max-width: 68ch; }
-  .action-line { display: flex; align-items: center; flex-wrap: wrap; gap: 7px; margin-top: 12px; }
-  .action, .history-toggle, .data-toggle { display: inline-flex; align-items: center; justify-content: center; gap: 6px; min-height: 34px; padding: 5px 11px; border: 1px solid #babcae; border-radius: 5px; background: var(--surface); color: var(--ink); font-size: 13px; font-weight: 550; }
-  .action.primary { border-color: var(--ink); color: var(--surface); background: var(--ink); }
-  .action:hover, .history-toggle:hover, .data-toggle:hover { border-color: var(--ink); background: var(--tonal); }
-  .action.primary:hover { background: #45483c; }
-  .history-toggle { margin-left: auto; padding-inline: 5px; border-color: transparent; color: var(--muted); }
-  .receipt { display: inline-flex; gap: 5px; align-items: center; color: var(--muted); font-size: 14px; }
-  .history { list-style: none; padding: 7px 0 0; margin-top: 10px; border-top: 1px solid var(--rule); }
-  .history li { display: flex; justify-content: space-between; gap: 10px; padding-block: 3px; font-size: 13px; }
+  .case-body { margin: 0 19px 14px; padding: 10px 12px; background: var(--inset); border-radius: 6px; }
+  .detail-description { color: var(--soft); font-size: 13px; }
+  .action-line { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
+  .action.primary { color: #17171a; background: #ededee; border-color: #ededee; }
+  .action.primary:hover { background: white; border-color: white; }
+  .action .icon, .history-toggle .icon { width: 13px; height: 13px; }
+  .history-toggle { margin-left: auto; padding-inline: 6px; color: var(--muted); background: transparent; border-color: transparent; }
+  .history-toggle:hover, .history-toggle[aria-expanded=true] { color: var(--ink); background: var(--hover); }
+  .receipt { display: inline-flex; gap: 5px; align-items: center; color: var(--green); font-size: 12px; }
+  .history { padding: 7px 0 0; margin-top: 10px; list-style: none; border-top: 1px solid var(--border); }
+  .history li { display: flex; justify-content: space-between; gap: 10px; padding: 3px 0; color: var(--soft); font-size: 12px; }
   .history time { text-align: right; color: var(--muted); }
 
-  .failure-report .section-heading { padding-bottom: 3px; }
-  .breakdown { padding: 11px 19px 18px; }
-  .legend { display: grid; gap: 13px; padding: 0; list-style: none; }
-  .legend li { display: grid; grid-template-columns: 1fr auto; gap: 6px 12px; align-items: baseline; font-size: 15px; }
-  .legend strong { font-size: 18px; font-weight: 630; line-height: 1.2; }
-  .bar-track { grid-column: 1 / -1; height: 7px; border-radius: 2px; background: var(--tonal); overflow: hidden; }
-  .bar-track i { display: block; height: 100%; background: #626859; }
-  .scale { display: flex; justify-content: space-between; margin-top: 8px; font-size: 12px; color: var(--muted); }
-  .activity-header { padding-bottom: 6px; }
-  .chart-label { margin-top: 2px; color: var(--muted); font-size: 14px; }
-  .activity-body { padding: 0 19px 13px; }
-  canvas { display: block; width: 100%; height: 158px; }
-  .daily-table { width: calc(100% - 38px); margin: 0 19px 18px; border-spacing: 0; text-align: left; font-size: 14px; }
-  .daily-table th, .daily-table td { padding: 8px 0; border-bottom: 1px solid var(--rule); }
-  .daily-table th { color: var(--muted); font-weight: 550; }
-  .daily-table :is(th, td):last-child { text-align: right; }
-
-  @media (max-width: 1000px) {
-    .frame { width: calc(100% - 48px); }
-    .metric { padding-inline: 15px; }
-    .incident-desk { grid-template-columns: minmax(0, 1.95fr) minmax(225px,.9fr); gap: 12px; }
-    .queue-columns, .incident-toggle { grid-template-columns: minmax(118px,1.5fr) minmax(78px,.85fr) minmax(43px,.55fr) minmax(97px,.9fr) 14px; padding-inline: 14px; gap: 7px; }
-    .name { font-size: 16px; }
-    .case-body { margin-inline: 14px; }
+  @media (max-width: 1100px) {
+    body { grid-template-columns: 155px minmax(0,1fr); }
+    .sidebar { padding-inline: 9px; }
+    .metric { padding: 13px; }
+    .panels { grid-template-columns: minmax(0,1.8fr) minmax(218px,1fr); gap: 10px; }
+    .section-heading, .activity-header { padding-inline: 14px; }
+    .breakdown { padding-inline: 14px; }
   }
-  @media (max-width: 800px) {
-    .incident-desk { grid-template-columns: 1fr; gap: 16px; }
-    .identity .workspace { display: none; }
-    .topbar-inner { gap: 26px; }
+  @media (max-width: 850px) {
+    body { display: block; }
+    .sidebar { position: static; flex-direction: row; align-items: center; height: auto; padding: 8px 16px; border-right: 0; border-bottom: 1px solid var(--edge); }
+    .brand { align-self: center; margin-left: 0; font-size: 19px; }
+    .workspace { display: none; }
+    .nav { display: flex; gap: 3px; margin-left: 24px; }
+    .nav a { gap: 6px; min-height: 33px; }
+    .identity { margin: 0 0 0 auto; padding: 0; border: 0; }
+    .identity > span:last-child { display: none; }
+    main { padding: 18px 16px 26px; }
   }
-  @media (max-width: 650px) {
-    .frame { width: calc(100% - 32px); }
-    .topbar-inner { justify-content: space-between; gap: 10px; min-height: 51px; }
-    .brand { font-size: 21px; gap: 6px; }
-    .brand-mark { width: 24px; height: 24px; }
-    .nav { gap: 16px; }
-    .nav a { font-size: 13px; }
-    .identity { display: none; }
-    main { padding-block: 20px 28px; }
-    .masthead { gap: 9px 8px; margin-bottom: 14px; }
-    h1 { grid-column: 1 / -1; font-size: 29px; }
-    .range-field { grid-row: 2; }
-    .range { min-height: 40px; padding-inline: 9px; gap: 6px; }
-    .metrics { grid-template-columns: repeat(2, minmax(0,1fr)); gap: 8px; }
-    .metric { padding: 12px 14px 13px; }
-    .metric dt { font-size: 14px; gap: 7px; }
-    .metric dd { margin-top: 6px; gap: 3px 8px; }
-    .metric strong { font-size: 30px; }
-    .metric-note { font-size: 12px; }
-    .incident-desk { margin-block: 16px; }
-    h2 { font-size: 19px; }
-    .section-heading, .activity-header { padding: 14px; }
-    .queue .section-heading { border-bottom: 1px solid var(--rule); }
+  @media (max-width: 630px) {
+    .sidebar { justify-content: space-between; padding: 6px 11px; }
+    .brand { gap: 5px; font-size: 17px; }
+    .brand-mark { width: 22px; height: 22px; border-radius: 5px; }
+    .brand-mark svg { width: 15px; height: 15px; }
+    .nav { gap: 0; margin: 0; }
+    .nav a { padding: 7px; min-height: 38px; font-size: 11px; }
+    .nav .icon, .identity { display: none; }
+    main { padding: 15px 11px 24px; }
+    .masthead { margin-bottom: 12px; gap: 4px; }
+    h1 { font-size: 22px; }
+    .interval { font-size: 11px; }
+    .range { min-height: 38px; padding-inline: 7px; gap: 5px; font-size: 11px; }
+    .range > .icon { width: 13px; height: 13px; }
+    .range > .chevron { width: 11px; }
+    .metrics { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6px; }
+    .metric { padding: 9px 11px; }
+    .metric dt { font-size: 12px; }
+    .metric dt > .icon { width: 13px; height: 13px; }
+    .metric dd { margin-top: 4px; }
+    .metric dd strong { font-size: 26px; }
+    .metric-note { margin-top: 2px; font-size: 11px; }
+    .live-label { font-size: 10px; }
+    .panels { grid-template-columns: minmax(0,1fr); grid-template-areas: "activity" "queue" "failures"; gap: 9px; margin-top: 9px; }
+    .metric, .run-section, .queue, .failure-report { border-radius: 7px; }
+    .activity-header, .section-heading { align-items: center; padding: 11px 12px; }
+    h2 { font-size: 15px; }
+    .chart-label { gap: 5px; margin-top: 2px; font-size: 11px; }
+    .activity-body { padding: 0 9px 6px 5px; }
+    #trend { height: 103px; }
     .queue-columns { display: none; }
-    .incident-toggle { grid-template-columns: auto 1fr auto 14px; grid-template-areas: "name name status arrow" "impact owner owner owner"; gap: 5px 10px; padding: 12px 14px; }
-    .name { grid-area: name; font-size: 17px; }
+    .queue .section-heading { padding-block: 10px; border-bottom: 1px solid var(--edge); }
+    .incident-toggle { grid-template-columns: auto minmax(0,1fr) auto 12px; grid-template-areas: "name name status arrow" "impact owner owner owner"; gap: 4px 9px; padding: 9px 12px; }
+    .name { grid-area: name; }
     .impact { grid-area: impact; }
-    .owner { grid-area: owner; border-left: 1px solid #b9bcad; padding-left: 10px; }
-    .impact, .owner { color: var(--muted); font-size: 14px; }
-    .field-label { position: static; width: auto; height: auto; overflow: visible; clip-path: none; }
+    .owner { grid-area: owner; gap: 3px; border-left: 1px solid var(--border); padding-left: 8px; }
+    .impact, .owner { color: var(--muted); font-size: 11px; }
+    .owner-initial { display: none; }
+    .field-label { position: static; width: auto; height: auto; overflow: visible; clip-path: none; white-space: normal; }
     .status-label { grid-area: status; }
     .row-chevron { grid-area: arrow; }
-    .case-body { margin-bottom: 14px; padding-left: 10px; }
-    .detail-description { font-size: 14px; }
-    .action-line { margin-top: 10px; gap: 5px; }
-    .action, .history-toggle, .data-toggle { min-height: 40px; }
-    .breakdown { padding: 10px 14px 14px; }
-    .activity-header { padding-bottom: 5px; }
-    .activity-body { padding: 0 10px 10px; }
-    .live-label { font-size: 12px; }
+    .case-body { margin: 0 9px 9px; padding: 9px 10px; }
+    .detail-description { font-size: 12px; }
+    .action-line { gap: 5px; margin-top: 8px; }
+    .action, .history-toggle { min-height: 37px; }
+    .action { padding-inline: 8px; }
+    .failure-report { min-height: 0; }
+    .breakdown { padding-inline: 12px; }
+    .legend { margin-top: 14px; }
   }
-  @media (max-width: 370px) {
-    .frame { width: calc(100% - 22px); }
-    .nav { gap: 10px; }
-    .metric { position: relative; padding-inline: 11px; }
-    .live-label { position: absolute; top: 42px; right: 11px; }
-    .incident-toggle { column-gap: 7px; }
-    .action { padding-inline: 7px; }
-    .history-toggle { font-size: 12px; padding-inline: 2px; }
+  @media (max-width: 375px) {
+    h1 { font-size: 20px; }
+    .range > .icon:first-child { display: none; }
+    .metric dt > .icon { display: none; }
+    .metric-note { font-size: 10px; }
   }
   @media (prefers-reduced-motion: reduce) {
-    *, *::before, *::after { transition-duration: 0s !important; }
+    *, *::before, *::after { animation: none !important; transition: none !important; }
   }
 </style>
 </head>
 <body>
 <svg class="sr-only" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="i-overview" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.3"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.3"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.3"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.3"/></symbol>
+  <symbol id="i-activity" viewBox="0 0 24 24"><path d="M3 18V5m0 13h18M5.5 14l4.5-4.5 3.5 2.5L20 6"/></symbol>
+  <symbol id="i-incident" viewBox="0 0 24 24"><path d="m10.3 4.7-7 12.6a1.8 1.8 0 0 0 1.6 2.7h14.2a1.8 1.8 0 0 0 1.6-2.7l-7-12.6a1.9 1.9 0 0 0-3.4 0Z"/><path d="M12 9v4.5m0 3h.01"/></symbol>
+  <symbol id="i-success" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="m8 12 2.8 2.8 5.5-5.8"/></symbol>
+  <symbol id="i-fail" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="m9.5 9.5 5 5m0-5-5 5"/></symbol>
+  <symbol id="i-runs" viewBox="0 0 24 24"><path d="m12 3 8.5 5-8.5 5-8.5-5L12 3Zm-8.5 9 8.5 5 8.5-5m-17 4 8.5 5 8.5-5"/></symbol>
   <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="15" rx="2"/><path d="M7.5 3.5v4m9-4v4m-13 3h17"/></symbol>
   <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
   <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
   <symbol id="i-table" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><path d="M3 9h18M9 9v11"/></symbol>
   <symbol id="i-history" viewBox="0 0 24 24"><path d="M4 9a8 8 0 1 1 0 6M3 4v5h5m4-1v5l3 2"/></symbol>
 </svg>
-<header class="topbar">
-  <div class="topbar-inner frame">
-    <a class="brand" href="#overview"><span class="brand-mark" aria-hidden="true"></span>Relay</a>
-    <nav class="nav" aria-label="Dashboard sections">
-      <a href="#overview" aria-current="location">Overview</a>
-      <a href="#incidents">Incidents</a>
-      <a href="#run-activity">Run activity</a>
-    </nav>
-    <div class="identity"><span class="workspace">Operations workspace</span><span class="avatar" aria-label="Jordan Lee" role="img">JL</span></div>
-  </div>
-</header>
-<main class="frame" id="overview">
+<aside class="sidebar">
+  <a class="brand" href="#overview"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 17 10.5 3h5L7 17zm7.5 4L16 10h6.5L16 21z"/></svg></span>Relay</a>
+  <p class="workspace">Operations workspace</p>
+  <nav class="nav" aria-label="Dashboard sections">
+    <a href="#overview" aria-current="location"><svg class="icon" aria-hidden="true"><use href="#i-overview"/></svg>Overview</a>
+    <a href="#run-activity"><svg class="icon" aria-hidden="true"><use href="#i-activity"/></svg>Run activity</a>
+    <a href="#incidents"><svg class="icon" aria-hidden="true"><use href="#i-incident"/></svg>Incidents</a>
+  </nav>
+  <div class="identity"><span class="avatar" aria-hidden="true">JL</span><span>Jordan Lee</span></div>
+</aside>
+<main id="overview">
   <header class="masthead">
     <h1>Operations dashboard</h1>
     <div class="range-field">
@@ -232,12 +277,24 @@
     <p class="interval" id="chart-range">Nov 24–30, 2026</p>
   </header>
   <dl class="metrics" aria-label="Operations summary">
-    <div class="metric"><dt>Total runs</dt><dd><strong id="total"></strong></dd></div>
-    <div class="metric"><dt>Success rate</dt><dd><strong id="success"></strong><span class="metric-note"><span id="successful"></span> succeeded</span></dd></div>
-    <div class="metric"><dt>Failed runs</dt><dd><strong id="failed"></strong></dd></div>
-    <div class="metric"><dt>Open incidents <span class="live-label">Live</span></dt><dd><strong id="open"></strong></dd></div>
+    <div class="metric"><dt>Total runs<svg class="icon" aria-hidden="true"><use href="#i-runs"/></svg></dt><dd><strong id="total"></strong><span class="metric-note"><span id="daily-average"></span> per day</span></dd></div>
+    <div class="metric"><dt>Success rate<svg class="icon" aria-hidden="true"><use href="#i-success"/></svg></dt><dd><strong id="success"></strong><span class="metric-note"><span id="successful"></span> succeeded</span></dd></div>
+    <div class="metric"><dt>Failed runs<svg class="icon" aria-hidden="true"><use href="#i-fail"/></svg></dt><dd><strong id="failed"></strong><span class="metric-note"><span id="failure-rate"></span> of runs</span></dd></div>
+    <div class="metric"><dt>Open incidents <span class="live-label">Live</span><svg class="icon" aria-hidden="true"><use href="#i-incident"/></svg></dt><dd><strong id="open"></strong><span class="metric-note" id="open-owners"></span></dd></div>
   </dl>
-  <div class="incident-desk">
+  <div class="panels">
+    <section class="run-section" id="run-activity" aria-labelledby="activity-title">
+      <header class="activity-header">
+        <div><h2 id="activity-title">Run activity</h2><p class="chart-label"><i class="series-dot" aria-hidden="true"></i>Runs per day · <span id="trend-period"></span></p></div>
+        <button type="button" class="data-toggle" id="daily-toggle" aria-expanded="false" aria-controls="daily-table"><svg class="icon" aria-hidden="true"><use href="#i-table"/></svg>Daily totals</button>
+      </header>
+      <div class="activity-body"><canvas id="trend" role="img" aria-label="Daily workflow runs"></canvas></div>
+      <table class="daily-table" id="daily-table" hidden>
+        <caption class="sr-only">Daily workflow run totals for the selected period</caption>
+        <thead><tr><th scope="col">Date</th><th scope="col">Total runs</th></tr></thead><tbody id="daily-totals"></tbody>
+      </table>
+      <p class="sr-only" id="range-announcement" role="status"></p>
+    </section>
     <section class="queue" id="incidents" aria-labelledby="incidents-title">
       <header class="section-heading"><h2 id="incidents-title">Incident queue</h2><span class="open-count"><span id="queue-open"></span> open</span></header>
       <div class="queue-columns" aria-hidden="true"><span>Incident</span><span>Affected runs</span><span>Owner</span><span>Status</span></div>
@@ -247,23 +304,12 @@
     <section class="failure-report" aria-labelledby="failure-title">
       <header class="section-heading"><h2 id="failure-title">Failure breakdown</h2><span class="period-label" id="failure-period"></span></header>
       <div class="breakdown">
+        <p class="failure-total"><strong id="failure-count"></strong> failed runs</p>
         <ul class="legend" id="failure-cells" aria-label="Failed runs by workflow"></ul>
         <div class="scale" aria-hidden="true"><span>0</span><span id="failure-max"></span></div>
       </div>
     </section>
   </div>
-  <section class="run-section" id="run-activity" aria-labelledby="activity-title">
-    <header class="activity-header">
-      <div><h2 id="activity-title">Run activity</h2><p class="chart-label">Runs per day · <span id="trend-period"></span></p></div>
-      <button type="button" class="data-toggle" id="daily-toggle" aria-expanded="false" aria-controls="daily-table"><svg class="icon" aria-hidden="true"><use href="#i-table"/></svg>Daily totals</button>
-    </header>
-    <div class="activity-body"><canvas id="trend" role="img" aria-label="Daily workflow runs"></canvas></div>
-    <table class="daily-table" id="daily-table" hidden>
-      <caption class="sr-only">Daily workflow run totals for the selected period</caption>
-      <thead><tr><th scope="col">Date</th><th scope="col">Total runs</th></tr></thead><tbody id="daily-totals"></tbody>
-    </table>
-    <p class="sr-only" id="range-announcement" role="status"></p>
-  </section>
 </main>
 <template id="incident-template">
   <article class="incident-row">
@@ -271,7 +317,7 @@
       <button class="incident-toggle" type="button" data-action="details" aria-expanded="false">
         <span class="name"></span>
         <span class="impact"><span class="impact-count"></span><span class="field-label"> affected runs</span></span>
-        <span class="owner"><span class="field-label">Owner </span><span class="owner-name"></span></span>
+        <span class="owner"><span class="owner-initial" aria-hidden="true"></span><span class="field-label">Owner </span><span class="owner-name"></span></span>
         <span class="status-label"><svg class="icon state-check" aria-hidden="true"><use href="#i-check"/></svg><span class="status-text"></span></span><svg class="icon row-chevron" aria-hidden="true"><use href="#i-down"/></svg>
       </button>
     </h3>
@@ -280,8 +326,8 @@
         <p class="detail-description"></p>
         <div class="action-line">
           <span class="receipt" hidden><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Incident resolved</span>
-          <button class="action primary" type="button" data-action="acknowledge">Acknowledge</button>
-          <button class="action" type="button" data-action="resolve">Resolve</button>
+          <button class="action primary" type="button" data-action="resolve"><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Resolve</button>
+          <button class="action" type="button" data-action="acknowledge">Acknowledge</button>
           <button class="action" type="button" data-action="undo" hidden>Undo resolve</button>
           <button class="history-toggle" type="button" data-action="history" aria-expanded="false"><svg class="icon" aria-hidden="true"><use href="#i-history"/></svg>Activity</button>
         </div>
@@ -349,62 +395,79 @@
     const width = canvas.clientWidth;
     const height = canvas.clientHeight;
     if (!width || !height) return;
-
     const ratio = window.devicePixelRatio || 1;
     canvas.width = Math.round(width * ratio);
     canvas.height = Math.round(height * ratio);
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
     ctx.scale(ratio, ratio);
-    ctx.font = "13px " + getComputedStyle(canvas).fontFamily;
+    const style = getComputedStyle(canvas);
+    const small = width < 440;
+    ctx.font = (small ? "10" : "11") + "px " + style.fontFamily;
 
-    const paper = getComputedStyle(canvas).getPropertyValue("--surface").trim();
     const runs = allRuns.slice(-Number(range.value));
     const firstDay = allRuns.length - runs.length + 1;
-    const plot = { left: 26, top: 16, right: width - 7, bottom: height - 25 };
-    const slotWidth = (plot.right - plot.left) / runs.length;
-    const barWidth = Math.min(slotWidth * .52, 64);
-    const y = (count) => plot.bottom - (plot.bottom - plot.top) * count / 50;
-
+    const left = small ? 23 : 28;
+    const right = width - (small ? 9 : 12);
+    const top = 11;
+    const bottom = height - 22;
+    const x = (i) => left + (right - left) * i / (runs.length - 1);
+    const y = (count) => bottom - (bottom - top) * count / 50;
+    const accent = style.getPropertyValue("--blue").trim();
+    const muted = style.getPropertyValue("--muted").trim();
     ctx.textAlign = "right";
     ctx.textBaseline = "middle";
-    ctx.fillStyle = "#626257";
-    ctx.strokeStyle = "#d8d7cd";
-    for (const tick of [0, 25, 50]) {
-      ctx.fillText(tick, plot.left - 7, y(tick));
+    ctx.fillStyle = muted;
+    ctx.strokeStyle = "#333337";
+    for (const tick of small ? [0, 25, 50] : [0, 10, 20, 30, 40, 50]) {
+      ctx.fillText(tick, left - 7, y(tick));
       ctx.beginPath();
-      ctx.moveTo(plot.left, y(tick) + .5);
-      ctx.lineTo(plot.right, y(tick) + .5);
+      ctx.moveTo(left, Math.round(y(tick)) + .5);
+      ctx.lineTo(right, Math.round(y(tick)) + .5);
       ctx.stroke();
     }
 
-    const labelCount = runs.length === 7 ? 7 : width < 460 ? 5 : 7;
-    const labelIndexes = new Set(Array.from({ length: labelCount }, (_, index) =>
-      Math.round(index * (runs.length - 1) / (labelCount - 1))
+    const line = new Path2D();
+    line.moveTo(x(0), y(runs[0]));
+    runs.forEach((count, index) => line.lineTo(x(index), y(count)));
+    const area = new Path2D(line);
+    area.lineTo(right, bottom);
+    area.lineTo(left, bottom);
+    area.closePath();
+    const fill = ctx.createLinearGradient(0, top, 0, bottom);
+    fill.addColorStop(0, accent + "47");
+    fill.addColorStop(1, accent + "03");
+    ctx.fillStyle = fill;
+    ctx.fill(area);
+    ctx.lineWidth = 2;
+    ctx.lineJoin = "round";
+    ctx.strokeStyle = accent;
+    ctx.stroke(line);
+
+    // Keep the two endpoints visible without shifting dates off their plotted points.
+    const labelCount = small && runs.length > 7 ? 4 : 7;
+    const labelIndexes = new Set(Array.from({ length: labelCount }, (_, i) =>
+      Math.round(i * (runs.length - 1) / (labelCount - 1))
     ));
-    ctx.textAlign = "center";
     runs.forEach((count, index) => {
-      const center = plot.left + slotWidth * (index + .5);
-      const barTop = y(count);
-      ctx.fillStyle = "#666c5e";
-      ctx.fillRect(center - barWidth / 2, barTop, barWidth, plot.bottom - barTop);
-
+      if (!labelIndexes.has(index)) return;
       if (runs.length === 7) {
+        ctx.fillStyle = style.getPropertyValue("--panel").trim();
+        ctx.beginPath();
+        ctx.arc(x(index), y(count), small ? 2.5 : 3, 0, 2 * Math.PI);
+        ctx.fill();
+        ctx.stroke();
+        ctx.textAlign = index === 0 ? "left" : index === runs.length - 1 ? "right" : "center";
         ctx.textBaseline = "bottom";
-        const textWidth = ctx.measureText(count).width;
-        ctx.fillStyle = paper;
-        ctx.fillRect(center - textWidth / 2 - 2, barTop - 18, textWidth + 4, 14);
-        ctx.fillStyle = "#41413a";
-        ctx.fillText(count, center, barTop - 4);
+        ctx.fillStyle = style.getPropertyValue("--soft").trim();
+        ctx.fillText(count, x(index), y(count) - 5);
       }
-
-      if (labelIndexes.has(index)) {
-        ctx.fillStyle = "#41413a";
-        ctx.textBaseline = "top";
-        const label = index === 0 ? "Nov " + firstDay : firstDay + index;
-        const halfLabel = ctx.measureText(label).width / 2;
-        ctx.fillText(label, Math.max(halfLabel, Math.min(center, width - halfLabel)), plot.bottom + 7);
-      }
+      const dateLabel = (!small || !index ? "Nov " : "") + (firstDay + index);
+      ctx.textAlign = "center";
+      ctx.textBaseline = "top";
+      ctx.fillStyle = muted;
+      const half = ctx.measureText(dateLabel).width / 2;
+      ctx.fillText(dateLabel, Math.max(half, Math.min(width - half - 1, x(index))), bottom + 7);
     });
   }
 
@@ -423,13 +486,16 @@
     range.setAttribute("aria-label", "Date range, " + rangeLabel);
     options.forEach((option) => option.setAttribute("aria-selected", option === selected));
     get("failed").textContent = failures;
+    get("failure-count").textContent = failures;
+    get("daily-average").textContent = (total / days).toFixed(1);
+    get("failure-rate").textContent = (100 * failures / total).toFixed(1) + "%";
     get("total").textContent = numberFormat.format(total);
     get("successful").textContent = numberFormat.format(successful);
     get("success").textContent = rate;
     get("chart-range").textContent = interval;
     get("trend-period").textContent = interval;
     get("failure-period").textContent = rangeLabel;
-    get("failure-max").textContent = failures + " failed runs";
+    get("failure-max").textContent = failures + " runs";
     const other = failures - incidents.reduce((sum, incident) => sum + incident.impact, 0);
     const breakdown = [...incidents, { id: "other-failures", name: "Other failed runs", impact: other }]
       .sort((a, b) => b.impact - a.impact);
@@ -502,29 +568,48 @@
   });
   // Keep the combobox focused when a pointer selects one of its descendants.
   periods.addEventListener("mousedown", (event) => event.preventDefault());
+  let searchText = "";
+  let lastTypedAt = 0;
   range.addEventListener("keydown", (event) => {
     const key = event.key;
+    if (event.ctrlKey || event.metaKey || event.altKey) return;
     if (key === "Tab" || key === "Escape") {
-      if (!periods.hidden) {
-        if (key === "Escape") event.preventDefault();
-        hidePeriods();
+      if (!periods.hidden && key === "Escape") event.preventDefault();
+      hidePeriods();
+      searchText = "";
+      return;
+    }
+    const now = Date.now();
+    if (now - lastTypedAt > 700) searchText = "";
+    if (/^[a-z0-9]$/i.test(key) || (key === " " && searchText === "last")) {
+      event.preventDefault();
+      const term = key.toLowerCase();
+      const match = (prefix) => options.findIndex((option) =>
+        option.querySelector("strong").textContent.toLowerCase().startsWith(prefix) ||
+        option.dataset.value.startsWith(prefix)
+      );
+      const phrase = searchText + term;
+      const fullMatch = match(phrase);
+      searchText = fullMatch >= 0 ? phrase : term;
+      lastTypedAt = now;
+      const index = fullMatch >= 0 ? fullMatch : match(term);
+      if (index >= 0) {
+        if (periods.hidden) choosePeriod(index);
+        else highlightOption(index);
       }
       return;
     }
-    if (event.ctrlKey || event.metaKey) return;
-    if (!["Enter", " ", "ArrowDown", "ArrowUp", "Home", "End", "7", "3"].includes(key)) return;
+    if (!["Enter", " ", "ArrowDown", "ArrowUp", "Home", "End"].includes(key)) return;
     event.preventDefault();
+    searchText = "";
     if (periods.hidden) {
-      if (key === "7" || key === "3") choosePeriod(key === "7" ? 0 : 1);
-      else showPeriods();
-    } else if (key === "Enter" || key === " ") {
-      choosePeriod(activeOption);
-    } else {
-      const up = key === "ArrowUp";
-      const next = key === "Home" || key === "7" ? 0 : key === "End" || key === "3" ? options.length - 1
-        : (activeOption + (up ? -1 : 1) + options.length) % options.length;
-      highlightOption(next);
+      showPeriods();
+      if (key === "Home" || key === "End") highlightOption(key === "Home" ? 0 : options.length - 1);
+      return;
     }
+    if (key === "Enter" || key === " ") choosePeriod(activeOption);
+    else if (key === "Home" || key === "End") highlightOption(key === "Home" ? 0 : options.length - 1);
+    else highlightOption((activeOption + (key === "ArrowUp" ? -1 : 1) + options.length) % options.length);
   });
 
   function statusOf(record) {
@@ -549,7 +634,6 @@
     label.querySelector(".status-text").textContent = statusNames[status];
     record.acknowledge.hidden = status !== "open";
     record.resolve.hidden = status === "resolved";
-    record.resolve.classList.toggle("primary", status === "acknowledged");
     record.undo.hidden = status !== "resolved";
     record.receipt.hidden = status !== "resolved";
     const history = [{ status: "open", at: record.incident.detected }, ...(incidentHistory[record.incident.id] ?? [])];
@@ -566,7 +650,9 @@
   }
 
   function countOpen() {
-    const count = records.filter((record) => statusOf(record) !== "resolved").length;
+    const pending = records.filter((record) => statusOf(record) !== "resolved");
+    const count = pending.length;
+    get("open-owners").textContent = count ? pending.map((record) => record.incident.owner).join(" · ") : "All resolved";
     get("open").textContent = count;
     get("queue-open").textContent = count;
     return count;
@@ -609,6 +695,7 @@
     };
     row.dataset.incident = incident.id;
     row.querySelector(".name").textContent = incident.name;
+    row.querySelector(".owner-initial").textContent = incident.owner[0];
     row.querySelector(".owner-name").textContent = incident.owner;
     row.querySelector(".impact-count").textContent = incident.impact;
     row.querySelector(".detail-description").textContent = incident.description;
