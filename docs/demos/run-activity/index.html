@@ -1,0 +1,48 @@
+<!doctype html>
+<html lang="en" data-mode="compare">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Run Activity · Before and after · Bruh! Take notes</title>
+  <link rel="stylesheet" href="../compare.css?v=graphite1">
+  <link rel="stylesheet" href="../review-sheet.css?v=review9">
+  <script src="../compare.js?v=graphite1"></script>
+  <script defer src="review-notes.js?v=runs1"></script>
+  <script defer src="../review-sheet.js?v=review9"></script>
+</head>
+<body>
+  <header class="demo-header">
+    <div class="demo-heading">
+      <a class="showcase-home" href="../../index.html#run-activity"><span class="showcase-mark" aria-hidden="true"></span>Showcase</a>
+      <span class="crumb-divider" aria-hidden="true">/</span>
+      <h1>Run Activity</h1>
+    </div>
+    <nav class="demo-modes" aria-label="Demo version">
+      <a data-version="before" href="#before">Before</a>
+      <a data-version="compare" href="#compare" aria-current="page">Compare</a>
+      <a data-version="after" href="#after">After</a>
+    </nav>
+    <nav class="demo-links" aria-label="Related pages">
+      <a class="demo-reference" href="../dashboard/index.html#after" aria-label="The approved Relay dashboard this page was aligned to">Relay dashboard<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 12l8-8M5 4h7v7"/></svg></a>
+      <a class="demo-other" href="../agent-chat/index.html">Agent Chat<svg viewBox="0 0 16 16" aria-hidden="true"><path d="M2.5 8h11M9 3.5 13.5 8 9 12.5"/></svg></a>
+    </nav>
+  </header>
+  <main class="compare-viewport" aria-label="Run Activity preview">
+    <iframe id="before-app" title="Run Activity before refinement" src="before.html" inert tabindex="-1" aria-hidden="true"></iframe>
+    <iframe id="after-app" title="Run Activity after refinement" src="after.html?v=runs1" inert tabindex="-1" aria-hidden="true"></iframe>
+    <p id="wipe-instructions" hidden>Drag or use the arrow keys to move the divider. Hold Shift to take larger steps. Choose Before or After to use that version.</p>
+    <div class="wipe-line" aria-hidden="true"></div>
+    <div class="wipe-handle" role="slider" tabindex="0" title="Drag to compare" aria-label="Before and after divider"
+      aria-describedby="wipe-instructions" aria-valuemin="0" aria-valuemax="100" aria-valuenow="50" aria-valuetext="50% Before, 50% After">
+      <span class="wipe-grip" aria-hidden="true"></span>
+    </div>
+  </main>
+  <button type="button" id="review-trigger" aria-haspopup="dialog" aria-controls="review-sheet" hidden>
+    <span class="review-trigger-label">
+      <span class="review-symbol" aria-hidden="true"></span>
+      <span>Review changes</span>
+      <span class="review-chevron" aria-hidden="true"></span>
+    </span>
+  </button>
+</body>
+</html>

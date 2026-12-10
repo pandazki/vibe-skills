@@ -1,0 +1,203 @@
+{
+  "schema": 1,
+  "groups": [
+    "type",
+    "color",
+    "shape",
+    "space",
+    "layout"
+  ],
+  "tolerance": 0.5,
+  "compared": [
+    "metric",
+    "metricLabel",
+    "metricValue",
+    "metricNote"
+  ],
+  "reference": {
+    "file": "dashboard-default.json",
+    "url": "file:///private/tmp/relay/dashboard.html",
+    "viewport": [
+      1440,
+      900
+    ]
+  },
+  "host": {
+    "file": "runs-default-before.json",
+    "url": "file:///private/tmp/relay/runs.html",
+    "viewport": [
+      1440,
+      900
+    ]
+  },
+  "differences": [
+    {
+      "part": "metric",
+      "property": "fontSize",
+      "reference": "14px",
+      "host": "16px"
+    },
+    {
+      "part": "metric",
+      "property": "lineHeight",
+      "reference": "20.299999px",
+      "host": "normal"
+    },
+    {
+      "part": "metric",
+      "property": "color",
+      "reference": "rgb(32, 33, 36)",
+      "host": "rgb(34, 34, 56)"
+    },
+    {
+      "part": "metric",
+      "property": "background",
+      "reference": "rgb(255, 255, 255)",
+      "host": "rgb(240, 236, 255)"
+    },
+    {
+      "part": "metric",
+      "property": "borderColor",
+      "reference": "rgb(227, 230, 234)",
+      "host": "rgb(229, 220, 255)"
+    },
+    {
+      "part": "metric",
+      "property": "radius",
+      "reference": "9px",
+      "host": "12px"
+    },
+    {
+      "part": "metric",
+      "property": "paddingTop",
+      "reference": "15px",
+      "host": "14px"
+    },
+    {
+      "part": "metric",
+      "property": "paddingRight",
+      "reference": "16px",
+      "host": "15px"
+    },
+    {
+      "part": "metric",
+      "property": "paddingBottom",
+      "reference": "15px",
+      "host": "14px"
+    },
+    {
+      "part": "metric",
+      "property": "paddingLeft",
+      "reference": "16px",
+      "host": "15px"
+    },
+    {
+      "part": "metric",
+      "property": "rowGap",
+      "reference": "normal",
+      "host": "4px"
+    },
+    {
+      "part": "metric",
+      "property": "columnGap",
+      "reference": "normal",
+      "host": "4px"
+    },
+    {
+      "part": "metricLabel",
+      "property": "fontWeight",
+      "reference": "510",
+      "host": "650"
+    },
+    {
+      "part": "metricLabel",
+      "property": "lineHeight",
+      "reference": "18.200001px",
+      "host": "16.9px"
+    },
+    {
+      "part": "metricLabel",
+      "property": "color",
+      "reference": "rgb(64, 69, 78)",
+      "host": "rgb(87, 66, 167)"
+    },
+    {
+      "part": "metricLabel",
+      "property": "paddingRight",
+      "reference": "0px",
+      "host": "24px"
+    },
+    {
+      "part": "metricLabel",
+      "property": "rowGap",
+      "reference": "6px",
+      "host": "normal"
+    },
+    {
+      "part": "metricLabel",
+      "property": "columnGap",
+      "reference": "6px",
+      "host": "normal"
+    },
+    {
+      "part": "metricValue",
+      "property": "fontSize",
+      "reference": "32.399998px",
+      "host": "28px"
+    },
+    {
+      "part": "metricValue",
+      "property": "fontWeight",
+      "reference": "570",
+      "host": "740"
+    },
+    {
+      "part": "metricValue",
+      "property": "lineHeight",
+      "reference": "34.991997px",
+      "host": "32.200001px"
+    },
+    {
+      "part": "metricValue",
+      "property": "letterSpacing",
+      "reference": "-1.782px",
+      "host": "-0.65px"
+    },
+    {
+      "part": "metricValue",
+      "property": "color",
+      "reference": "rgb(32, 33, 36)",
+      "host": "rgb(37, 35, 61)"
+    },
+    {
+      "part": "metricNote",
+      "property": "fontSize",
+      "reference": "12px",
+      "host": "11px"
+    },
+    {
+      "part": "metricNote",
+      "property": "lineHeight",
+      "reference": "17.4px",
+      "host": "14.3px"
+    },
+    {
+      "part": "metricNote",
+      "property": "color",
+      "reference": "rgb(92, 98, 108)",
+      "host": "rgb(87, 66, 167)"
+    },
+    {
+      "part": "metricLabel↓metricValue",
+      "property": "间距",
+      "reference": "9px",
+      "host": "4px"
+    },
+    {
+      "part": "metricValue↓metricNote",
+      "property": "间距",
+      "reference": "5px",
+      "host": "4px"
+    }
+  ]
+}

@@ -1,0 +1,9 @@
+{
+  "version": 1,
+  "scope": "interaction",
+  "target": "Run activity 页",
+  "scale": "screen",
+  "provider": "general",
+  "supplied": [],
+  "continuityProtocol": 2
+}

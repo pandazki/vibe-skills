@@ -1,0 +1,103 @@
+{
+  "schema": 1,
+  "groups": [
+    "type",
+    "color",
+    "shape",
+    "space"
+  ],
+  "tolerance": 0.5,
+  "compared": [
+    "pageButton"
+  ],
+  "reference": {
+    "file": "dashboard-default.json",
+    "url": "file:///private/tmp/relay/dashboard.html",
+    "viewport": [
+      1440,
+      900
+    ]
+  },
+  "host": {
+    "file": "runs-default-before.json",
+    "url": "file:///private/tmp/relay/runs.html",
+    "viewport": [
+      1440,
+      900
+    ]
+  },
+  "differences": [
+    {
+      "part": "pageButton",
+      "property": "fontSize",
+      "reference": "11px",
+      "host": "12px"
+    },
+    {
+      "part": "pageButton",
+      "property": "fontWeight",
+      "reference": "550",
+      "host": "620"
+    },
+    {
+      "part": "pageButton",
+      "property": "lineHeight",
+      "reference": "14.85px",
+      "host": "normal"
+    },
+    {
+      "part": "pageButton",
+      "property": "color",
+      "reference": "rgb(32, 33, 36)",
+      "host": "rgb(73, 68, 100)"
+    },
+    {
+      "part": "pageButton",
+      "property": "borderColor",
+      "reference": "rgb(210, 214, 220)",
+      "host": "rgb(222, 223, 235)"
+    },
+    {
+      "part": "pageButton",
+      "property": "radius",
+      "reference": "6px",
+      "host": "7px"
+    },
+    {
+      "part": "pageButton",
+      "property": "paddingTop",
+      "reference": "4px",
+      "host": "5px"
+    },
+    {
+      "part": "pageButton",
+      "property": "paddingRight",
+      "reference": "8px",
+      "host": "9px"
+    },
+    {
+      "part": "pageButton",
+      "property": "paddingBottom",
+      "reference": "4px",
+      "host": "5px"
+    },
+    {
+      "part": "pageButton",
+      "property": "paddingLeft",
+      "reference": "8px",
+      "host": "9px"
+    },
+    {
+      "part": "pageButton",
+      "property": "rowGap",
+      "reference": "7px",
+      "host": "normal"
+    },
+    {
+      "part": "pageButton",
+      "property": "columnGap",
+      "reference": "7px",
+      "host": "normal"
+    }
+  ]
+}

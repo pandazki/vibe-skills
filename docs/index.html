@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#141414">
-  <meta name="description" content="Try two before-and-after UI examples from Bruh! Take notes, a skill for Codex and Claude Code.">
+  <meta name="description" content="Try three before-and-after UI examples from Bruh! Take notes, a skill for Codex and Claude Code.">
   <title>Bruh! Take notes. · UI refinements</title>
   <link rel="preload" href="showcase/type/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="showcase/gallery.css?v=layout1">
+  <link rel="stylesheet" href="showcase/gallery.css?v=runs1">
   <script defer src="showcase/gallery.js?v=layout1"></script>
 </head>
 <body>
@@ -21,6 +21,7 @@
     <symbol id="chat" viewBox="0 0 20 20"><path d="M4 3.5h12a1.5 1.5 0 0 1 1.5 1.5v8a1.5 1.5 0 0 1-1.5 1.5H9l-4.5 3v-3H4A1.5 1.5 0 0 1 2.5 13V5A1.5 1.5 0 0 1 4 3.5Z"/></symbol>
     <symbol id="dashboard-icon" viewBox="0 0 20 20"><rect x="2.5" y="3.5" width="15" height="13" rx="1.5"/><path d="M3 8h14M9 8v8"/></symbol>
     <symbol id="notes" viewBox="0 0 20 20"><path d="M4 2.5h8l4 4v11H4zM12 2.5v4h4M7 10h6m-6 3h4"/></symbol>
+    <symbol id="runs-icon" viewBox="0 0 20 20"><path d="M7 5h10.5M7 10h10.5M7 15h10.5M2.5 5h1.2m-1.2 5h1.2m-1.2 5h1.2"/></symbol>
   </svg>
   <header class="masthead">
     <a class="brand" href="./"><svg class="brand-mark" aria-hidden="true"><use href="#notebook"/></svg>Bruh! Take notes.</a>
@@ -31,10 +32,11 @@
       <h1>Refine your UI<br><em>with a reference.</em></h1>
       <p>Give Codex or Claude Code a screenshot, a link, or just the interaction you want to improve.</p>
     </header>
-    <section class="notebook" aria-label="Two examples of the skill at work">
+    <section class="notebook" aria-label="Three examples of the skill at work">
       <nav class="case-switch" aria-label="Choose an example">
         <a href="#agent-chat"><svg class="icon" aria-hidden="true"><use href="#chat"/></svg>Agent Chat</a>
         <a href="#dashboard"><svg class="icon" aria-hidden="true"><use href="#dashboard-icon"/></svg>Dashboard</a>
+        <a href="#run-activity"><svg class="icon" aria-hidden="true"><use href="#runs-icon"/></svg>Run Activity</a>
       </nav>
       <div class="case-stage">
         <article class="study" id="agent-chat" aria-labelledby="chat-title">
@@ -81,6 +83,29 @@
           </div>
           <nav class="case-links" aria-label="Explore Dashboard">
             <a href="demos/dashboard/?review=1"><svg class="icon" aria-hidden="true"><use href="#notes"/></svg>Design notes</a>
+          </nav>
+        </article>
+        <article class="study" id="run-activity" aria-labelledby="runs-title">
+          <div class="case-intro">
+            <p class="route">Start with a page you approved</p>
+            <h2 id="runs-title">“Bruh, take notes. Run activity still looks like the old Relay. Let me retry right there.”</h2>
+            <a class="source" href="demos/dashboard/#after">Relay’s own dashboard <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
+            <p class="move">No reference this time. The approved dashboard resolves an incident in its row, so a failed run is retried the same way.</p>
+          </div>
+          <div class="spread">
+            <figure class="before">
+              <figcaption><strong>Before</strong><span>In a dialog</span></figcaption>
+              <div class="print"><img src="showcase/retry-before.webp?v=runs1" width="972" height="756" alt="The original Run activity page with a dialog open for Payments sync run 49177. A pink error box gives the timeout, above Close and a purple Retry run button."></div>
+              <p>View opens a dialog over the list. The reason and Retry run are inside it.</p>
+            </figure>
+            <figure class="after">
+              <figcaption><strong>After</strong><span>In the row</span><a class="try-demo" href="demos/run-activity/#after">Try the demo <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></figcaption>
+              <div class="print"><img src="showcase/retry-after.webp?v=runs1" width="972" height="756" alt="The new Runs list. Payments sync 49177 is open in place with its timeout reason and a dark Retry button. The runs below read Failed in amber or Succeeded in plain grey."></div>
+              <p>The newest failed run is already open. Retry it there, and the receipt stays on the row.</p>
+            </figure>
+          </div>
+          <nav class="case-links" aria-label="Explore Run Activity">
+            <a href="demos/run-activity/?review=1"><svg class="icon" aria-hidden="true"><use href="#notes"/></svg>Design notes</a>
           </nav>
         </article>
       </div>

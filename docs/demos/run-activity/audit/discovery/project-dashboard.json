@@ -1,0 +1,14 @@
+{
+  "provider": "general",
+  "catalog": "project://relay",
+  "hostQuery": "dashboard",
+  "jobQuery": "date range",
+  "results": [
+    {
+      "source": "project://dashboard.html",
+      "name": "dashboard.html",
+      "kind": "命中"
+    }
+  ],
+  "capture": "discovery/project-dashboard.txt"
+}

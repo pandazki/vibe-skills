@@ -1,0 +1,655 @@
+{
+  "referenceProtocol": 1,
+  "title": "Run activity 页 · 向已认可的 Overview 仪表盘对齐",
+  "index": [
+    {
+      "id": "runs",
+      "surface": "Run activity 页",
+      "state": "默认、日期范围展开、失败运行展开、重试之后",
+      "sourceEntry": "侧栏点 Run activity（runs.html）",
+      "projectSpec": "没有成文规范；以已认可的 Overview 仪表盘 dashboard.html 为准"
+    }
+  ],
+  "entries": [
+    {
+      "id": "page-shell",
+      "case": "runs",
+      "title": "外壳和标题块跟 Overview 对不上，切页时标题下移 67px",
+      "status": "accepted",
+      "revision": 1,
+      "takeNote": {
+        "id": "overview-page",
+        "mode": "adapt",
+        "translation": "换用 Overview 的外壳和标题块：同一个侧栏，去掉面包屑栏，账号挪到侧栏底部。标题仍是 Run activity，标题下面改写所选区间的日期，侧栏的当前项是 Run activity。",
+        "prediction": "同一视口先后打开两页：标题上沿都在 24px、左沿都在 222.5px，日期范围按钮上沿 33.5px、右沿距视口 34.5px，侧栏都宽 188px。探针在 rail、brand、title、subtitle、range 上不再报差异。"
+      },
+      "captureOrigin": "real-host",
+      "before": "media/runs-before.webp",
+      "measured": {
+        "before": "measured/page-shell-before.json",
+        "after": "measured/page-shell-after.json"
+      },
+      "alignment": {
+        "before": "默认状态。Run activity 还是旧外壳：紫色标志，白色侧栏宽 210px，顶上一条面包屑栏。标题上沿在 91px，Overview 的在 24px，从侧栏切过来标题下移 67px。标题下面是一句 Review workflow runs and retry failures.，Overview 在同一位置写的是所选区间的起止日期。",
+        "after": "标题块和侧栏与 Overview 重合，五个共用基准逐项相同：24、222.5、33.5、34.5、188。探针只剩 1 处：当前导航项离标题下面那一行 76px，Overview 是 37px，因为 Run activity 是侧栏的第二项。这一处保留。"
+      },
+      "after": "media/runs-after.webp",
+      "steps": [
+        "同一视口打开 dashboard.html 和 runs.html",
+        "读两页标题、日期范围和侧栏的位置",
+        "对两页的探针结果运行 gap.py"
+      ],
+      "verdict": "外壳和标题块换成了 Overview 那一套，两页的共用基准相同。",
+      "acceptance": {
+        "by": "协调者",
+        "revision": 1,
+        "verdict": "来回切两页，标题和日期范围停在原处不跳；账号在侧栏左下角，侧栏的当前项落在 Run activity 上。"
+      }
+    },
+    {
+      "id": "date-range",
+      "case": "runs",
+      "title": "日期范围是浏览器菜单，选之前看不到起止日期",
+      "status": "accepted",
+      "revision": 1,
+      "takeNote": {
+        "id": "overview-range",
+        "mode": "adapt",
+        "translation": "直接用 Overview 的日期范围控件：同样的按钮、列表和键盘操作，选项下面写起止日期。可选的区间仍是 7 天和 30 天。",
+        "prediction": "点开 Last 7 days，出现两个选项，名字下面分别是 Nov 24–30, 2026 和 Nov 1–30, 2026，已选的一项带勾；按 Esc 收起，焦点留在按钮上。"
+      },
+      "captureOrigin": "real-host",
+      "before": "media/runs-range-before.webp",
+      "measured": {
+        "before": "measured/date-range-before.json",
+        "after": "measured/date-range-after.json"
+      },
+      "alignment": {
+        "before": "点右上角的 Last 7 days。Run activity 弹出的是浏览器菜单，只列 Last 7 days 和 Last 30 days 两个名字；Overview 的列表在每个名字下面写着起止日期，已选项带勾。浏览器菜单由系统绘制，截图里是它聚焦时收起的样子。",
+        "after": "列表和 Overview 的逐项相同，探针在 option、optionName、optionDates 上没有量出差异。两个选项下面是 Nov 24–30, 2026 和 Nov 1–30, 2026，已选项带勾；按 Esc 后列表收起，焦点在按钮上。"
+      },
+      "after": "media/runs-range-after.webp",
+      "steps": [
+        "点右上角的 Last 7 days",
+        "读两个选项下面的日期",
+        "按 Esc，看焦点落在哪"
+      ],
+      "verdict": "日期范围用的是 Overview 的同一个控件，选之前能读到起止日期。",
+      "acceptance": {
+        "by": "协调者",
+        "revision": 1,
+        "verdict": "键盘也走得通：聚焦按钮按 Enter 展开，方向键换项，Esc 收起后还能接着按 Tab。"
+      }
+    },
+    {
+      "id": "figures",
+      "case": "runs",
+      "title": "四张数字卡各用一种底色，第二行是套话",
+      "status": "accepted",
+      "revision": 1,
+      "takeNote": {
+        "id": "overview-page",
+        "mode": "adapt",
+        "translation": "用 Overview 的数字卡：白底细边，右上角一个线条图标，第二行换成对照数。前三张和 Overview 是同一组数；第四张 Average duration 是这一页自己的，第二行写最长的一次。",
+        "prediction": "首屏四张卡都是白底细边。前三张的数字和第二行与 Overview 逐字相同：248 和 35.4 per day，96.8% 和 240 succeeded，8 和 3.2% of runs；第四张写 1m 30s 和 5m 41s longest。"
+      },
+      "captureOrigin": "real-host",
+      "before": "media/runs-before.webp",
+      "measured": {
+        "before": "measured/figures-before.json",
+        "after": "measured/figures-after.json"
+      },
+      "alignment": {
+        "before": "默认状态的四张数字卡。Run activity 每张卡一种底色（紫、绿、粉、橙），右上角是同色的图标块，数字下面是 All workflow attempts、Runs with errors 这类不带信息的说明。Overview 的卡是白底细边，第二行给对照数：35.4 per day、240 succeeded、3.2% of runs。",
+        "after": "四张卡和 Overview 同款，探针在 metric、metricLabel、metricValue、metricNote 上没有量出差异。前三张与 Overview 逐字相同，第四张是 1m 30s 和 5m 41s longest。"
+      },
+      "after": "media/runs-after.webp",
+      "steps": [
+        "打开 Run activity，读四张卡的两行",
+        "并排打开 Overview，对前三张"
+      ],
+      "verdict": "数字卡和 Overview 一致，第二行都是对照数。",
+      "acceptance": {
+        "by": "协调者",
+        "revision": 1,
+        "verdict": "从 Overview 切过来，前三张卡像没动过；第四张的 5m 41s longest 是这一页才有的信息。"
+      }
+    },
+    {
+      "id": "status-label",
+      "case": "runs",
+      "title": "每一行都有一枚彩色胶囊，失败的不比成功的显眼",
+      "status": "accepted",
+      "revision": 1,
+      "takeNote": {
+        "id": "overview-queue",
+        "mode": "adapt",
+        "translation": "Failed 用 Overview 里 Open 的琥珀色标签，重试后的 Queued 用 Acknowledged 的灰色空心点。Succeeded 不是等人决定的状态，改成不带底色的灰字；这一条 Overview 里没有对应，由本页自己定。",
+        "prediction": "首屏的状态列里带底色的标签只有 5 枚，都是琥珀色的 Failed；7 行 Succeeded 是灰色文字。探针在 status 上不再报差异。"
+      },
+      "captureOrigin": "real-host",
+      "before": "media/runs-before.webp",
+      "measured": {
+        "before": "measured/status-label-before.json",
+        "after": "measured/status-label-after.json"
+      },
+      "alignment": {
+        "before": "默认状态的列表。首屏 12 行里 7 行是绿色的 Succeeded 胶囊，5 行是粉色的 Failed 胶囊，两种一样重，扫一眼分不出哪几行要处理。Overview 只给需要人决定的状态上色，Open 是琥珀色标签加一个实心点。",
+        "after": "Failed 标签和 Overview 的 Open 同款，探针在 status 上没有量出差异。首屏状态列里带底色的只有 5 枚 Failed，7 行 Succeeded 是灰字；灰字是本页自己的做法，保留。"
+      },
+      "after": "media/runs-after.webp",
+      "steps": [
+        "打开 Run activity，数首屏状态列里带底色的标签",
+        "对照 Overview 队列里的 Open 标签"
+      ],
+      "verdict": "失败的 5 行在状态列里一眼能数出来，成功的行退到背景里。",
+      "acceptance": {
+        "by": "协调者",
+        "revision": 1,
+        "verdict": "把首屏缩到看不清字的大小，还是能数出 5 个琥珀色的点。"
+      }
+    },
+    {
+      "id": "run-detail",
+      "case": "runs",
+      "title": "失败原因要点 View 进弹窗才看得到",
+      "status": "accepted",
+      "revision": 1,
+      "takeNote": {
+        "id": "overview-queue",
+        "mode": "adapt",
+        "translation": "失败的运行像事故那样在行内展开：原因是一句正文，主操作用墨色的 Retry，进页面时第一条还在等的失败已经展开。成功的运行没有更多内容，不再提供 View；弹窗里那四格在行里本来就有。",
+        "prediction": "打开 Run activity 不点任何东西，第一行 Payments sync #49177 下面就写着 Timed out after 30 seconds waiting for the payment provider. 和一个墨色的 Retry；点第二条失败，第一条收起，第二条展开。"
+      },
+      "captureOrigin": "real-host",
+      "before": "media/runs-detail-before.webp",
+      "measured": {
+        "before": "measured/run-detail-before.json",
+        "after": "measured/run-detail-after.json"
+      },
+      "alignment": {
+        "before": "看第一条失败的运行 Payments sync #49177。Run activity 要点这一行的 View，弹窗盖住列表，粉色的 Error 框里写着原因，下面四格重复这一行已有的编号、时间、时长和状态，主操作是紫色的 Retry run。Overview 的第一条待处理事故进页面时已经在行内展开，主操作是墨色。",
+        "after": "第一条失败进页面就展开，原因和墨色的 Retry 在这一行下面。探针在 row、rowName、detail、primary 上没有量出差异，阅读顺序和 Overview 一样，是行名、说明、主操作。点第二条失败 #49175，第一条收起。成功的行不能展开，是有意的。"
+      },
+      "after": "media/runs-after.webp",
+      "steps": [
+        "打开 Run activity，读第一行下面的内容",
+        "点第二条失败的运行",
+        "看哪一行是展开的"
+      ],
+      "verdict": "失败原因不用进弹窗就能读到，一次只展开一行。",
+      "acceptance": {
+        "by": "协调者",
+        "revision": 1,
+        "verdict": "第一眼先读到 Payments sync 超时的原因，再看到 Retry，中间没有别的东西挡着。"
+      }
+    },
+    {
+      "id": "retry-receipt",
+      "case": "runs",
+      "title": "重试的回执是 3 秒后消失的提示，写着成功，不能撤销",
+      "status": "accepted",
+      "revision": 1,
+      "takeNote": {
+        "id": "overview-resolved",
+        "mode": "adapt",
+        "translation": "回执留在被操作的那一行：Retry 的位置换成绿色的 Retry queued 和 Undo retry，状态标签变成 Queued。文字说排队，不说成功。和事故队列一样，1.1 秒后自动展开下一条还在等的失败。",
+        "prediction": "点第一行的 Retry：同一行里出现 Retry queued 和 Undo retry，标签变成 Queued，标题旁的计数从 8 failed 变成 7 failed，焦点在 Undo retry 上；点 Undo retry，标签、按钮和计数都变回去。"
+      },
+      "captureOrigin": "real-host",
+      "before": "media/runs-retried-before.webp",
+      "measured": {
+        "before": "measured/retry-receipt-before.json",
+        "after": "measured/retry-receipt-after.json"
+      },
+      "alignment": {
+        "before": "在 Payments sync #49177 的弹窗里点 Retry run。弹窗关闭，右上角出现绿色提示 Run retried successfully，3.2 秒后消失；这一行的胶囊变成 Queued，其实只是排进了队列。没有撤销，焦点落回页面顶部。Overview 处理完一条事故，回执和 Undo 留在那一行里。",
+        "after": "回执和撤销留在行内，探针在 receipt、undo 上没有量出差异。点 Retry 后这一行显示 Retry queued 和 Undo retry，标签是 Queued，计数 8 failed 变成 7 failed，焦点在 Undo retry；点 Undo retry 后回到 Failed 和 8 failed。等 1.1 秒不撤销，下一条失败 #49175 自动展开。"
+      },
+      "after": "media/runs-retried-after.webp",
+      "steps": [
+        "点第一行的 Retry",
+        "读同一行里的回执、标签和标题旁的计数",
+        "点 Undo retry",
+        "再点 Retry，等两秒"
+      ],
+      "verdict": "回执在被操作的那一行，写的是排队，可以撤销。",
+      "acceptance": {
+        "by": "协调者",
+        "revision": 1,
+        "verdict": "连着重试了两条：每条的 Queued 都留在自己那一行，计数跟着减；撤销第一条，只有它变回 Failed。"
+      }
+    },
+    {
+      "id": "list-tools",
+      "case": "runs",
+      "title": "搜索、筛选和计数用的是另一套控件",
+      "status": "accepted",
+      "revision": 1,
+      "takeNote": {
+        "id": "overview-small-controls",
+        "mode": "adapt",
+        "translation": "标题旁加一枚和 Overview 同款的计数，写还有几条失败在等。状态筛选换成一个 Failed only 开关，用 Overview 小按钮的样式；Succeeded 单选不再提供，它列出的是 248 行里的 240 行。Overview 没有文本输入框，搜索框取小按钮的高度、边线和字号。",
+        "prediction": "标题 Runs 旁写着 8 failed。点一次 Failed only，列表只剩 8 行，底部写 1–8 of 8；再点一次回到 1–12 of 248。在搜索框输入 payments，列表里只剩 Payments sync。"
+      },
+      "captureOrigin": "real-host",
+      "before": "media/runs-before.webp",
+      "measured": {
+        "before": "measured/list-tools-before.json",
+        "after": "measured/list-tools-after.json"
+      },
+      "alignment": {
+        "before": "列表顶部。Run activity 的搜索框高 38px、圆角 8px；状态筛选是浏览器下拉（All statuses、Succeeded、Failed），只看失败要打开它再选；标题 All runs 旁边没有计数。Overview 的小按钮高 29px、圆角 6px，区块标题旁有一枚计数。",
+        "after": "标题、计数、列头和开关都是 Overview 的原语，探针在 listTitle、count、columnHead、toggle 上没有量出差异。点一次 Failed only 得到 8 行，底部写 1–8 of 8；再点一次回到 1–12 of 248。搜索 payments 只剩 Payments sync，共 41 行。Succeeded 单选去掉了，是有意的。"
+      },
+      "after": "media/runs-failed-only-after.webp",
+      "steps": [
+        "读标题旁的计数",
+        "点 Failed only，数行数，再点一次",
+        "在搜索框输入 payments"
+      ],
+      "verdict": "只看失败从打开下拉再选变成一次点击，计数在标题旁。",
+      "acceptance": {
+        "by": "协调者",
+        "revision": 1,
+        "verdict": "Failed only 按下时是灰底，和 Overview 的 Daily totals 按下时一样；搜索框聚焦时是墨色的 2px 环。"
+      }
+    },
+    {
+      "id": "paging",
+      "case": "runs",
+      "title": "翻页按钮还是旧样式，当前页是紫色填充",
+      "status": "accepted",
+      "revision": 1,
+      "takeNote": {
+        "id": "overview-small-controls",
+        "mode": "adapt",
+        "translation": "翻页的结构不动：Previous、页码、Next 和范围说明都保留。按钮换成 Overview 的小按钮，当前页用按下时的灰底代替紫色填充，范围说明缩成 1–12 of 248。",
+        "prediction": "滚到底部，左边写 1–12 of 248，右边是 Previous 1 2 3 … 21 Next；点 2 以后左边变成 13–24 of 248，页码 2 是灰底。探针在 pageButton 上不再报差异。"
+      },
+      "captureOrigin": "real-host",
+      "before": "media/runs-footer-before.webp",
+      "measured": {
+        "before": "measured/paging-before.json",
+        "after": "measured/paging-after.json"
+      },
+      "alignment": {
+        "before": "滚到列表底部。翻页是 Previous、页码、Next，当前页用紫色填充，左边写 Showing 1 to 12 of 248 results。Overview 没有翻页，能借的只有小按钮的样式：11px 字、圆角 6px、细边。",
+        "after": "按钮和 Overview 的小按钮同款，探针在 pageButton 上没有量出差异。底部写 1–12 of 248，点 2 以后是 13–24 of 248，页码 2 是灰底。Previous、页码、Next 的结构没有动。"
+      },
+      "after": "media/runs-footer-after.webp",
+      "steps": [
+        "滚到列表底部",
+        "点页码 2",
+        "读左边的范围"
+      ],
+      "verdict": "翻页还是原来的结构，样式和页面其他小按钮一致。",
+      "acceptance": {
+        "by": "协调者",
+        "revision": 1,
+        "verdict": "第一页的 Previous 是灰的不能点；翻到第 2 页后它能点了，点回去是 1–12 of 248。"
+      }
+    },
+    {
+      "id": "columns",
+      "case": "runs",
+      "title": "列表的四列是这一页自己的内容，原样保留",
+      "status": "keep",
+      "revision": 1,
+      "takeNote": {
+        "id": "overview-queue",
+        "translation": "Overview 的队列列的是事故、影响范围和负责人；运行的编号、开始时间和时长是这一页自己的信息，Overview 里没有对应的列，所以四列原样保留，只换了字重和颜色。"
+      },
+      "after": "media/runs-after.webp",
+      "steps": [
+        "打开 Run activity，读列头和第一行的四格"
+      ],
+      "verdict": "Run、Started、Duration、Status 四列的顺序、列头文字和时间格式都没有动。",
+      "acceptance": {
+        "by": "协调者",
+        "revision": 1,
+        "verdict": "第一行读下来还是 Payments sync #49177、Nov 30, 09:41 UTC、30s、Failed，和改前一格不差。"
+      }
+    }
+  ],
+  "stories": [
+    {
+      "id": "retry-failed",
+      "title": "重试今天早上失败的 Payments sync",
+      "result": "passed",
+      "steps": [
+        "打开 Run activity",
+        "读第一条失败的原因",
+        "点 Retry，再点 Undo retry",
+        "点 Failed only，看这一周全部 8 条失败"
+      ],
+      "expected": "不离开列表就能读到原因、重试并撤销；一次点击能只看失败",
+      "observed": "原因在第一行下面；Retry 之后同一行显示 Retry queued 和 Undo retry，撤销后回到 Failed；Failed only 列出 8 行，底部写 1–8 of 8。",
+      "entries": [
+        "page-shell",
+        "date-range",
+        "figures",
+        "status-label",
+        "run-detail",
+        "retry-receipt",
+        "list-tools",
+        "paging",
+        "columns"
+      ],
+      "evidence": [
+        "media/runs-after.webp",
+        "media/runs-retried-after.webp",
+        "media/runs-failed-only-after.webp"
+      ]
+    }
+  ],
+  "takeNotes": [
+    {
+      "id": "overview-page",
+      "sourceId": "approved-overview",
+      "source": "project://dashboard.html",
+      "locator": "dashboard.html，默认状态，1440 × 900",
+      "observation": "标题下面一行是所选区间的起止日期，日期范围按钮在标题右侧；四张数字卡是白底细边，数字下面各给一个对照数；需要人处理的事故排成队列，放在页面下半部。全页只有墨色、灰和少量状态色，没有品牌色块。",
+      "media": [
+        "media/dashboard.webp"
+      ],
+      "regions": [
+        {
+          "label": "Failed runs",
+          "position": "标题下方第三张数字卡"
+        },
+        {
+          "label": "Incident queue",
+          "position": "页面下半部的事故队列，第一条已展开"
+        },
+        {
+          "label": "Last 7 days",
+          "position": "标题右侧的日期范围按钮"
+        }
+      ],
+      "screenText": "dashboard.txt"
+    },
+    {
+      "id": "overview-range",
+      "sourceId": "approved-overview",
+      "source": "project://dashboard.html",
+      "locator": "dashboard.html，点开右上角的 Last 7 days 之后",
+      "observation": "日期范围是页面自己画的列表：每个选项的名字下面写着起止日期，已选的一项右侧带勾。选之前就知道「最近 7 天」算到哪一天。",
+      "media": [
+        "media/dashboard-range-open.webp"
+      ]
+    },
+    {
+      "id": "overview-queue",
+      "sourceId": "approved-overview",
+      "source": "project://dashboard.html",
+      "locator": "dashboard.html，默认状态下的 Incident queue",
+      "observation": "进页面时第一条待处理的事故已经在行内展开：一句说明，下面是墨色的主操作。状态标签只给需要人决定的状态上色，Open 是琥珀色加一个实心点，圆角 5px。",
+      "media": [
+        "media/dashboard-queue.webp"
+      ],
+      "excerpt": ".status-label { display: inline-flex; justify-self: start; align-items: center; gap: 6px; padding: 2px 7px; border-radius: 5px; color: var(--amber); background: var(--amber-tint); font-size: 11px; font-weight: 540; }",
+      "sourceFile": "sources/dashboard.html"
+    },
+    {
+      "id": "overview-resolved",
+      "sourceId": "approved-overview",
+      "source": "project://dashboard.html",
+      "locator": "dashboard.html 第 700–705 行；在第一条事故上点 Resolve 之后",
+      "claimType": "behavior",
+      "observation": "点 Resolve 以后，绿色回执 Incident resolved 和 Undo resolve 出现在被操作的那一行里，状态标签同时改变；1.1 秒后，下一条还没解决的事故自动展开。",
+      "media": [
+        "media/dashboard-resolved.webp"
+      ],
+      "excerpt": "const next = records.find((candidate) => statusOf(candidate) !== \"resolved\");",
+      "sourceFile": "sources/dashboard.html"
+    },
+    {
+      "id": "overview-small-controls",
+      "sourceId": "approved-overview",
+      "source": "project://dashboard.html",
+      "locator": "dashboard.html 第 105 行，.data-toggle；第 127 行，.open-count",
+      "observation": "面板右上角的小按钮高 29px、11px 字、圆角 6px，按下时是灰底。区块标题旁有一枚细边计数，写着还有几条在等（2 open）。",
+      "media": [
+        "media/dashboard-top.webp"
+      ],
+      "excerpt": ".data-toggle { min-height: 29px; padding: 4px 8px; font-size: 11px; }",
+      "sourceFile": "sources/dashboard.html"
+    }
+  ],
+  "controlProtocol": 1,
+  "controlPlan": [
+    {
+      "host": "WebKit 1440 × 900",
+      "entry": "打开 Run activity，展开日期范围，在搜索框里输入",
+      "cases": [
+        "runs"
+      ]
+    }
+  ],
+  "continuityPlan": [
+    {
+      "id": "relay-pages",
+      "host": "WebKit 1440 × 900",
+      "cases": [
+        "runs"
+      ],
+      "states": {
+        "overview": "侧栏点 Overview，停在仪表盘的默认状态",
+        "runs": "侧栏点 Run activity，停在默认状态"
+      },
+      "anchors": {
+        "titleTop": "页面标题上沿到视口顶部",
+        "titleLeft": "页面标题左沿到视口左侧",
+        "rangeTop": "日期范围按钮上沿到视口顶部",
+        "rangeRight": "日期范围按钮右沿到视口右侧",
+        "railWidth": "侧栏宽度"
+      },
+      "variation": "标题文字、数字卡下面的主体内容各页不同；标题块、日期范围和侧栏的位置两页应当相同。",
+      "independent": "两页之间是整页跳转，没有页内切换动画；所以只比两页静止时的共用基准。",
+      "review": {
+        "build": "runs.html · 对齐后",
+        "revisions": {
+          "page-shell": 1,
+          "date-range": 1,
+          "figures": 1,
+          "status-label": 1,
+          "run-detail": 1,
+          "retry-receipt": 1,
+          "list-tools": 1,
+          "paging": 1,
+          "columns": 1
+        },
+        "by": "协调者",
+        "viewport": [
+          2880,
+          1800
+        ],
+        "observed": "两张同视口的整窗实拍叠在一起看：标题、日期范围和侧栏的边重合，五个基准的读数两页相同。",
+        "frames": {
+          "overview": {
+            "image": "media/dashboard.webp",
+            "anchors": {
+              "titleTop": 24,
+              "titleLeft": 222.5,
+              "rangeTop": 33.5,
+              "rangeRight": 34.5,
+              "railWidth": 188
+            }
+          },
+          "runs": {
+            "image": "media/runs-after.webp",
+            "anchors": {
+              "titleTop": 24,
+              "titleLeft": 222.5,
+              "rangeTop": 33.5,
+              "rangeRight": 34.5,
+              "railWidth": 188
+            }
+          }
+        }
+      }
+    }
+  ],
+  "referencePolicy": {
+    "mode": "fallback",
+    "sources": {
+      "approved-overview": "project://dashboard.html"
+    }
+  },
+  "intakeConfirmed": true,
+  "scope": "interaction",
+  "target": "Run activity 页",
+  "mode": "refine",
+  "referenceStudies": [
+    {
+      "id": "runs-web",
+      "host": "WebKit 1440 × 900",
+      "surface": "Run activity 页",
+      "search": "discovery/project.json",
+      "moreSearches": [
+        "discovery/project-dashboard.json"
+      ],
+      "before": "media/runs-before.webp",
+      "translation": "Run activity 沿用 Overview 的页面骨架：同一个外壳，标题和日期范围在同一位置，四张数字卡，下面一张列表。失败的运行像事故队列里的事故那样，在行内读原因、重试和撤销。",
+      "candidates": [
+        {
+          "source": "project://dashboard.html",
+          "use": "first-party",
+          "note": "overview-page",
+          "why": "这一页是官网 Dashboard 案例的成品（docs/demos/dashboard/after.html，PR #14 合并发布）；用户在 2026-12-09 的会话里把官网现有的例子指为标准。它和 Run activity 在同一个侧栏里，是同一个产品的相邻页面。"
+        }
+      ],
+      "questions": [
+        {
+          "id": "failed",
+          "question": "这一周有几次运行失败？",
+          "before": "首屏第三张数字卡 Failed runs 写着 8。",
+          "actions": 0,
+          "note": "overview-page",
+          "region": "Failed runs",
+          "prediction": "打开 Run activity，首屏第三张卡仍写 Failed runs 8，下面多一行 3.2% of runs。"
+        },
+        {
+          "id": "latest",
+          "question": "最近一次失败的是哪个工作流，什么时候？",
+          "before": "列表第一行：Payments sync #49177，Nov 30, 09:41 UTC，粉色的 Failed。",
+          "actions": 0,
+          "note": "overview-page",
+          "region": "Incident queue",
+          "prediction": "列表第一行仍是 Payments sync #49177 和 Nov 30, 09:41 UTC，状态是琥珀色的 Failed。"
+        },
+        {
+          "id": "cause",
+          "question": "它为什么失败？",
+          "before": "要点这一行的 View，在弹窗的粉色 Error 框里读到 Timed out after 30 seconds waiting for the payment provider.",
+          "actions": 1,
+          "note": "overview-page",
+          "region": "Incident queue",
+          "prediction": "不用点击，第一行下面就写着 Timed out after 30 seconds waiting for the payment provider."
+        }
+      ],
+      "review": {
+        "image": "media/runs-after.webp",
+        "revisions": {
+          "page-shell": 1,
+          "date-range": 1,
+          "figures": 1,
+          "status-label": 1,
+          "run-detail": 1,
+          "retry-receipt": 1,
+          "list-tools": 1,
+          "paging": 1,
+          "columns": 1
+        },
+        "revisited": {
+          "overview-page": "重新并排打开 Overview：外壳、标题块和四张卡逐项重合；它的事故队列对应这一页的运行列表，都是第一条待处理的先展开。"
+        },
+        "answers": {
+          "failed": {
+            "answer": "8，下面写着 3.2% of runs",
+            "locator": "首屏第三张数字卡 Failed runs",
+            "actions": 0
+          },
+          "latest": {
+            "answer": "Payments sync #49177，Nov 30, 09:41 UTC",
+            "locator": "列表第一行，状态是琥珀色的 Failed",
+            "actions": 0
+          },
+          "cause": {
+            "answer": "Timed out after 30 seconds waiting for the payment provider.",
+            "locator": "第一行下面展开的说明",
+            "actions": 0
+          }
+        }
+      }
+    }
+  ],
+  "controlSurfaces": [
+    {
+      "host": "WebKit 1440 × 900",
+      "entry": "打开 Run activity，展开日期范围，在搜索框里输入",
+      "cases": [
+        "runs"
+      ],
+      "revisions": {
+        "page-shell": 1,
+        "date-range": 1,
+        "figures": 1,
+        "status-label": 1,
+        "run-detail": 1,
+        "retry-receipt": 1,
+        "list-tools": 1,
+        "paging": 1,
+        "columns": 1
+      },
+      "method": "dom",
+      "inventory": "controls/runs.json",
+      "groups": [
+        {
+          "controls": [
+            "#range"
+          ],
+          "primitive": "Overview 的日期范围按钮和列表（#range、#periods）；与 dashboard.html 的静止、聚焦、展开逐态对照",
+          "result": "passed",
+          "states": {
+            "rest": {
+              "image": "media/range-rest.webp",
+              "observed": "细边按钮，左边日历图标，右边向下的箭头，和 Overview 的同一个位置。"
+            },
+            "focus": {
+              "image": "media/range-focus.webp",
+              "observed": "Tab 到按钮上，外面是 2px 的墨色环，离边 3px。"
+            },
+            "open": {
+              "image": "media/range-open.webp",
+              "observed": "列表贴着按钮右沿展开，两个选项下面各有日期，Last 7 days 带勾，箭头翻转。"
+            }
+          }
+        },
+        {
+          "controls": [
+            "#query"
+          ],
+          "primitive": "Overview 没有文本输入框；搜索框取它小按钮的高度、边线和字号，聚焦环用项目的墨色 2px",
+          "result": "passed",
+          "states": {
+            "rest": {
+              "image": "media/search-rest.webp",
+              "observed": "29px 高的细边框，左边放大镜，占位文字 Search runs 是灰色。"
+            },
+            "focus": {
+              "image": "media/search-focus.webp",
+              "observed": "聚焦时边线加深，外面是和按钮一样的墨色环，没有浏览器的蓝框。"
+            },
+            "editing": {
+              "image": "media/search-editing.webp",
+              "observed": "输入 payments 后列表只剩 Payments sync，输入的字是墨色，没有出现浏览器自带的清除叉。"
+            }
+          }
+        }
+      ]
+    }
+  ],
+  "build": "runs.html · 对齐后"
+}

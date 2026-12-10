@@ -1,0 +1,134 @@
+{
+  "schema": 1,
+  "groups": [
+    "type",
+    "color",
+    "shape",
+    "space",
+    "layout"
+  ],
+  "tolerance": 0.5,
+  "compared": [
+    "receipt"
+  ],
+  "reference": {
+    "file": "dashboard-done.json",
+    "url": "file:///private/tmp/relay/dashboard.html",
+    "viewport": [
+      1440,
+      900
+    ]
+  },
+  "host": {
+    "file": "runs-done-before.json",
+    "url": "file:///private/tmp/relay/runs.html",
+    "viewport": [
+      1440,
+      900
+    ]
+  },
+  "differences": [
+    {
+      "part": "receipt",
+      "property": "fontSize",
+      "reference": "12px",
+      "host": "13px"
+    },
+    {
+      "part": "receipt",
+      "property": "fontWeight",
+      "reference": "400",
+      "host": "650"
+    },
+    {
+      "part": "receipt",
+      "property": "lineHeight",
+      "reference": "17.4px",
+      "host": "normal"
+    },
+    {
+      "part": "receipt",
+      "property": "color",
+      "reference": "rgb(33, 100, 72)",
+      "host": "rgb(34, 98, 72)"
+    },
+    {
+      "part": "receipt",
+      "property": "background",
+      "reference": "rgba(0, 0, 0, 0)",
+      "host": "rgb(234, 248, 242)"
+    },
+    {
+      "part": "receipt",
+      "property": "borderStyle",
+      "reference": "none",
+      "host": "solid"
+    },
+    {
+      "part": "receipt",
+      "property": "borderWidth",
+      "reference": "0px",
+      "host": "1px"
+    },
+    {
+      "part": "receipt",
+      "property": "borderColor",
+      "reference": "-",
+      "host": "rgb(213, 238, 226)"
+    },
+    {
+      "part": "receipt",
+      "property": "radius",
+      "reference": "0px",
+      "host": "10px"
+    },
+    {
+      "part": "receipt",
+      "property": "shadow",
+      "reference": "none",
+      "host": "rgba(32, 27, 65, 0.15) 0px 12px 30px 0px"
+    },
+    {
+      "part": "receipt",
+      "property": "paddingTop",
+      "reference": "0px",
+      "host": "11px"
+    },
+    {
+      "part": "receipt",
+      "property": "paddingRight",
+      "reference": "0px",
+      "host": "15px"
+    },
+    {
+      "part": "receipt",
+      "property": "paddingBottom",
+      "reference": "0px",
+      "host": "11px"
+    },
+    {
+      "part": "receipt",
+      "property": "paddingLeft",
+      "reference": "0px",
+      "host": "15px"
+    },
+    {
+      "part": "receipt",
+      "property": "rowGap",
+      "reference": "5px",
+      "host": "8px"
+    },
+    {
+      "part": "receipt",
+      "property": "columnGap",
+      "reference": "5px",
+      "host": "8px"
+    },
+    {
+      "part": "undo",
+      "property": "可见",
+      "reference": "有",
+      "host": "无"
+    }
+  ]
+}

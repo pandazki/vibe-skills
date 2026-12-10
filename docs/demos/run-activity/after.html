@@ -1,0 +1,643 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Run activity · Relay</title>
+<link rel="icon" href="data:,">
+<style>
+  /* Relay app shell: tokens, resets and the sidebar, shared by every page of the product. */
+  :root {
+    color-scheme: light;
+    --canvas: #fff;
+    --rail: #f8f8f9;
+    --panel: #fff;
+    --inset: #f6f7f8;
+    --hover: #eceef0;
+    --edge: #e3e6ea;
+    --border: #d2d6dc;
+    --border-active: #a7adb7;
+    --ink: #202124;
+    --soft: #40454e;
+    --muted: #5c626c;
+    --primary-hover: #3a4048;
+    --blue: #246ad3;
+    --amber: #854f0f;
+    --amber-tint: #fdf3e4;
+    --green: #216448;
+    --green-tint: #eaf5ef;
+    background: var(--canvas);
+    color: var(--ink);
+    font: 14px/1.45 Inter, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    font-variant-numeric: tabular-nums;
+    -webkit-font-smoothing: antialiased;
+  }
+  * { box-sizing: border-box; }
+  body, h1, h2, h3, p, dl, dd, ol, ul { margin: 0; }
+  a { color: inherit; text-decoration: none; }
+  button { appearance: none; color: inherit; font: inherit; cursor: pointer; }
+  button, a { -webkit-tap-highlight-color: transparent; }
+  :focus-visible { outline: 2px solid var(--ink); outline-offset: 3px; }
+  [hidden] { display: none !important; }
+  .sr-only, .field-label { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+  .icon { width: 16px; height: 16px; flex: none; fill: none; stroke: currentColor; stroke-width: 1.65; stroke-linecap: round; stroke-linejoin: round; }
+
+  body { display: grid; grid-template-columns: 188px minmax(0, 1fr); min-height: 100vh; }
+  .sidebar { position: sticky; top: 0; height: 100vh; height: 100dvh; display: flex; flex-direction: column; padding: 22px 12px 12px; background: var(--rail); border-right: 1px solid var(--edge); }
+  .brand { display: inline-flex; align-items: center; align-self: flex-start; gap: 9px; margin-left: 7px; font-size: 21px; font-weight: 670; line-height: 1.2; letter-spacing: -.055em; }
+  .brand-mark { display: grid; place-items: center; width: 27px; height: 27px; color: var(--panel); background: var(--ink); border-radius: 7px; }
+  .brand-mark svg { width: 18px; height: 18px; fill: currentColor; }
+  .workspace { margin: 43px 9px 9px; font-size: 11px; color: var(--muted); font-weight: 550; letter-spacing: .01em; }
+  .nav { display: grid; gap: 3px; }
+  .nav a { display: flex; align-items: center; gap: 9px; min-height: 36px; padding: 7px 10px; border-radius: 6px; color: var(--muted); font-size: 13px; font-weight: 500; }
+  .nav a:hover { color: var(--ink); background: var(--hover); }
+  .nav a[aria-current] { color: var(--ink); background: var(--hover); font-weight: 600; }
+  .identity { display: flex; align-items: center; gap: 9px; margin-top: auto; padding: 14px 6px 3px; border-top: 1px solid var(--edge); color: var(--soft); font-size: 13px; font-weight: 540; }
+  .avatar { display: inline-grid; place-items: center; width: 28px; height: 28px; border-radius: 50%; background: var(--hover); color: var(--soft); font-size: 11px; font-weight: 620; }
+  @media (max-width: 1100px) {
+    body { grid-template-columns: 155px minmax(0,1fr); }
+    .sidebar { padding-inline: 9px; }
+  }
+  @media (max-width: 850px) {
+    body { display: block; }
+    .sidebar { position: static; flex-direction: row; align-items: center; height: auto; padding: 8px 16px; border-right: 0; border-bottom: 1px solid var(--edge); }
+    .brand { align-self: center; margin-left: 0; font-size: 19px; }
+    .workspace { display: none; }
+    .nav { display: flex; gap: 3px; margin-left: 24px; }
+    .nav a { gap: 6px; min-height: 33px; }
+    .identity { margin: 0 0 0 auto; padding: 0; border: 0; }
+    .identity > span:last-child { display: none; }
+  }
+  @media (max-width: 630px) {
+    .sidebar { justify-content: space-between; padding: 6px 11px; }
+    .brand { gap: 5px; font-size: 17px; }
+    .brand-mark { width: 22px; height: 22px; border-radius: 5px; }
+    .brand-mark svg { width: 15px; height: 15px; }
+    .nav { gap: 0; margin: 0; }
+    .nav a { padding: 7px; min-height: 38px; font-size: 11px; }
+    .nav .icon, .identity { display: none; }
+  }
+
+  /* Run activity, built from the parts the Overview dashboard already uses. */
+  main { min-width: 0; width: 100%; max-width: 1536px; margin: 0 auto; padding: 24px clamp(18px, 2.4vw, 40px) 32px; }
+  .masthead { display: grid; grid-template-columns: minmax(0,1fr) auto; align-items: center; gap: 3px 14px; margin-bottom: 19px; }
+  h1 { font-size: clamp(24px, 2.1vw, 32px); font-weight: 610; line-height: 1.18; letter-spacing: -.045em; }
+  h2 { font-size: 16px; font-weight: 610; line-height: 1.32; letter-spacing: -.025em; }
+  .interval { color: var(--muted); font-size: 12px; }
+  .range-field { position: relative; grid-column: 2; grid-row: 1 / 3; z-index: 3; }
+  .range, .action, .data-toggle { display: inline-flex; align-items: center; justify-content: center; gap: 7px; padding: 6px 11px; min-height: 32px; border: 1px solid var(--border); border-radius: 6px; background: var(--panel); color: var(--ink); font-size: 12px; font-weight: 550; line-height: 1.35; }
+  .range { min-height: 36px; padding-inline: 11px; gap: 8px; font-size: 13px; }
+  .range > .icon, .data-toggle .icon { color: var(--soft); }
+  .range .chevron, .row-chevron { width: 13px; height: 13px; color: var(--muted); transition: transform .18s ease; }
+  .range:hover, .range[aria-expanded=true], .data-toggle:hover, .action:hover:not(:disabled) { border-color: var(--border-active); background: var(--hover); }
+  .range[aria-expanded=true] .chevron, .run-toggle[aria-expanded=true] .row-chevron { transform: rotate(180deg); }
+  .range-list { position: absolute; right: 0; top: calc(100% + 6px); z-index: 1; width: 222px; max-width: calc(100vw - 24px); padding: 4px; border: 1px solid var(--border); border-radius: 9px; background: var(--panel); box-shadow: 0 9px 24px #2021241f; list-style: none; }
+  .range-list:not([hidden]) { animation: appear .14s ease-out; }
+  @keyframes appear { from { opacity: 0; transform: translateY(-3px); } }
+  .range-list [role=option] { display: flex; align-items: center; justify-content: space-between; gap: 12px; min-height: 52px; padding: 7px 10px; border-radius: 5px; cursor: pointer; }
+  .range-list [data-active] { background: var(--hover); }
+  .range-list strong, .range-list small { display: block; }
+  .range-list strong { color: var(--ink); font-size: 13px; font-weight: 570; }
+  .range-list small { margin-top: 2px; color: var(--muted); font-size: 12px; }
+  .range-list .check { visibility: hidden; }
+  .range-list [aria-selected=true] .check { visibility: visible; }
+
+  .metrics { display: grid; grid-template-columns: repeat(4,minmax(0,1fr)); grid-auto-rows: 1fr; gap: 10px; }
+  .metric, .queue { background: var(--panel); border: 1px solid var(--edge); border-radius: 9px; }
+  .metric { min-width: 0; padding: 15px 16px; }
+  .metric dt { display: flex; align-items: center; gap: 6px; line-height: 1.4; font-size: 13px; font-weight: 510; color: var(--soft); }
+  .metric dt > .icon { width: 15px; height: 15px; margin-left: auto; color: var(--muted); }
+  .metric dd { margin-top: 9px; }
+  .metric dd strong { display: block; font-size: clamp(25px,2.25vw,34px); line-height: 1.08; font-weight: 570; letter-spacing: -.055em; }
+  .metric-note { display: block; margin-top: 5px; color: var(--muted); font-size: 12px; }
+
+  .queue { min-width: 0; margin-top: 14px; }
+  /* 10px above and below the 29px tools gives the same 49px heading row as the dashboard's queue. */
+  .section-heading { display: flex; flex-wrap: wrap; align-items: center; gap: 8px 9px; padding: 10px 19px; }
+  .open-count { display: inline-flex; align-items: center; gap: 3px; padding: 2px 7px; border: 1px solid var(--border); border-radius: 5px; color: var(--soft); font-size: 11px; font-weight: 530; line-height: 1.35; }
+  .list-tools { display: flex; align-items: center; gap: 6px; margin-left: auto; }
+  .data-toggle { min-height: 29px; padding: 4px 8px; font-size: 11px; }
+  .data-toggle[aria-pressed=true] { border-color: var(--border-active); background: var(--hover); }
+  .data-toggle .icon { width: 13px; height: 13px; }
+  /* The dashboard has no text field. This one takes its height, edge and type from the buttons beside it. */
+  .search-field { display: flex; align-items: center; gap: 6px; width: 190px; min-height: 29px; padding: 0 8px; border: 1px solid var(--border); border-radius: 6px; background: var(--panel); color: var(--muted); }
+  .search-field .icon { width: 13px; height: 13px; }
+  .search-field input { appearance: none; flex: 1; min-width: 0; height: 27px; padding: 0; border: 0; outline: 0; background: transparent; color: var(--ink); font: inherit; font-size: 12px; }
+  .search-field input::placeholder { color: var(--muted); }
+  .search-field input::-webkit-search-cancel-button { display: none; }
+  .search-field:hover, .search-field:focus-within { border-color: var(--border-active); }
+  .search-field:focus-within { outline: 2px solid var(--ink); outline-offset: 3px; }
+  .queue-columns, .run-toggle, .run-line { display: grid; grid-template-columns: minmax(170px,1.7fr) minmax(128px,1fr) minmax(64px,.6fr) minmax(104px,.8fr) 15px; align-items: center; gap: 11px; padding-inline: 19px; }
+  .queue-columns { padding-block: 8px; border-block: 1px solid var(--edge); color: var(--muted); font-size: 11px; font-weight: 510; }
+  .run-row + .run-row { border-top: 1px solid var(--edge); }
+  .run-toggle, .run-line { width: 100%; min-height: 46px; color: var(--soft); font-size: 13px; font-weight: 450; }
+  .run-toggle { background: transparent; border: 0; text-align: left; }
+  .run-toggle:hover, .run-toggle:focus-visible { background: var(--inset); }
+  .run-toggle:focus-visible { outline-offset: -3px; }
+  .run { display: flex; align-items: baseline; flex-wrap: wrap; gap: 0 8px; min-width: 0; }
+  .name { color: var(--ink); font-size: 14px; font-weight: 580; letter-spacing: -.012em; }
+  .run-row[data-status=succeeded] .name { color: var(--soft); }
+  .run-id { color: var(--muted); font-size: 12px; }
+  .status-label { display: inline-flex; justify-self: start; align-items: center; gap: 6px; padding: 2px 7px; border-radius: 5px; color: var(--amber); background: var(--amber-tint); font-size: 11px; font-weight: 540; }
+  .status-label::before { content: ""; width: 5px; height: 5px; border-radius: 50%; background: currentColor; }
+  .run-row[data-status=queued] .status-label { color: var(--soft); background: var(--hover); }
+  .run-row[data-status=queued] .status-label::before { box-sizing: border-box; width: 7px; height: 7px; border: 1.35px solid currentColor; background: transparent; }
+  /* A run that finished is not waiting for anyone, so it gets no fill: the amber label is the only one in the column. */
+  .run-row[data-status=succeeded] .status-label { padding-inline: 0; color: var(--muted); background: transparent; font-size: 12px; font-weight: 450; }
+  .run-row[data-status=succeeded] .status-label::before { display: none; }
+  .run-panel { display: grid; grid-template-rows: 0fr; transition: grid-template-rows .22s ease; }
+  .run-panel[data-expanded] { grid-template-rows: 1fr; }
+  .panel-clip { overflow: hidden; min-height: 0; }
+  .case-body { margin: 0 19px 14px; padding: 10px 12px; background: var(--inset); border-radius: 6px; }
+  .detail-description { color: var(--soft); font-size: 13px; }
+  .action-line { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; margin-top: 9px; }
+  .action.primary { color: var(--panel); background: var(--ink); border-color: var(--ink); }
+  .action.primary:hover { background: var(--primary-hover); border-color: var(--primary-hover); }
+  .action .icon { width: 13px; height: 13px; }
+  .receipt { display: inline-flex; gap: 5px; align-items: center; color: var(--green); font-size: 12px; }
+  .receipt .icon { width: 13px; height: 13px; }
+  .list-footer { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 8px; padding: 10px 19px; border-top: 1px solid var(--edge); color: var(--muted); font-size: 12px; }
+  .pager { display: flex; align-items: center; gap: 4px; }
+  .pager .action { min-width: 29px; min-height: 29px; padding: 4px 8px; font-size: 11px; }
+  .pager .action[aria-current] { border-color: var(--border-active); background: var(--hover); }
+  .pager .action:disabled { border-color: var(--edge); color: var(--muted); cursor: default; }
+  .pager span { padding: 0 2px; }
+  .no-runs { padding: 26px 19px; color: var(--soft); font-size: 13px; }
+  .no-runs .action { display: flex; margin-top: 9px; }
+
+  @media (max-width: 1100px) {
+    .metric { padding: 13px; }
+    .section-heading { padding-inline: 14px; }
+    .queue-columns, .run-toggle, .run-line { padding-inline: 14px; }
+    .case-body { margin-inline: 14px; }
+    .list-footer { padding-inline: 14px; }
+  }
+  @media (max-width: 850px) {
+    main { padding: 18px 16px 26px; }
+  }
+  @media (max-width: 630px) {
+    main { padding: 15px 11px 24px; }
+    .masthead { margin-bottom: 12px; gap: 4px; }
+    h1 { font-size: 22px; }
+    .interval { font-size: 11px; }
+    .range { min-height: 38px; padding-inline: 7px; gap: 5px; font-size: 11px; }
+    .range > .icon { width: 13px; height: 13px; }
+    .range > .chevron { width: 11px; }
+    .metrics { grid-template-columns: repeat(2,minmax(0,1fr)); gap: 6px; }
+    .metric { padding: 9px 11px; }
+    .metric dt { font-size: 12px; }
+    .metric dt > .icon { width: 13px; height: 13px; }
+    .metric dd { margin-top: 4px; }
+    .metric dd strong { font-size: 26px; }
+    .metric-note { margin-top: 2px; font-size: 11px; }
+    .metric, .queue { border-radius: 7px; }
+    .queue { margin-top: 9px; }
+    h2 { font-size: 15px; }
+    .section-heading { padding: 10px 12px; border-bottom: 1px solid var(--edge); }
+    .list-tools { width: 100%; margin: 0; }
+    .search-field { flex: 1; width: auto; min-height: 37px; }
+    .data-toggle, .action, .pager .action { min-height: 37px; }
+    .queue-columns { display: none; }
+    .run-toggle, .run-line { grid-template-columns: minmax(0,1fr) auto 12px; grid-template-areas: "run status arrow" "started duration duration"; gap: 4px 9px; padding: 9px 12px; }
+    .run { grid-area: run; }
+    .started { grid-area: started; }
+    .duration { grid-area: duration; justify-self: end; }
+    .started, .duration { color: var(--muted); font-size: 11px; }
+    .status-label { grid-area: status; }
+    .row-chevron { grid-area: arrow; }
+    .case-body { margin: 0 9px 9px; padding: 9px 10px; }
+    .detail-description { font-size: 12px; }
+    .action-line { gap: 5px; margin-top: 8px; }
+    .action { padding-inline: 8px; }
+    .list-footer { padding: 9px 12px; }
+    .pager .page, .pager span { display: none; }
+  }
+  @media (max-width: 375px) {
+    h1 { font-size: 20px; }
+    .range > .icon:first-child { display: none; }
+    .metric dt > .icon { display: none; }
+    .metric-note { font-size: 10px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; transition: none !important; }
+  }
+  @media (forced-colors: active) {
+    :root { --panel: Canvas; --soft: CanvasText; --muted: CanvasText; }
+    .nav a[aria-current], .range-list [data-active], .data-toggle[aria-pressed=true], .pager .action[aria-current] { outline: 1px solid Highlight; outline-offset: -1px; }
+  }
+</style>
+</head>
+<body>
+<svg class="sr-only" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+  <symbol id="i-overview" viewBox="0 0 24 24"><rect x="3.5" y="3.5" width="7" height="7" rx="1.3"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.3"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.3"/><rect x="13.5" y="13.5" width="7" height="7" rx="1.3"/></symbol>
+  <symbol id="i-activity" viewBox="0 0 24 24"><path d="M3 18V5m0 13h18M5.5 14l4.5-4.5 3.5 2.5L20 6"/></symbol>
+  <symbol id="i-incident" viewBox="0 0 24 24"><path d="m10.3 4.7-7 12.6a1.8 1.8 0 0 0 1.6 2.7h14.2a1.8 1.8 0 0 0 1.6-2.7l-7-12.6a1.9 1.9 0 0 0-3.4 0Z"/><path d="M12 9v4.5m0 3h.01"/></symbol>
+  <symbol id="i-success" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="m8 12 2.8 2.8 5.5-5.8"/></symbol>
+  <symbol id="i-fail" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="m9.5 9.5 5 5m0-5-5 5"/></symbol>
+  <symbol id="i-runs" viewBox="0 0 24 24"><path d="m12 3 8.5 5-8.5 5-8.5-5L12 3Zm-8.5 9 8.5 5 8.5-5m-17 4 8.5 5 8.5-5"/></symbol>
+  <symbol id="i-calendar" viewBox="0 0 24 24"><rect x="3.5" y="5.5" width="17" height="15" rx="2"/><path d="M7.5 3.5v4m9-4v4m-13 3h17"/></symbol>
+  <symbol id="i-down" viewBox="0 0 24 24"><path d="m6 9 6 6 6-6"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12 4 4L19 6"/></symbol>
+  <symbol id="i-history" viewBox="0 0 24 24"><path d="M4 9a8 8 0 1 1 0 6M3 4v5h5m4-1v5l3 2"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-search" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5"/><path d="m16 16 4.5 4.5"/></symbol>
+  <symbol id="i-retry" viewBox="0 0 24 24"><path d="M20 9a8 8 0 1 0 0 6M21 4v5h-5"/></symbol>
+  <symbol id="i-close" viewBox="0 0 24 24"><path d="m6 6 12 12M18 6 6 18"/></symbol>
+</svg>
+<aside class="sidebar">
+  <a class="brand" href="../dashboard/#after" target="_top"><span class="brand-mark" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M2 17 10.5 3h5L7 17zm7.5 4L16 10h6.5L16 21z"/></svg></span>Relay</a>
+  <p class="workspace">Operations workspace</p>
+  <nav class="nav" aria-label="Relay pages">
+    <a href="../dashboard/#after" target="_top"><svg class="icon" aria-hidden="true"><use href="#i-overview"/></svg>Overview</a>
+    <a href="#runs" aria-current="page"><svg class="icon" aria-hidden="true"><use href="#i-activity"/></svg>Run activity</a>
+    <a href="../dashboard/#after" target="_top"><svg class="icon" aria-hidden="true"><use href="#i-incident"/></svg>Incidents</a>
+  </nav>
+  <div class="identity"><span class="avatar" aria-hidden="true">JL</span><span>Jordan Lee</span></div>
+</aside>
+<main id="runs">
+  <header class="masthead">
+    <h1>Run activity</h1>
+    <div class="range-field">
+      <button type="button" class="range" id="range" role="combobox" aria-haspopup="listbox" aria-controls="periods" aria-expanded="false" aria-label="Date range, Last 7 days" value="7">
+        <svg class="icon" aria-hidden="true"><use href="#i-calendar"/></svg>
+        <span id="range-label">Last 7 days</span>
+        <svg class="icon chevron" aria-hidden="true"><use href="#i-down"/></svg>
+      </button>
+      <ul class="range-list" role="listbox" aria-label="Date range" id="periods" hidden>
+        <li id="range-7" role="option" data-value="7" aria-selected="true">
+          <span><strong>Last 7 days</strong><small>Nov 24–30, 2026</small></span><svg class="icon check" aria-hidden="true"><use href="#i-check"/></svg>
+        </li>
+        <li id="range-30" role="option" data-value="30" aria-selected="false">
+          <span><strong>Last 30 days</strong><small>Nov 1–30, 2026</small></span><svg class="icon check" aria-hidden="true"><use href="#i-check"/></svg>
+        </li>
+      </ul>
+    </div>
+    <p class="interval" id="interval">Nov 24–30, 2026</p>
+  </header>
+  <dl class="metrics" aria-label="Run summary">
+    <div class="metric"><dt>Total runs<svg class="icon" aria-hidden="true"><use href="#i-runs"/></svg></dt><dd><strong id="total"></strong><span class="metric-note"><span id="daily-average"></span> per day</span></dd></div>
+    <div class="metric"><dt>Success rate<svg class="icon" aria-hidden="true"><use href="#i-success"/></svg></dt><dd><strong id="success"></strong><span class="metric-note"><span id="successful"></span> succeeded</span></dd></div>
+    <div class="metric"><dt>Failed runs<svg class="icon" aria-hidden="true"><use href="#i-fail"/></svg></dt><dd><strong id="failed"></strong><span class="metric-note"><span id="failure-rate"></span> of runs</span></dd></div>
+    <div class="metric"><dt>Average duration<svg class="icon" aria-hidden="true"><use href="#i-clock"/></svg></dt><dd><strong id="average"></strong><span class="metric-note"><span id="longest"></span> longest</span></dd></div>
+  </dl>
+  <section class="queue" aria-labelledby="list-title">
+    <header class="section-heading">
+      <h2 id="list-title">Runs</h2><span class="open-count"><span id="waiting"></span> failed</span>
+      <div class="list-tools">
+        <label class="search-field"><svg class="icon" aria-hidden="true"><use href="#i-search"/></svg><input type="search" id="query" placeholder="Search runs" aria-label="Search runs" autocomplete="off"></label>
+        <button type="button" class="data-toggle" id="failed-only" aria-pressed="false"><svg class="icon" aria-hidden="true"><use href="#i-fail"/></svg>Failed only</button>
+      </div>
+    </header>
+    <div class="queue-columns" aria-hidden="true"><span>Run</span><span>Started</span><span>Duration</span><span>Status</span></div>
+    <div id="run-list"></div>
+    <footer class="list-footer">
+      <span id="summary"></span>
+      <nav class="pager" id="pager" aria-label="Pages"></nav>
+    </footer>
+    <p class="sr-only" id="announcement" role="status"></p>
+  </section>
+</main>
+<template id="failed-run">
+  <article class="run-row">
+    <h3>
+      <button class="run-toggle" type="button" aria-expanded="false">
+        <span class="run"><span class="name"></span><span class="run-id"></span></span>
+        <span class="started"></span>
+        <span class="duration"></span>
+        <span class="status-label"><span class="status-text"></span></span><svg class="icon row-chevron" aria-hidden="true"><use href="#i-down"/></svg>
+      </button>
+    </h3>
+    <div class="run-panel" inert>
+      <div class="panel-clip"><div class="case-body">
+        <p class="detail-description"></p>
+        <div class="action-line">
+          <span class="receipt" hidden><svg class="icon" aria-hidden="true"><use href="#i-check"/></svg>Retry queued</span>
+          <button class="action primary" type="button" data-action="retry"><svg class="icon" aria-hidden="true"><use href="#i-retry"/></svg>Retry</button>
+          <button class="action" type="button" data-action="undo" hidden>Undo retry</button>
+        </div>
+      </div></div>
+    </div>
+  </article>
+</template>
+<template id="finished-run">
+  <div class="run-row" data-status="succeeded">
+    <div class="run-line">
+      <span class="run"><span class="name"></span><span class="run-id"></span></span>
+      <span class="started"></span>
+      <span class="duration"></span>
+      <span class="status-label"><span class="status-text">Succeeded</span></span>
+    </div>
+  </div>
+</template>
+<script>
+  // Workflow runs for Nov 1–30, 2026, read at 09:45 UTC on Nov 30. Daily counts and failures match the Overview dashboard.
+  const dailyRuns = [30, 32, 27, 34, 37, 33, 31, 29, 38, 35, 32, 36, 42, 37, 33, 40, 35, 43, 38, 36, 41, 39, 39, 28, 34, 31, 40, 38, 34, 43];
+  const workflows = [
+    ["Payments sync", 18], ["Search indexing", 52], ["Invoice export", 96], ["CRM import", 71],
+    ["Webhook relay", 9], ["Usage rollup", 138], ["Nightly backup", 244],
+  ];
+  const causes = {
+    "Payments sync": "Timed out after 30 seconds waiting for the payment provider.",
+    "Search indexing": "Stopped before new records could be added to the search index.",
+    "Invoice export": "The export passed the five-minute limit and was cancelled.",
+    "CRM import": "Twelve rows failed validation, so nothing was imported.",
+    "Webhook relay": "The destination answered 503 on all three attempts.",
+    "Usage rollup": "A worker restarted while the rollup was still running.",
+    "Nightly backup": "The storage bucket refused the upload.",
+  };
+  const runs = (() => {
+    let seed = 20261130;
+    const random = () => (seed = (seed * 1664525 + 1013904223) >>> 0) / 4294967296;
+    const fail = (run, workflow, minute, seconds) => Object.assign(run, { workflow, minute, seconds, status: "failed" });
+    const days = dailyRuns.map((count, index) => Array.from({ length: count }, () => {
+      const [workflow, typical] = workflows[Math.floor(random() * workflows.length)];
+      return { day: index + 1, minute: Math.floor(random() * (index === 29 ? 585 : 1440)), workflow, seconds: Math.max(3, Math.round(typical * (.7 + random() * .7))), status: "succeeded" };
+    }));
+    // The two incidents on the dashboard: five payment timeouts on Nov 30, three indexing stops on Nov 29.
+    [537, 546, 555, 567, 581].forEach((minute, index) => fail(days[29][index], "Payments sync", minute, 30));
+    [991, 1008, 1035].forEach((minute, index) => fail(days[28][index], "Search indexing", minute, 11 + index * 3));
+    // Thirty-four older failures in other workflows bring the 30-day total to 42.
+    let older = 0;
+    for (const [position, run] of days.slice(0, 23).flat().entries()) {
+      if (older < 34 && position % 15 === 7 && !/^(Payments|Search)/.test(run.workflow)) older += Number(Boolean(fail(run, run.workflow, run.minute, run.seconds)));
+    }
+    let id = 48112;
+    return days.flatMap(day => day.sort((a, b) => a.minute - b.minute)).map(run => ({ ...run, id: ++id })).reverse();
+  })();
+  const pad = number => String(number).padStart(2, "0");
+  const startedAt = run => `Nov ${run.day}, ${pad(Math.floor(run.minute / 60))}:${pad(run.minute % 60)} UTC`;
+  const lasted = seconds => seconds < 60 ? `${seconds}s` : `${Math.floor(seconds / 60)}m ${pad(seconds % 60)}s`;
+  const periods = { 7: ["Last 7 days", "Nov 24–30, 2026"], 30: ["Last 30 days", "Nov 1–30, 2026"] };
+  const inPeriod = days => runs.filter(run => run.day > 30 - days);
+
+  const view = { failedOnly: false, query: "", page: 1, open: null };
+  const perPage = 12;
+  const statusNames = { failed: "Failed", queued: "Queued" };
+  const numberFormat = new Intl.NumberFormat("en-US");
+  const get = (id) => document.getElementById(id);
+  const range = get("range");
+  const menu = get("periods");
+  const options = [...menu.children];
+  const failedOnly = get("failed-only");
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)");
+  const waiting = (run) => run.status === "failed" && !run.retried;
+  let records = [];
+  let activeOption = 0;
+  let advanceTimer;
+
+  function matching() {
+    const query = view.query.trim().toLowerCase().replace(/^#/, "");
+    return inPeriod(Number(range.value)).filter((run) =>
+      (!view.failedOnly || run.status === "failed") &&
+      (!query || run.workflow.toLowerCase().includes(query) || String(run.id).includes(query))
+    );
+  }
+
+  function countWaiting() {
+    const count = inPeriod(Number(range.value)).filter(waiting).length;
+    get("waiting").textContent = count;
+    return count;
+  }
+
+  function renderRange(announce = false) {
+    const days = Number(range.value);
+    const all = inPeriod(days);
+    const failures = all.filter((run) => run.status === "failed").length;
+    const successful = all.length - failures;
+    const [rangeLabel, interval] = periods[days];
+    get("range-label").textContent = rangeLabel;
+    range.setAttribute("aria-label", "Date range, " + rangeLabel);
+    options.forEach((option) => option.setAttribute("aria-selected", option.dataset.value === range.value));
+    get("interval").textContent = interval;
+    get("total").textContent = numberFormat.format(all.length);
+    get("daily-average").textContent = (all.length / days).toFixed(1);
+    get("success").textContent = (successful / all.length * 100).toFixed(1) + "%";
+    get("successful").textContent = numberFormat.format(successful);
+    get("failed").textContent = failures;
+    get("failure-rate").textContent = (100 * failures / all.length).toFixed(1) + "%";
+    get("average").textContent = lasted(Math.round(all.reduce((sum, run) => sum + run.seconds, 0) / all.length));
+    get("longest").textContent = lasted(Math.max(...all.map((run) => run.seconds)));
+    countWaiting();
+    if (announce) get("announcement").textContent = interval + ". " + numberFormat.format(all.length) + " total runs, " + failures + " failed.";
+  }
+
+  function showRun(selected) {
+    clearTimeout(advanceTimer);
+    view.open = selected ? selected.run.id : null;
+    for (const record of records) {
+      const open = record === selected;
+      record.toggle.setAttribute("aria-expanded", open);
+      record.panel.toggleAttribute("data-expanded", open);
+      record.panel.inert = !open;
+    }
+  }
+
+  function renderStatus(record) {
+    const status = record.run.retried ? "queued" : "failed";
+    record.row.dataset.status = status;
+    record.row.querySelector(".status-text").textContent = statusNames[status];
+    record.receipt.hidden = status !== "queued";
+    record.retry.hidden = status !== "failed";
+    record.undo.hidden = status !== "queued";
+  }
+
+  function updateRun(record, action) {
+    if ((action === "undo") !== Boolean(record.run.retried)) return;
+    clearTimeout(advanceTimer);
+    record.run.retried = action === "retry";
+    renderStatus(record);
+    const remaining = countWaiting();
+    get("announcement").textContent = record.run.workflow + " #" + record.run.id + (action === "undo" ? " retry undone. " : " queued to run again. ") +
+      remaining + (remaining === 1 ? " failed run left." : " failed runs left.");
+    (action === "retry" ? record.undo : record.retry).focus({ preventScroll: true });
+    if (action === "undo") return;
+    // Like the incident queue: once this one is decided, open the next one that is still waiting.
+    advanceTimer = setTimeout(() => {
+      const next = records.find((candidate) => waiting(candidate.run));
+      const transferFocus = document.activeElement === record.undo;
+      if (!next || (record.panel.contains(document.activeElement) && !transferFocus)) return;
+      showRun(next);
+      if (transferFocus) next.toggle.focus({ preventScroll: true });
+    }, reducedMotion.matches ? 0 : 1100);
+  }
+
+  function fill(row, run) {
+    row.dataset.run = run.id;
+    row.querySelector(".name").textContent = run.workflow;
+    row.querySelector(".run-id").textContent = "#" + run.id;
+    row.querySelector(".started").textContent = startedAt(run);
+    row.querySelector(".duration").textContent = lasted(run.seconds);
+    return row;
+  }
+
+  function addFailedRun(run) {
+    const row = fill(get("failed-run").content.firstElementChild.cloneNode(true), run);
+    const record = {
+      run, row, toggle: row.querySelector(".run-toggle"), panel: row.querySelector(".run-panel"), receipt: row.querySelector(".receipt"),
+      retry: row.querySelector('[data-action="retry"]'), undo: row.querySelector('[data-action="undo"]')
+    };
+    row.querySelector(".detail-description").textContent = causes[run.workflow];
+    record.panel.id = "details-" + run.id;
+    record.toggle.setAttribute("aria-controls", record.panel.id);
+    record.toggle.addEventListener("click", () => showRun(record.panel.inert ? record : null));
+    record.retry.setAttribute("aria-label", "Retry " + run.workflow + " #" + run.id);
+    record.undo.setAttribute("aria-label", "Undo retry for " + run.workflow + " #" + run.id);
+    record.retry.addEventListener("click", () => updateRun(record, "retry"));
+    record.undo.addEventListener("click", () => updateRun(record, "undo"));
+    renderStatus(record);
+    records.push(record);
+    return row;
+  }
+
+  function renderPager(pages) {
+    const numbers = [...new Set([1, 2, 3, view.page - 1, view.page, view.page + 1, pages])]
+      .filter((page) => page >= 1 && page <= pages).sort((a, b) => a - b);
+    const pageButton = (label, page, disabled) => {
+      const button = Object.assign(document.createElement("button"), { type: "button", className: "action", textContent: label, disabled });
+      button.addEventListener("click", () => { view.page = page; view.open = null; renderRuns(); });
+      return button;
+    };
+    const pager = [pageButton("Previous", view.page - 1, view.page === 1)];
+    numbers.forEach((page, index) => {
+      if (index && page - numbers[index - 1] > 1) pager.push(Object.assign(document.createElement("span"), { textContent: "…" }));
+      const button = pageButton(page, page, false);
+      button.classList.add("page");
+      button.setAttribute("aria-label", "Page " + page);
+      if (page === view.page) button.setAttribute("aria-current", "page");
+      pager.push(button);
+    });
+    pager.push(pageButton("Next", view.page + 1, view.page === pages));
+    get("pager").replaceChildren(...pager);
+  }
+
+  function renderRuns() {
+    clearTimeout(advanceTimer);
+    const list = matching();
+    const pages = Math.max(1, Math.ceil(list.length / perPage));
+    view.page = Math.min(view.page, pages);
+    const first = (view.page - 1) * perPage;
+    const shown = list.slice(first, first + perPage);
+    records = [];
+    get("run-list").replaceChildren(...shown.map((run) =>
+      run.status === "failed" ? addFailedRun(run) : fill(get("finished-run").content.firstElementChild.cloneNode(true), run)
+    ));
+    if (!shown.length) {
+      const query = view.query.trim();
+      const empty = Object.assign(document.createElement("div"), { className: "no-runs", textContent: query ? "No runs match “" + query + "”." : "No failed runs in this period." });
+      if (query) {
+        const clear = Object.assign(document.createElement("button"), { type: "button", className: "action", textContent: "Clear search" });
+        clear.addEventListener("click", () => { get("query").value = view.query = ""; renderRuns(); get("query").focus(); });
+        empty.append(clear);
+      }
+      get("run-list").append(empty);
+    }
+    get("summary").textContent = shown.length ? (first + 1) + "–" + (first + shown.length) + " of " + numberFormat.format(list.length) : "0 runs";
+    renderPager(pages);
+    // Like the incident queue: arrive with the first run that is waiting for a decision already open.
+    showRun(records.find((record) => record.run.id === view.open) ?? records.find((record) => waiting(record.run)) ?? null);
+  }
+
+  function highlightOption(index) {
+    activeOption = index;
+    options.forEach((option, i) => option.toggleAttribute("data-active", i === index));
+    range.setAttribute("aria-activedescendant", options[index].id);
+  }
+
+  function showPeriods() {
+    menu.hidden = false;
+    range.setAttribute("aria-expanded", "true");
+    highlightOption(options.findIndex((option) => option.dataset.value === range.value));
+  }
+
+  function hidePeriods() {
+    menu.hidden = true;
+    range.setAttribute("aria-expanded", "false");
+    range.removeAttribute("aria-activedescendant");
+  }
+
+  function choosePeriod(index) {
+    range.value = options[index].dataset.value;
+    hidePeriods();
+    range.focus({ preventScroll: true });
+    view.page = 1;
+    view.open = null;
+    renderRange(true);
+    renderRuns();
+  }
+
+  range.addEventListener("click", () => menu.hidden ? showPeriods() : hidePeriods());
+  options.forEach((option, index) => {
+    option.addEventListener("pointermove", () => highlightOption(index));
+    option.addEventListener("click", () => choosePeriod(index));
+  });
+  document.addEventListener("pointerdown", (event) => {
+    if (!menu.hidden && !range.parentElement.contains(event.target)) hidePeriods();
+  });
+  document.addEventListener("focusin", (event) => {
+    if (!menu.hidden && !range.parentElement.contains(event.target)) hidePeriods();
+  });
+  // Keep the combobox focused when a pointer selects one of its descendants.
+  menu.addEventListener("mousedown", (event) => event.preventDefault());
+  let searchText = "";
+  let lastTypedAt = 0;
+  range.addEventListener("keydown", (event) => {
+    const key = event.key;
+    if (event.ctrlKey || event.metaKey || event.altKey) return;
+    if (key === "Tab" || key === "Escape") {
+      if (!menu.hidden && key === "Escape") event.preventDefault();
+      hidePeriods();
+      searchText = "";
+      return;
+    }
+    const now = Date.now();
+    if (now - lastTypedAt > 700) searchText = "";
+    if (/^[a-z0-9]$/i.test(key) || (key === " " && searchText === "last")) {
+      event.preventDefault();
+      const term = key.toLowerCase();
+      const match = (prefix) => options.findIndex((option) =>
+        option.querySelector("strong").textContent.toLowerCase().startsWith(prefix) ||
+        option.dataset.value.startsWith(prefix)
+      );
+      const phrase = searchText + term;
+      const fullMatch = match(phrase);
+      searchText = fullMatch >= 0 ? phrase : term;
+      lastTypedAt = now;
+      const index = fullMatch >= 0 ? fullMatch : match(term);
+      if (index >= 0) {
+        if (menu.hidden) choosePeriod(index);
+        else highlightOption(index);
+      }
+      return;
+    }
+    if (!["Enter", " ", "ArrowDown", "ArrowUp", "Home", "End"].includes(key)) return;
+    event.preventDefault();
+    searchText = "";
+    if (menu.hidden) {
+      showPeriods();
+      if (key === "Home" || key === "End") highlightOption(key === "Home" ? 0 : options.length - 1);
+      return;
+    }
+    if (key === "Enter" || key === " ") choosePeriod(activeOption);
+    else if (key === "Home" || key === "End") highlightOption(key === "Home" ? 0 : options.length - 1);
+    else highlightOption((activeOption + (key === "ArrowUp" ? -1 : 1) + options.length) % options.length);
+  });
+
+  function setFailedOnly(pressed) {
+    view.failedOnly = pressed;
+    view.page = 1;
+    view.open = null;
+    failedOnly.setAttribute("aria-pressed", pressed);
+    renderRuns();
+  }
+
+  failedOnly.addEventListener("click", () => setFailedOnly(!view.failedOnly));
+  get("query").addEventListener("input", (event) => { view.query = event.target.value; view.page = 1; view.open = null; renderRuns(); });
+
+  // Let a link choose the starting view: ?status=failed, ?period=30.
+  const asked = new URLSearchParams(location.search);
+  if (asked.get("period") === "30") range.value = "30";
+  renderRange();
+  setFailedOnly(asked.get("status") === "failed");
+</script>
+</body>
+</html>

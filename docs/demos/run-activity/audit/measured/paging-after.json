@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "groups": [
+    "type",
+    "color",
+    "shape",
+    "space"
+  ],
+  "tolerance": 0.5,
+  "compared": [
+    "pageButton"
+  ],
+  "reference": {
+    "file": "dashboard-default.json",
+    "url": "file:///private/tmp/relay/dashboard.html",
+    "viewport": [
+      1440,
+      900
+    ]
+  },
+  "host": {
+    "file": "runs-default-after.json",
+    "url": "file:///private/tmp/relay/runs.html",
+    "viewport": [
+      1440,
+      900
+    ]
+  },
+  "differences": []
+}

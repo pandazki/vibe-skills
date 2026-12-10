@@ -1,6 +1,6 @@
 # Bruh! Take notes.
 
-Refine your UI with Codex or Claude Code. Bring a design reference, or ask your agent to find one.
+Refine your UI with Codex or Claude Code. Bring a design reference, ask your agent to find one, or start from a page you already approved.
 
 ```sh
 npx skills add pandazki/vibe-skills -a codex claude-code -y
@@ -34,7 +34,20 @@ The dashboard studies [affectUI Agent / Model Usage](https://www.affectui.com/sc
 
 **[Drag to compare Dashboard →](https://pandazki.im/vibe-skills/demos/dashboard/)** · [Open the design notes](https://pandazki.im/vibe-skills/demos/dashboard/?review=1)
 
-[Explore both examples](https://pandazki.im/vibe-skills/) · [Watch the design review](https://pandazki.im/vibe-skills/showcase/design-review.mp4?v=review9)
+## Run Activity · start with a page you approved
+
+> Bruh, take notes. Run activity still looks like the old Relay. Let me retry right there.
+
+<a href="https://pandazki.im/vibe-skills/demos/run-activity/"><picture>
+  <source media="(max-width: 960px)" srcset="docs/showcase/runs-stack.webp">
+  <img src="docs/showcase/runs-wide.webp" alt="The same week of runs on two pages. The original has tinted cards, with a pill and a View button on every row. The revised page uses the dashboard’s frame and cards, and opens the newest failed run in its row with a Retry button.">
+</picture></a>
+
+Nobody supplied a reference this time, so the skill looked inside the project first. The dashboard above was already approved, and it became the target. Run activity now opens on the same frame as Overview. The newest failed run shows its reason and Retry in the row; retry it, and the receipt and Undo stay there. Read part by part against the dashboard, the page differed in 74 places before and 1 after.
+
+**[Drag to compare Run Activity →](https://pandazki.im/vibe-skills/demos/run-activity/)** · [Open the design notes](https://pandazki.im/vibe-skills/demos/run-activity/?review=1) · [Read the audit the skill handed back](https://pandazki.im/vibe-skills/demos/run-activity/audit/) (in Chinese)
+
+[Explore all three examples](https://pandazki.im/vibe-skills/) · [Watch the design review](https://pandazki.im/vibe-skills/showcase/design-review.mp4?v=review9)
 
 ## Try it on your own app
 

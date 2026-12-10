@@ -1,0 +1,14 @@
+{
+  "provider": "general",
+  "catalog": "project://relay",
+  "hostQuery": "Run activity",
+  "jobQuery": "retry a failed run",
+  "results": [
+    {
+      "source": "project://dashboard.html",
+      "name": "dashboard.html",
+      "kind": "命中"
+    }
+  ],
+  "capture": "discovery/project.txt"
+}
