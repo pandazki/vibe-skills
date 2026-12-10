@@ -7,7 +7,7 @@
   <meta name="description" content="Try three before-and-after UI examples from Bruh! Take notes, a skill for Codex and Claude Code.">
   <title>Bruh! Take notes. · UI refinements</title>
   <link rel="preload" href="showcase/type/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="showcase/gallery.css?v=runs1">
+  <link rel="stylesheet" href="showcase/gallery.css?v=learn1">
   <script defer src="showcase/gallery.js?v=layout1"></script>
 </head>
 <body>
@@ -25,7 +25,7 @@
   </svg>
   <header class="masthead">
     <a class="brand" href="./"><svg class="brand-mark" aria-hidden="true"><use href="#notebook"/></svg>Bruh! Take notes.</a>
-    <nav aria-label="Site"><a class="repository" href="https://github.com/pandazki/vibe-skills">GitHub <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a><a class="install-link" href="#install">Install skill <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a></nav>
+    <nav aria-label="Site"><a class="repository" href="https://github.com/pandazki/vibe-skills">GitHub <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a><a class="learn-link" href="learn/" hreflang="zh-Hans" title="A hands-on lesson, in Chinese">Learn</a><a class="install-link" href="#install">Install skill <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a></nav>
   </header>
   <main>
     <header class="intro">
@@ -111,7 +111,8 @@
       </div>
     </section>
     <section class="installation" id="install" aria-labelledby="install-title">
-      <div><h2 id="install-title">Try it in your project.</h2><p>Start with one interaction or ask for a full UI audit.</p></div>
+      <div><h2 id="install-title">Try it in your project.</h2><p>Start with one interaction or ask for a full UI audit.</p>
+        <a class="lesson" href="learn/" hreflang="zh-Hans"><span>New to it? Walk through one loop yourself <span lang="zh-Hans">（中文）</span></span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></div>
       <div class="command">
         <code id="install-command">npx skills add pandazki/vibe-skills -a codex claude-code -y</code>
         <button type="button" aria-label="Copy install command" title="Copy install command" hidden><svg class="icon" aria-hidden="true"><use href="#copy"/></svg></button>

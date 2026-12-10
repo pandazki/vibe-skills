@@ -53,6 +53,8 @@ Nobody supplied a reference this time, so the skill looked inside the project fi
 
 Use the [general skill](bruh-take-notes/skills/bruh-take-notes/SKILL.md) with a link, screenshot, recording, or just a task. Ask for one interaction or a full UI audit. Your current style is the default.
 
+New to the method? [Walk through one loop yourself](https://pandazki.im/vibe-skills/learn/) on the Run Activity pages. The lesson is in Chinese; its source is in [tools/lesson](tools/lesson/).
+
 Choose a focused edition when you want to study a particular collection. If you install skills individually, include the general skill for its shared audit tools.
 
 | Skill | Where to look |

@@ -146,12 +146,17 @@ figure p { max-width: 40ch; margin-top: 12px; }
 .installation { display: flex; align-items: center; justify-content: space-between; gap: 24px; padding: clamp(35px, 3.5vw, 60px) 1% clamp(45px, 4vw, 70px); }
 .installation h2 { font-size: clamp(37px,3.1vw,50px); line-height: 1.08; letter-spacing: -.025em; }
 .installation p { margin-top: 6px; color: #bcbcb6; font-size: 14px; }
+.lesson { display: inline-flex; align-items: center; gap: 5px; min-height: 36px; margin-top: 4px; color: #e2e1dc; font-size: 14px; }
+.lesson > span { text-decoration: underline; text-decoration-color: #818379; text-underline-offset: 4px; }
+.lesson .icon { width: 14px; }
 .command { position: relative; display: flex; align-items: center; gap: 20px; padding: 10px 10px 10px 20px; border: 1px solid #454544; border-radius: 6px; }
 .command code { min-width: 0; font: 400 clamp(11px,.85vw,14px)/1.55 ui-monospace, SFMono-Regular, Consolas, monospace; }
 .command button { display: grid; place-content: center; margin-left: auto; flex: none; min-width: 36px; min-height: 36px; padding: 8px; color: #ebebe7; border: 0; background: #343433; border-radius: 3px; cursor: pointer; }
 .command button[data-copied] { background: #464645; }
 @media (hover: hover) {
-  .repository:hover, .source:hover, .try-demo:hover, .case-links a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .repository:hover, .learn-link:hover, .source:hover, .try-demo:hover, .case-links a:hover { text-decoration: underline; text-underline-offset: 4px; }
+  .lesson:hover { color: white; }
+  .lesson:hover > span { text-decoration-color: currentColor; }
   .masthead .install-link:hover { background: #d3d2cc; }
   .case-switch a:not([aria-selected="true"]):hover { color: white; background: #323232; }
   .command button:hover { background: #464644; }
@@ -185,6 +190,8 @@ figure p { max-width: 40ch; margin-top: 12px; }
   .brand-mark { width: 26px; height: 26px; }
   .masthead nav { gap: 14px; font-size: 12px; }
   .masthead .install-link { min-height: 34px; padding: 6px 10px; }
+  /* The masthead has room for two links on a phone; the lesson is also linked beside the install command. */
+  .masthead .learn-link { display: none; }
   .intro { display: block; padding: 29px 2px 23px; }
   h1 { font-size: clamp(53px,13.6vw,72px); line-height: .94; }
   .intro > p { max-width: 43ch; width: auto; margin-top: 13px; padding: 0; font-size: 15px; line-height: 1.45; }
