@@ -1,0 +1,92 @@
+{
+  "schema": 1,
+  "groups": [
+    "type",
+    "color",
+    "shape",
+    "space",
+    "layout"
+  ],
+  "tolerance": 0.5,
+  "compared": [
+    "status"
+  ],
+  "reference": {
+    "file": "dashboard-attention.json",
+    "url": "file:///private/tmp/relay/dashboard.html",
+    "viewport": [
+      1440,
+      900
+    ]
+  },
+  "host": {
+    "file": "runs-attention-before.json",
+    "url": "file:///private/tmp/relay/runs.html",
+    "viewport": [
+      1440,
+      900
+    ]
+  },
+  "differences": [
+    {
+      "part": "status",
+      "property": "fontWeight",
+      "reference": "540",
+      "host": "650"
+    },
+    {
+      "part": "status",
+      "property": "color",
+      "reference": "rgb(133, 79, 15)",
+      "host": "rgb(147, 55, 83)"
+    },
+    {
+      "part": "status",
+      "property": "background",
+      "reference": "rgb(253, 243, 228)",
+      "host": "rgb(255, 228, 236)"
+    },
+    {
+      "part": "status",
+      "property": "radius",
+      "reference": "5px",
+      "host": "999px"
+    },
+    {
+      "part": "status",
+      "property": "paddingTop",
+      "reference": "2px",
+      "host": "3px"
+    },
+    {
+      "part": "status",
+      "property": "paddingRight",
+      "reference": "7px",
+      "host": "8px"
+    },
+    {
+      "part": "status",
+      "property": "paddingBottom",
+      "reference": "2px",
+      "host": "3px"
+    },
+    {
+      "part": "status",
+      "property": "paddingLeft",
+      "reference": "7px",
+      "host": "8px"
+    },
+    {
+      "part": "status",
+      "property": "rowGap",
+      "reference": "6px",
+      "host": "normal"
+    },
+    {
+      "part": "status",
+      "property": "columnGap",
+      "reference": "6px",
+      "host": "normal"
+    }
+  ]
+}

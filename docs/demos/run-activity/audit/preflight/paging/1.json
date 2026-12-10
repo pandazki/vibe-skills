@@ -1,0 +1,210 @@
+{
+  "schema": 1,
+  "entry": "paging",
+  "revision": 1,
+  "case": {
+    "id": "runs",
+    "surface": "Run activity 页",
+    "state": "默认、日期范围展开、失败运行展开、重试之后",
+    "controlContexts": [
+      [
+        "WebKit 1440 × 900",
+        "打开 Run activity，展开日期范围，在搜索框里输入"
+      ]
+    ],
+    "continuity": [
+      {
+        "id": "relay-pages",
+        "host": "WebKit 1440 × 900",
+        "cases": [
+          "runs"
+        ],
+        "states": {
+          "overview": "侧栏点 Overview，停在仪表盘的默认状态",
+          "runs": "侧栏点 Run activity，停在默认状态"
+        },
+        "independent": "两页之间是整页跳转，没有页内切换动画；所以只比两页静止时的共用基准。",
+        "anchors": {
+          "titleTop": "页面标题上沿到视口顶部",
+          "titleLeft": "页面标题左沿到视口左侧",
+          "rangeTop": "日期范围按钮上沿到视口顶部",
+          "rangeRight": "日期范围按钮右沿到视口右侧",
+          "railWidth": "侧栏宽度"
+        },
+        "variation": "标题文字、数字卡下面的主体内容各页不同；标题块、日期范围和侧栏的位置两页应当相同。"
+      }
+    ],
+    "referenceFit": {
+      "intake": {
+        "version": 1,
+        "scope": "interaction",
+        "target": "Run activity 页",
+        "scale": "screen",
+        "provider": "general",
+        "supplied": [],
+        "continuityProtocol": 2
+      },
+      "studies": [
+        {
+          "study": {
+            "id": "runs-web",
+            "host": "WebKit 1440 × 900",
+            "surface": "Run activity 页",
+            "search": "discovery/project.json",
+            "moreSearches": [
+              "discovery/project-dashboard.json"
+            ],
+            "before": "media/runs-before.webp",
+            "translation": "Run activity 沿用 Overview 的页面骨架：同一个外壳，标题和日期范围在同一位置，四张数字卡，下面一张列表。失败的运行像事故队列里的事故那样，在行内读原因、重试和撤销。",
+            "candidates": [
+              {
+                "source": "project://dashboard.html",
+                "use": "first-party",
+                "note": "overview-page",
+                "why": "这一页是官网 Dashboard 案例的成品（docs/demos/dashboard/after.html，PR #14 合并发布）；用户在 2026-12-09 的会话里把官网现有的例子指为标准。它和 Run activity 在同一个侧栏里，是同一个产品的相邻页面。"
+              }
+            ],
+            "questions": [
+              {
+                "id": "failed",
+                "question": "这一周有几次运行失败？",
+                "before": "首屏第三张数字卡 Failed runs 写着 8。",
+                "actions": 0,
+                "note": "overview-page",
+                "region": "Failed runs",
+                "prediction": "打开 Run activity，首屏第三张卡仍写 Failed runs 8，下面多一行 3.2% of runs。"
+              },
+              {
+                "id": "latest",
+                "question": "最近一次失败的是哪个工作流，什么时候？",
+                "before": "列表第一行：Payments sync #49177，Nov 30, 09:41 UTC，粉色的 Failed。",
+                "actions": 0,
+                "note": "overview-page",
+                "region": "Incident queue",
+                "prediction": "列表第一行仍是 Payments sync #49177 和 Nov 30, 09:41 UTC，状态是琥珀色的 Failed。"
+              },
+              {
+                "id": "cause",
+                "question": "它为什么失败？",
+                "before": "要点这一行的 View，在弹窗的粉色 Error 框里读到 Timed out after 30 seconds waiting for the payment provider.",
+                "actions": 1,
+                "note": "overview-page",
+                "region": "Incident queue",
+                "prediction": "不用点击，第一行下面就写着 Timed out after 30 seconds waiting for the payment provider."
+              }
+            ]
+          },
+          "notes": [
+            {
+              "record": {
+                "id": "overview-page",
+                "sourceId": "approved-overview",
+                "source": "project://dashboard.html",
+                "locator": "dashboard.html，默认状态，1440 × 900",
+                "observation": "标题下面一行是所选区间的起止日期，日期范围按钮在标题右侧；四张数字卡是白底细边，数字下面各给一个对照数；需要人处理的事故排成队列，放在页面下半部。全页只有墨色、灰和少量状态色，没有品牌色块。",
+                "media": [
+                  "media/dashboard.webp"
+                ],
+                "regions": [
+                  {
+                    "label": "Failed runs",
+                    "position": "标题下方第三张数字卡"
+                  },
+                  {
+                    "label": "Incident queue",
+                    "position": "页面下半部的事故队列，第一条已展开"
+                  },
+                  {
+                    "label": "Last 7 days",
+                    "position": "标题右侧的日期范围按钮"
+                  }
+                ],
+                "screenText": "dashboard.txt"
+              },
+              "files": [
+                {
+                  "path": "media/dashboard.webp",
+                  "sha256": "d90812eb5d5789f6278125c806b1b1174b06c40cb3c9ad0fd3a96ca4c1d6a189"
+                }
+              ]
+            }
+          ],
+          "files": [
+            {
+              "path": "discovery/project.json",
+              "sha256": "d6d9ba36caa762d9fa737be0f8a5b92f832bb46136dea0dbc955b08faa40f085"
+            },
+            {
+              "path": "discovery/project.txt",
+              "sha256": "b3f7f59830b507aec01e2bafa279a2038e206117ee9f4332954c6284723fbb82"
+            },
+            {
+              "path": "discovery/project-dashboard.json",
+              "sha256": "9b5f89fd0ce7bffaa18cb762afeb900dced0dc24fbc28902316c70affd4bce12"
+            },
+            {
+              "path": "discovery/project-dashboard.txt",
+              "sha256": "cfb3b34f76e3760fc3928179252c1c4197d3a20a3e7b97fd345a0a714b750fef"
+            },
+            {
+              "path": "dashboard.txt",
+              "sha256": "ecc4a1a0945ffae8b7fc6dd03e8a82aa59dee024ab271d2a23c016a7db290ab4"
+            },
+            {
+              "path": "media/runs-before.webp",
+              "sha256": "fe91b93ab29a85514a36cc1b0ae749808e62534173d692b822b2038759d2e614"
+            }
+          ],
+          "query": [
+            "run activity",
+            "retry a failed run"
+          ]
+        }
+      ]
+    }
+  },
+  "decision": {
+    "id": "overview-small-controls",
+    "mode": "adapt",
+    "translation": "翻页的结构不动：Previous、页码、Next 和范围说明都保留。按钮换成 Overview 的小按钮，当前页用按下时的灰底代替紫色填充，范围说明缩成 1–12 of 248。",
+    "prediction": "滚到底部，左边写 1–12 of 248，右边是 Previous 1 2 3 … 21 Next；点 2 以后左边变成 13–24 of 248，页码 2 是灰底。探针在 pageButton 上不再报差异。"
+  },
+  "note": {
+    "record": {
+      "id": "overview-small-controls",
+      "sourceId": "approved-overview",
+      "source": "project://dashboard.html",
+      "locator": "dashboard.html 第 105 行，.data-toggle；第 127 行，.open-count",
+      "observation": "面板右上角的小按钮高 29px、11px 字、圆角 6px，按下时是灰底。区块标题旁有一枚细边计数，写着还有几条在等（2 open）。",
+      "media": [
+        "media/dashboard-top.webp"
+      ],
+      "excerpt": ".data-toggle { min-height: 29px; padding: 4px 8px; font-size: 11px; }",
+      "sourceFile": "sources/dashboard.html"
+    },
+    "files": [
+      {
+        "path": "media/dashboard-top.webp",
+        "sha256": "1267d6e1f7e285a0aa337a3f35d64f4d0558f5a50bb5a3662bb4ff2d46bfe781"
+      },
+      {
+        "path": "sources/dashboard.html",
+        "sha256": "6a9425859084dd8172c9992433ef2cf31c0b02aee826bf3796cb53f4c7225371"
+      }
+    ]
+  },
+  "referencePolicy": {
+    "mode": "fallback",
+    "sourceId": "approved-overview",
+    "source": "project://dashboard.html"
+  },
+  "beforeAlignment": "滚到列表底部。翻页是 Previous、页码、Next，当前页用紫色填充，左边写 Showing 1 to 12 of 248 results。Overview 没有翻页，能借的只有小按钮的样式：11px 字、圆角 6px、细边。",
+  "baseline": {
+    "path": "media/runs-footer-before.webp",
+    "sha256": "1b9f979169d2c6a528d81c170431d231d2bc5f7573132f4c9d81850cbc2b57cf"
+  },
+  "temporal": false,
+  "beforeVideo": null,
+  "videoBeforeException": null,
+  "captureOrigin": "real-host"
+}

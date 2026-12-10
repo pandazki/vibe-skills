@@ -6,13 +6,15 @@ from collections import Counter, defaultdict
 from html import escape
 from pathlib import Path
 
+from ledger_loop import BLOCKED, DONE, entry_stage
+
 
 KINDS = {"stories": "用户故事", "specs": "产品规范", "tests": "测试", "api": "API 与事件",
          "ui": "界面入口", "other": "其他"}
 REQUIRED_KINDS = (("stories", "specs"), ("tests",), ("api",), ("ui",))
 SOURCE_STATES = {"pending": "待枚举", "in-progress": "枚举中", "blocked": "受阻",
                  "complete": "已枚举", "inapplicable": "不适用"}
-PHASES = ("登记来源", "枚举", "映射", "规划", "检查", "实作", "复核", "故事", "受阻")
+PHASES = ("定", "登记来源", "枚举", "映射", "规划", "检查", "实作", "复核", "故事", "受阻")
 ORIGIN_PREVIEW = 3
 ISSUE_PREVIEW = 12
 
@@ -276,6 +278,9 @@ def next_work(data, limit, *, root=None, errors=()):
     if type(limit) is not int or limit < 1:
         raise ValueError("limit 需要正整数")
     work = Work(limit)
+    policy = data.get("referencePolicy")
+    if isinstance(policy, dict) and policy.get("mode") == "undecided":
+        work.add("定", "对齐对象还没定。用户给了参考就登记它；没给，先在项目里找（project_standard.py）。")
     if data.get("scope") == "product" or "coverageSources" in data:
         Inventory(data, root, work, origin_limit=0)
         if not (data.get("intakeConfirmed") is True and data.get("scope") == "interaction"):
@@ -289,15 +294,13 @@ def next_work(data, limit, *, root=None, errors=()):
             work.add("检查", f"清单项 {case} 待走查并登记条目。")
     if not cases:
         work.add("检查", "登记要走查的 index 项。")
+    notes = by_id(data.get("takeNotes"))
     for key, row in entries.items():
-        state = row.get("status")
-        if state == "blocked":
-            detail = row.get("blocker") or "记录阻塞原因及下一步。"
-            work.add("受阻", f"条目 {key} · {detail}")
-        elif state == "implemented":
-            work.add("复核", f"条目 {key} 待复核实拍和改动结论。")
-        elif state not in ("accepted", "keep"):
-            work.add("实作", f"条目 {key} 待判断、修正或记录保留。")
+        stage, _, step = entry_stage(row, notes, root)
+        if stage == BLOCKED:
+            work.add("受阻", f"条目 {key} · {step}")
+        elif stage != DONE:
+            work.add("复核" if stage == "评" else "实作", f"条目 {key} · 停在「{stage}」：{step}。")
     for key, story in stories.items():
         if story.get("result") == "blocked":
             work.add("受阻", f"用户故事 {key} 受阻。")

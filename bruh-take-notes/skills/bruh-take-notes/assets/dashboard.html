@@ -82,7 +82,7 @@ section>h2{margin-bottom:14px}
 .evidence h4{margin-bottom:6px}
 figure+figure{margin-top:8px}
 .comparison>figure+figure{margin-top:0}
-figure img,figure video{display:block;width:100%;max-height:520px;object-fit:contain;background:#dce2df;border-radius:4px}
+figure img,figure video{display:block;width:100%;height:auto;max-height:520px;object-fit:contain;background:#dce2df;border-radius:4px}
 figcaption{padding-top:4px;font-size:13px}
 .observation,.missing{margin-top:8px;overflow-wrap:anywhere}
 .missing{color:#853426}
@@ -93,6 +93,26 @@ summary{cursor:pointer;font-weight:650}
 .entry dd,.cases dd{margin:0;white-space:pre-line}
 .entry ol,.entry ul{white-space:normal}
 .history>ol>li{padding-top:10px}
+.lede{color:var(--muted);margin:-8px 0 14px;max-width:72ch}
+.table-wrap{overflow-x:auto;background:white;border:1px solid var(--line);border-radius:12px}
+table{border-collapse:collapse;width:100%;min-width:920px;font-size:14px}
+th,td{padding:10px 12px;text-align:start;vertical-align:top;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
+thead th{color:var(--muted);font-size:13px;white-space:nowrap}
+tbody tr:last-child>*{border-bottom:0}
+tbody th{min-width:150px}
+tbody th .entry-id{display:block;font-weight:400}
+td p{margin-top:4px;color:var(--muted);font-size:13px}
+td .tag{white-space:nowrap}
+td.none{color:var(--muted)}
+td:last-child{min-width:104px}
+.entry-state{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:8px}
+.loop{display:flex;gap:3px;padding:0;list-style:none;font-size:12px;font-weight:650}
+.loop li{padding:2px 6px;border-radius:5px;background:#e9eeed;color:var(--muted)}
+.loop .done{background:#dceee3;color:#1c583f}
+.loop .now{background:#fff;color:var(--accent);outline:1.5px solid var(--accent);outline-offset:-1.5px}
+.entry-details h4{margin-top:12px;color:var(--accent)}
+.measured{margin-top:8px;font-size:13px}
+.measured ul{margin-top:4px}
 @media(max-width:800px){.comparison.with-reference{grid-template-columns:repeat(2,minmax(0,1fr))}.with-reference>.reference{grid-column:1/-1}}
 @media(max-width:560px){.filter{grid-template-columns:repeat(2,minmax(0,1fr))}.filter-field:first-child{grid-column:1/-1}.comparison,.comparison.with-reference{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:380px){.filter{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}}
@@ -104,10 +124,11 @@ summary{cursor:pointer;font-weight:650}
   <p>$state</p>
   <h1>$title</h1>
 $metadata
-  <nav aria-label="台账目录"><a href="#entries">证据条目</a><a href="#inventory">走查清单</a><a href="#stories">最终用户故事</a></nav>
+  <nav aria-label="台账目录"><a href="#overview">总览</a><a href="#entries">证据条目</a><a href="#stories">最终用户故事</a><a href="#inventory">走查清单</a></nav>
   <dl class="metrics" aria-label="走查进度">$metrics</dl>
 $diagnostics
 </header>
+$overview
 $product
 <section id="entries" aria-labelledby="entries-title">
   <h2 id="entries-title">证据条目</h2>
@@ -125,13 +146,15 @@ $product
   <p id="visible-count" role="status"></p>
   <div class="stack">$entries</div>
 </section>
-<section id="inventory" aria-labelledby="inventory-title">
-  <h2 id="inventory-title">走查清单</h2>
-  <ul class="cases">$cases</ul>
-</section>
 <section id="stories" aria-labelledby="stories-title">
   <h2 id="stories-title">最终用户故事</h2>
   <div class="stack">$stories</div>
+</section>
+$support
+$coverage
+<section id="inventory" aria-labelledby="inventory-title">
+  <h2 id="inventory-title">走查清单</h2>
+  <ul class="cases">$cases</ul>
 </section>
 </main>
 <script>

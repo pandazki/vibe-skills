@@ -59,6 +59,7 @@ class Ledger:
         self.errors = []
         self.media = {}
         self.media_errors = {}
+        self.gaps = {}
         self._checked_all_notes = False
 
     def error(self, location, message):
@@ -147,6 +148,22 @@ class Ledger:
             if (self.root / first).samefile(self.root / second):
                 self.error(f"{location}.{after}", f"使用与 {before} 不同的实拍文件")
 
+    def measured(self, row, location):
+        if "measured" not in row:
+            return
+        files = row["measured"]
+        if not isinstance(files, dict) or not files or set(files) - {"before", "after"}:
+            self.error(f"{location}.measured", "按 before、after 填写 gap.py --save 的输出路径")
+            return
+        for moment, value in files.items():
+            try:
+                report = json.loads(evidence_path(self.root, value).read_text(encoding="utf-8"))
+                if not isinstance(report, dict) or not isinstance(report.get("differences"), list):
+                    raise ValueError("保存 gap.py --save 的输出")
+                self.gaps[value] = report
+            except (OSError, ValueError) as error:
+                self.error(f"{location}.measured.{moment}", str(error))
+
     def pair(self, row, field, keys, location, required):
         value = row.get(field)
         if not required and field not in row:
@@ -217,6 +234,7 @@ class Ledger:
             self.pair(row, "alignment", ("before",) if status == "open" else ("before", "after"),
                       location, required=status in CHANGED)
             self.evidence_fields(row, location, changed=status in CHANGED, kept=status == "keep")
+            self.measured(row, location)
             self.review(row, location, required=status in REVIEWED)
             self.history(row, location)
 
@@ -430,7 +448,7 @@ def run(command, root, scope=None, *, key=None, section=None, batch_file=None, l
         if not issues:
             issues = prepare_note(ledger, key)
         if not issues:
-            print(f"{key} 的参考与改前基线已锁定，可交付执行。")
+            print(f"{key} 的对象、差距和预测已锁定，可以动手或派工。")
         return report_issues(issues, limit)
     if command == "plan" and scope == "interaction":
         raise ValueError("plan 用于产品路线；单项走查使用 check")
@@ -442,7 +460,7 @@ def run(command, root, scope=None, *, key=None, section=None, batch_file=None, l
                 if row.get("status") in CHANGED:
                     try:
                         if not receipt_path(root, row).is_file():
-                            yield f"条目 {row.get('id')} 缺少本修订参考凭据。"
+                            yield f"条目 {row.get('id')} 已经改完，却没有本修订的开工回执。"
                     except ValueError as error:
                         yield str(error)
         for line in next_work(ledger.data, limit, root=root, errors=unprepared()):
@@ -457,7 +475,7 @@ def run(command, root, scope=None, *, key=None, section=None, batch_file=None, l
         return 0
     finish_issues = ledger.finish_issues()
     if command in {"render", "finish"}:
-        path = write_dashboard(root, ledger.data, ledger.media, ledger.errors, finish_issues, DETAILS)
+        path = write_dashboard(root, ledger.data, ledger.media, ledger.errors, finish_issues, DETAILS, ledger.gaps)
         print(f"已生成 {path}")
     issues = ledger.errors + (finish_issues if command == "finish" else [])
     if issues:

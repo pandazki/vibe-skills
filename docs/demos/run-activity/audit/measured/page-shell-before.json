@@ -1,0 +1,319 @@
+{
+  "schema": 1,
+  "groups": [
+    "type",
+    "color",
+    "shape",
+    "space",
+    "layout"
+  ],
+  "tolerance": 0.5,
+  "compared": [
+    "rail",
+    "brand",
+    "navCurrent",
+    "title",
+    "subtitle",
+    "range"
+  ],
+  "reference": {
+    "file": "dashboard-default.json",
+    "url": "file:///private/tmp/relay/dashboard.html",
+    "viewport": [
+      1440,
+      900
+    ]
+  },
+  "host": {
+    "file": "runs-default-before.json",
+    "url": "file:///private/tmp/relay/runs.html",
+    "viewport": [
+      1440,
+      900
+    ]
+  },
+  "differences": [
+    {
+      "part": "rail",
+      "property": "fontSize",
+      "reference": "14px",
+      "host": "16px"
+    },
+    {
+      "part": "rail",
+      "property": "lineHeight",
+      "reference": "20.299999px",
+      "host": "normal"
+    },
+    {
+      "part": "rail",
+      "property": "color",
+      "reference": "rgb(32, 33, 36)",
+      "host": "rgb(34, 34, 56)"
+    },
+    {
+      "part": "rail",
+      "property": "background",
+      "reference": "rgb(248, 248, 249)",
+      "host": "rgb(255, 255, 255)"
+    },
+    {
+      "part": "rail",
+      "property": "borderColor",
+      "reference": "- rgb(227, 230, 234) - -",
+      "host": "- rgb(232, 233, 241) - -"
+    },
+    {
+      "part": "rail",
+      "property": "paddingRight",
+      "reference": "12px",
+      "host": "14px"
+    },
+    {
+      "part": "rail",
+      "property": "paddingBottom",
+      "reference": "12px",
+      "host": "22px"
+    },
+    {
+      "part": "rail",
+      "property": "paddingLeft",
+      "reference": "12px",
+      "host": "14px"
+    },
+    {
+      "part": "brand",
+      "property": "fontWeight",
+      "reference": "670",
+      "host": "750"
+    },
+    {
+      "part": "brand",
+      "property": "lineHeight",
+      "reference": "25.200001px",
+      "host": "normal"
+    },
+    {
+      "part": "brand",
+      "property": "letterSpacing",
+      "reference": "-1.155px",
+      "host": "-0.6px"
+    },
+    {
+      "part": "brand",
+      "property": "color",
+      "reference": "rgb(32, 33, 36)",
+      "host": "rgb(34, 34, 56)"
+    },
+    {
+      "part": "brand",
+      "property": "rowGap",
+      "reference": "9px",
+      "host": "10px"
+    },
+    {
+      "part": "brand",
+      "property": "columnGap",
+      "reference": "9px",
+      "host": "10px"
+    },
+    {
+      "part": "navCurrent",
+      "property": "lineHeight",
+      "reference": "18.85px",
+      "host": "normal"
+    },
+    {
+      "part": "navCurrent",
+      "property": "color",
+      "reference": "rgb(32, 33, 36)",
+      "host": "rgb(88, 65, 190)"
+    },
+    {
+      "part": "navCurrent",
+      "property": "background",
+      "reference": "rgb(236, 238, 240)",
+      "host": "rgb(239, 235, 255)"
+    },
+    {
+      "part": "navCurrent",
+      "property": "radius",
+      "reference": "6px",
+      "host": "8px"
+    },
+    {
+      "part": "navCurrent",
+      "property": "paddingTop",
+      "reference": "7px",
+      "host": "8px"
+    },
+    {
+      "part": "navCurrent",
+      "property": "paddingRight",
+      "reference": "10px",
+      "host": "12px"
+    },
+    {
+      "part": "navCurrent",
+      "property": "paddingBottom",
+      "reference": "7px",
+      "host": "8px"
+    },
+    {
+      "part": "navCurrent",
+      "property": "paddingLeft",
+      "reference": "10px",
+      "host": "12px"
+    },
+    {
+      "part": "navCurrent",
+      "property": "rowGap",
+      "reference": "9px",
+      "host": "10px"
+    },
+    {
+      "part": "navCurrent",
+      "property": "columnGap",
+      "reference": "9px",
+      "host": "10px"
+    },
+    {
+      "part": "title",
+      "property": "fontSize",
+      "reference": "30.24px",
+      "host": "31px"
+    },
+    {
+      "part": "title",
+      "property": "fontWeight",
+      "reference": "610",
+      "host": "740"
+    },
+    {
+      "part": "title",
+      "property": "lineHeight",
+      "reference": "35.683201px",
+      "host": "37.82px"
+    },
+    {
+      "part": "title",
+      "property": "letterSpacing",
+      "reference": "-1.3608px",
+      "host": "-0.8px"
+    },
+    {
+      "part": "title",
+      "property": "color",
+      "reference": "rgb(32, 33, 36)",
+      "host": "rgb(34, 34, 56)"
+    },
+    {
+      "part": "subtitle",
+      "property": "fontSize",
+      "reference": "12px",
+      "host": "13px"
+    },
+    {
+      "part": "subtitle",
+      "property": "lineHeight",
+      "reference": "17.4px",
+      "host": "18.200001px"
+    },
+    {
+      "part": "subtitle",
+      "property": "color",
+      "reference": "rgb(92, 98, 108)",
+      "host": "rgb(94, 97, 119)"
+    },
+    {
+      "part": "range",
+      "property": "fontWeight",
+      "reference": "550",
+      "host": "600"
+    },
+    {
+      "part": "range",
+      "property": "lineHeight",
+      "reference": "17.549999px",
+      "host": "normal"
+    },
+    {
+      "part": "range",
+      "property": "textAlign",
+      "reference": "center",
+      "host": "start"
+    },
+    {
+      "part": "range",
+      "property": "color",
+      "reference": "rgb(32, 33, 36)",
+      "host": "rgb(52, 51, 73)"
+    },
+    {
+      "part": "range",
+      "property": "borderColor",
+      "reference": "rgb(210, 214, 220)",
+      "host": "rgb(223, 224, 236)"
+    },
+    {
+      "part": "range",
+      "property": "radius",
+      "reference": "6px",
+      "host": "5px"
+    },
+    {
+      "part": "range",
+      "property": "paddingTop",
+      "reference": "6px",
+      "host": "0px"
+    },
+    {
+      "part": "range",
+      "property": "paddingRight",
+      "reference": "11px",
+      "host": "0px"
+    },
+    {
+      "part": "range",
+      "property": "paddingBottom",
+      "reference": "6px",
+      "host": "0px"
+    },
+    {
+      "part": "range",
+      "property": "paddingLeft",
+      "reference": "11px",
+      "host": "0px"
+    },
+    {
+      "part": "range",
+      "property": "rowGap",
+      "reference": "8px",
+      "host": "normal"
+    },
+    {
+      "part": "range",
+      "property": "columnGap",
+      "reference": "8px",
+      "host": "normal"
+    },
+    {
+      "part": "整体",
+      "property": "阅读顺序",
+      "reference": "brand、title、range / subtitle / navCurrent",
+      "host": "brand / title、range / subtitle / navCurrent"
+    },
+    {
+      "part": "title→range",
+      "property": "间距",
+      "reference": "14px",
+      "host": "803.1px"
+    },
+    {
+      "part": "subtitle↓navCurrent",
+      "property": "间距",
+      "reference": "37px",
+      "host": "-8px"
+    }
+  ]
+}

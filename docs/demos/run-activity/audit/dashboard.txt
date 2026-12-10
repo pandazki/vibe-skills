@@ -1,0 +1,66 @@
+project://dashboard.html
+Relay
+Operations workspace
+
+Overview
+Run activity
+Incidents
+JL
+Jordan Lee
+Operations dashboard
+
+Last 7 days
+Nov 24–30, 2026
+Total runs
+248
+35.4 per day
+Success rate
+96.8%
+240 succeeded
+Failed runs
+8
+3.2% of runs
+Open incidents
+Live
+2
+Mina · Theo
+Run activity
+Runs per day ·
+Nov 24–30, 2026
+Daily totals
+
+Incident queue
+2
+open
+Incident
+Affected runs
+Owner
+Status
+
+Payments sync
+5 affected runs
+M
+Owner
+Mina
+Open
+Five payment sync runs timed out while waiting for the payment provider.
+Resolve
+Acknowledge
+Activity
+
+Search indexing
+3 affected runs
+T
+Owner
+Theo
+Open
+Failure breakdown
+Last 7 days
+8
+failed runs
+Payments sync
+5
+Search indexing
+3
+0
+8 runs

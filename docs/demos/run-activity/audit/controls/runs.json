@@ -1,0 +1,1 @@
+{"schema":1,"controls":[{"locator":"#range","kind":"choice","tag":"button","appearance":"none","borderStyle":"solid","resize":"none"},{"locator":"#query","kind":"text","tag":"input","appearance":"none","borderStyle":"none","resize":"none"}],"switchers":[]}

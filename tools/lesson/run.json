@@ -1,0 +1,482 @@
+{
+  "about": "The real walkthrough of Relay's Run activity page: which parts the probe read in which state, and what the skill's scripts printed. The walkthrough itself is in docs/demos/run-activity/audit/.",
+  "date": "2026-12-10",
+  "host": "WebKit 1440 × 900",
+  "viewport": [
+    1440,
+    900
+  ],
+  "parts": {
+    "target": {
+      "default": {
+        "rail": ".sidebar",
+        "brand": ".brand",
+        "navCurrent": ".nav a[aria-current]",
+        "title": "main h1",
+        "subtitle": ".interval",
+        "range": "#range",
+        "metric": ".metric",
+        "metricLabel": ".metric dt",
+        "metricValue": ".metric dd strong",
+        "metricNote": ".metric-note",
+        "listTitle": ".queue h2",
+        "count": ".open-count",
+        "columnHead": ".queue-columns span",
+        "toggle": ".data-toggle",
+        "pageButton": ".data-toggle"
+      },
+      "attention": {
+        "status": ".incident-row .status-label",
+        "row": ".incident-toggle",
+        "rowName": ".incident-toggle .name",
+        "detail": ".incident-panel[data-expanded] .detail-description",
+        "primary": ".incident-panel[data-expanded] .action.primary"
+      },
+      "done": {
+        "receipt": ".incident-panel[data-expanded] .receipt",
+        "undo": ".incident-panel[data-expanded] [data-action=undo]"
+      },
+      "range-open": {
+        "option": "#periods [role=option]",
+        "optionName": "#periods [role=option] strong",
+        "optionDates": "#periods [role=option] small"
+      }
+    },
+    "before": {
+      "default": {
+        "rail": ".sidebar",
+        "brand": ".brand",
+        "navCurrent": ".nav a[aria-current]",
+        "title": "main h1",
+        "subtitle": ".page-heading p",
+        "range": "#period",
+        "metric": ".metric",
+        "metricLabel": ".metric-title",
+        "metricValue": ".metric output",
+        "metricNote": ".metric-note",
+        "listTitle": ".panel h2",
+        "count": ".open-count",
+        "columnHead": ".run-columns span",
+        "toggle": "#status",
+        "pageButton": ".pager .page:not([aria-current])"
+      },
+      "attention": {
+        "status": "#rows .status-label",
+        "row": "#rows .run-row",
+        "rowName": "#rows .run-name",
+        "detail": "#detail-error",
+        "primary": "#retry"
+      },
+      "done": {
+        "receipt": "#toast",
+        "undo": "[data-action=undo]"
+      },
+      "range-open": {
+        "option": "#period option",
+        "optionName": "#period option strong",
+        "optionDates": "#period option small"
+      }
+    },
+    "after": {
+      "default": {
+        "rail": ".sidebar",
+        "brand": ".brand",
+        "navCurrent": ".nav a[aria-current]",
+        "title": "main h1",
+        "subtitle": ".interval",
+        "range": "#range",
+        "metric": ".metric",
+        "metricLabel": ".metric dt",
+        "metricValue": ".metric dd strong",
+        "metricNote": ".metric-note",
+        "listTitle": ".queue h2",
+        "count": ".open-count",
+        "columnHead": ".queue-columns span",
+        "toggle": "#failed-only",
+        "pageButton": ".pager .page:not([aria-current])"
+      },
+      "attention": {
+        "status": ".run-row .status-label",
+        "row": ".run-toggle",
+        "rowName": ".run-toggle .name",
+        "detail": ".run-panel[data-expanded] .detail-description",
+        "primary": ".run-panel[data-expanded] .action.primary"
+      },
+      "done": {
+        "receipt": ".run-panel[data-expanded] .receipt",
+        "undo": ".run-panel[data-expanded] [data-action=undo]"
+      },
+      "range-open": {
+        "option": "#periods [role=option]",
+        "optionName": "#periods [role=option] strong",
+        "optionDates": "#periods [role=option] small"
+      }
+    }
+  },
+  "rows": {
+    "page-shell": {
+      "state": "default",
+      "parts": [
+        "rail",
+        "brand",
+        "navCurrent",
+        "title",
+        "subtitle",
+        "range"
+      ],
+      "only": null
+    },
+    "date-range": {
+      "state": "range-open",
+      "parts": [
+        "option",
+        "optionName",
+        "optionDates"
+      ],
+      "only": null
+    },
+    "figures": {
+      "state": "default",
+      "parts": [
+        "metric",
+        "metricLabel",
+        "metricValue",
+        "metricNote"
+      ],
+      "only": null
+    },
+    "status-label": {
+      "state": "attention",
+      "parts": [
+        "status"
+      ],
+      "only": null
+    },
+    "run-detail": {
+      "state": "attention",
+      "parts": [
+        "row",
+        "rowName",
+        "detail",
+        "primary"
+      ],
+      "only": null
+    },
+    "retry-receipt": {
+      "state": "done",
+      "parts": [
+        "receipt",
+        "undo"
+      ],
+      "only": null
+    },
+    "list-tools": {
+      "state": "default",
+      "parts": [
+        "listTitle",
+        "count",
+        "columnHead",
+        "toggle"
+      ],
+      "only": [
+        "type",
+        "color",
+        "shape",
+        "space"
+      ]
+    },
+    "paging": {
+      "state": "default",
+      "parts": [
+        "pageButton"
+      ],
+      "only": [
+        "type",
+        "color",
+        "shape",
+        "space"
+      ]
+    }
+  },
+  "skeleton": [
+    "rail",
+    "brand",
+    "title",
+    "subtitle",
+    "range",
+    "metric",
+    "metricLabel",
+    "metricValue",
+    "metricNote",
+    "listTitle",
+    "count",
+    "columnHead"
+  ],
+  "console": {
+    "init": {
+      "lines": [
+        "已保存 /private/tmp/relay/audit/audit.json"
+      ],
+      "exit": 0
+    },
+    "next (fresh)": {
+      "lines": [
+        "定 · 对齐对象还没定。用户给了参考就登记它；没给，先在项目里找（project_standard.py）。（共 4 项，本批 4 项。定 1、检查 2、故事 1。）",
+        "检查 · controlSurfaces · 打开范围内的目标界面，登记输入控件清点及其实际状态截图。",
+        "检查 · 登记要走查的 index 项。",
+        "故事 · 登记并实走终验用户故事。"
+      ],
+      "exit": 0
+    },
+    "定 · project search": {
+      "lines": [
+        "项目内检索 project://relay",
+        "查询：Run activity | retry a failed run",
+        "扫描 1 个文件",
+        "命中\tproject://dashboard.html\tL85: .metric, .run-section, .failure-report, .queue { background: var(--panel); border: 1px solid var(--edge); border-radius:",
+        "已保存 discovery/project.json。把它填进 referenceStudies.search，并为上面每条检索结果写去向。"
+      ],
+      "exit": 0
+    },
+    "next (target set)": {
+      "lines": [
+        "检查 · controlSurfaces · 打开范围内的目标界面，登记输入控件清点及其实际状态截图。（共 11 项，本批 11 项。检查 1、实作 9、故事 1。）",
+        "实作 · 条目 page-shell · 停在「量」：留改前实拍，把差距写进 alignment.before。",
+        "实作 · 条目 date-range · 停在「量」：留改前实拍，把差距写进 alignment.before。",
+        "实作 · 条目 figures · 停在「量」：留改前实拍，把差距写进 alignment.before。",
+        "实作 · 条目 status-label · 停在「量」：留改前实拍，把差距写进 alignment.before。",
+        "实作 · 条目 run-detail · 停在「量」：留改前实拍，把差距写进 alignment.before。",
+        "实作 · 条目 retry-receipt · 停在「量」：留改前实拍，把差距写进 alignment.before。",
+        "实作 · 条目 list-tools · 停在「量」：留改前实拍，把差距写进 alignment.before。",
+        "实作 · 条目 paging · 停在「量」：留改前实拍，把差距写进 alignment.before。",
+        "实作 · 条目 columns · 停在「量」：留改前实拍，把差距写进 alignment.before。",
+        "故事 · 登记并实走终验用户故事。"
+      ],
+      "exit": 0
+    },
+    "next (gap recorded)": {
+      "lines": [
+        "检查 · controlSurfaces · 打开范围内的目标界面，登记输入控件清点及其实际状态截图。（共 11 项，本批 11 项。检查 1、实作 9、故事 1。）",
+        "实作 · 条目 page-shell · 停在「改」：写本项目的取舍 translation 和能被推翻的 prediction。",
+        "实作 · 条目 date-range · 停在「改」：写本项目的取舍 translation 和能被推翻的 prediction。",
+        "实作 · 条目 figures · 停在「改」：写本项目的取舍 translation 和能被推翻的 prediction。",
+        "实作 · 条目 status-label · 停在「改」：写本项目的取舍 translation 和能被推翻的 prediction。",
+        "实作 · 条目 run-detail · 停在「改」：写本项目的取舍 translation 和能被推翻的 prediction。",
+        "实作 · 条目 retry-receipt · 停在「改」：写本项目的取舍 translation 和能被推翻的 prediction。",
+        "实作 · 条目 list-tools · 停在「改」：写本项目的取舍 translation 和能被推翻的 prediction。",
+        "实作 · 条目 paging · 停在「改」：写本项目的取舍 translation 和能被推翻的 prediction。",
+        "实作 · 条目 columns · 停在「量」：留改前实拍，把差距写进 alignment.before。",
+        "故事 · 登记并实走终验用户故事。"
+      ],
+      "exit": 0
+    },
+    "改 · brief before a prediction exists": {
+      "lines": [
+        "run-detail · takeNote.translation 需要可复核的具体文本"
+      ],
+      "exit": 1
+    },
+    "next (predicted)": {
+      "lines": [
+        "检查 · controlSurfaces · 打开范围内的目标界面，登记输入控件清点及其实际状态截图。（共 11 项，本批 11 项。检查 1、实作 9、故事 1。）",
+        "实作 · 条目 page-shell · 停在「改」：运行 brief 锁定本次修订，再动手。",
+        "实作 · 条目 date-range · 停在「改」：运行 brief 锁定本次修订，再动手。",
+        "实作 · 条目 figures · 停在「改」：运行 brief 锁定本次修订，再动手。",
+        "实作 · 条目 status-label · 停在「改」：运行 brief 锁定本次修订，再动手。",
+        "实作 · 条目 run-detail · 停在「改」：运行 brief 锁定本次修订，再动手。",
+        "实作 · 条目 retry-receipt · 停在「改」：运行 brief 锁定本次修订，再动手。",
+        "实作 · 条目 list-tools · 停在「改」：运行 brief 锁定本次修订，再动手。",
+        "实作 · 条目 paging · 停在「改」：运行 brief 锁定本次修订，再动手。",
+        "实作 · 条目 columns · 停在「量」：留改前实拍，把差距写进 alignment.before。",
+        "故事 · 登记并实走终验用户故事。"
+      ],
+      "exit": 0
+    },
+    "next (briefed)": {
+      "lines": [
+        "检查 · controlSurfaces · 打开范围内的目标界面，登记输入控件清点及其实际状态截图。（共 11 项，本批 11 项。检查 1、实作 9、故事 1。）",
+        "实作 · 条目 page-shell · 停在「改」：实现后补 after 和 alignment.after，转为 implemented。",
+        "实作 · 条目 date-range · 停在「改」：实现后补 after 和 alignment.after，转为 implemented。",
+        "实作 · 条目 figures · 停在「改」：实现后补 after 和 alignment.after，转为 implemented。",
+        "实作 · 条目 status-label · 停在「改」：实现后补 after 和 alignment.after，转为 implemented。",
+        "实作 · 条目 run-detail · 停在「改」：实现后补 after 和 alignment.after，转为 implemented。",
+        "实作 · 条目 retry-receipt · 停在「改」：实现后补 after 和 alignment.after，转为 implemented。",
+        "实作 · 条目 list-tools · 停在「改」：实现后补 after 和 alignment.after，转为 implemented。",
+        "实作 · 条目 paging · 停在「改」：实现后补 after 和 alignment.after，转为 implemented。",
+        "实作 · 条目 columns · 停在「量」：留改前实拍，把差距写进 alignment.before。",
+        "故事 · 登记并实走终验用户故事。"
+      ],
+      "exit": 0
+    },
+    "next (implemented)": {
+      "lines": [
+        "检查 · controlSurfaces · 打开范围内的目标界面，登记输入控件清点及其实际状态截图。（共 11 项，本批 11 项。检查 1、实作 1、复核 8、故事 1。）",
+        "实作 · 条目 columns · 停在「量」：留改前实拍，把差距写进 alignment.before。",
+        "复核 · 条目 page-shell · 停在「评」：回到对齐对象和改后界面重走预测，协调者填 acceptance。",
+        "复核 · 条目 date-range · 停在「评」：回到对齐对象和改后界面重走预测，协调者填 acceptance。",
+        "复核 · 条目 figures · 停在「评」：回到对齐对象和改后界面重走预测，协调者填 acceptance。",
+        "复核 · 条目 status-label · 停在「评」：回到对齐对象和改后界面重走预测，协调者填 acceptance。",
+        "复核 · 条目 run-detail · 停在「评」：回到对齐对象和改后界面重走预测，协调者填 acceptance。",
+        "复核 · 条目 retry-receipt · 停在「评」：回到对齐对象和改后界面重走预测，协调者填 acceptance。",
+        "复核 · 条目 list-tools · 停在「评」：回到对齐对象和改后界面重走预测，协调者填 acceptance。",
+        "复核 · 条目 paging · 停在「评」：回到对齐对象和改后界面重走预测，协调者填 acceptance。",
+        "故事 · 登记并实走终验用户故事。"
+      ],
+      "exit": 0
+    },
+    "next (accepted)": {
+      "lines": [
+        "队列暂无待办。运行 finish 检查终验门槛。"
+      ],
+      "exit": 0
+    },
+    "finish": {
+      "lines": [
+        "已生成 /private/tmp/relay/audit/index.html",
+        "终验通过。已复核 9 / 9 项（改动 8，保留 1）。"
+      ],
+      "exit": 0
+    },
+    "量 · the page skeleton, default state · before": {
+      "lines": [
+        "对象一侧的选择器匹配到多个元素，读的是第一个：metric（4 个）、metricLabel（4 个）、metricValue（4 个）、metricNote（4 个）、columnHead（4 个）",
+        "现状一侧的选择器匹配到多个元素，读的是第一个：metric（4 个）、metricLabel（4 个）、metricValue（4 个）、metricNote（4 个）、columnHead（5 个）",
+        "比较 11 个部件：rail、brand、title、subtitle、range、metric、metricLabel、metricValue、metricNote、listTitle、columnHead",
+        "rail · fontSize · 对象 14px · 现状 16px",
+        "rail · lineHeight · 对象 20.299999px · 现状 normal",
+        "rail · color · 对象 rgb(32, 33, 36) · 现状 rgb(34, 34, 56)",
+        "rail · background · 对象 rgb(248, 248, 249) · 现状 rgb(255, 255, 255)",
+        "rail · borderColor · 对象 - rgb(227, 230, 234) - - · 现状 - rgb(232, 233, 241) - -",
+        "rail · paddingRight · 对象 12px · 现状 14px",
+        "rail · paddingBottom · 对象 12px · 现状 22px",
+        "rail · paddingLeft · 对象 12px · 现状 14px",
+        "brand · fontWeight · 对象 670 · 现状 750",
+        "brand · lineHeight · 对象 25.200001px · 现状 normal",
+        "brand · letterSpacing · 对象 -1.155px · 现状 -0.6px",
+        "brand · color · 对象 rgb(32, 33, 36) · 现状 rgb(34, 34, 56)",
+        "brand · rowGap · 对象 9px · 现状 10px",
+        "brand · columnGap · 对象 9px · 现状 10px",
+        "title · fontSize · 对象 30.24px · 现状 31px",
+        "title · fontWeight · 对象 610 · 现状 740",
+        "title · lineHeight · 对象 35.683201px · 现状 37.82px",
+        "title · letterSpacing · 对象 -1.3608px · 现状 -0.8px",
+        "title · color · 对象 rgb(32, 33, 36) · 现状 rgb(34, 34, 56)",
+        "subtitle · fontSize · 对象 12px · 现状 13px",
+        "subtitle · lineHeight · 对象 17.4px · 现状 18.200001px",
+        "subtitle · color · 对象 rgb(92, 98, 108) · 现状 rgb(94, 97, 119)",
+        "range · fontWeight · 对象 550 · 现状 600",
+        "range · lineHeight · 对象 17.549999px · 现状 normal",
+        "range · textAlign · 对象 center · 现状 start",
+        "range · color · 对象 rgb(32, 33, 36) · 现状 rgb(52, 51, 73)",
+        "range · borderColor · 对象 rgb(210, 214, 220) · 现状 rgb(223, 224, 236)",
+        "range · radius · 对象 6px · 现状 5px",
+        "range · paddingTop · 对象 6px · 现状 0px",
+        "range · paddingRight · 对象 11px · 现状 0px",
+        "range · paddingBottom · 对象 6px · 现状 0px",
+        "range · paddingLeft · 对象 11px · 现状 0px",
+        "range · rowGap · 对象 8px · 现状 normal",
+        "range · columnGap · 对象 8px · 现状 normal",
+        "metric · fontSize · 对象 14px · 现状 16px",
+        "metric · lineHeight · 对象 20.299999px · 现状 normal",
+        "metric · color · 对象 rgb(32, 33, 36) · 现状 rgb(34, 34, 56)",
+        "metric · background · 对象 rgb(255, 255, 255) · 现状 rgb(240, 236, 255)",
+        "metric · borderColor · 对象 rgb(227, 230, 234) · 现状 rgb(229, 220, 255)",
+        "metric · radius · 对象 9px · 现状 12px",
+        "metric · paddingTop · 对象 15px · 现状 14px",
+        "metric · paddingRight · 对象 16px · 现状 15px",
+        "metric · paddingBottom · 对象 15px · 现状 14px",
+        "metric · paddingLeft · 对象 16px · 现状 15px",
+        "metric · rowGap · 对象 normal · 现状 4px",
+        "metric · columnGap · 对象 normal · 现状 4px",
+        "metricLabel · fontWeight · 对象 510 · 现状 650",
+        "metricLabel · lineHeight · 对象 18.200001px · 现状 16.9px",
+        "metricLabel · color · 对象 rgb(64, 69, 78) · 现状 rgb(87, 66, 167)",
+        "metricLabel · paddingRight · 对象 0px · 现状 24px",
+        "metricLabel · rowGap · 对象 6px · 现状 normal",
+        "metricLabel · columnGap · 对象 6px · 现状 normal",
+        "metricValue · fontSize · 对象 32.399998px · 现状 28px",
+        "metricValue · fontWeight · 对象 570 · 现状 740",
+        "metricValue · lineHeight · 对象 34.991997px · 现状 32.200001px",
+        "metricValue · letterSpacing · 对象 -1.782px · 现状 -0.65px",
+        "metricValue · color · 对象 rgb(32, 33, 36) · 现状 rgb(37, 35, 61)",
+        "metricNote · fontSize · 对象 12px · 现状 11px",
+        "metricNote · lineHeight · 对象 17.4px · 现状 14.3px",
+        "metricNote · color · 对象 rgb(92, 98, 108) · 现状 rgb(87, 66, 167)",
+        "listTitle · fontWeight · 对象 610 · 现状 720",
+        "listTitle · letterSpacing · 对象 -0.4px · 现状 normal",
+        "listTitle · color · 对象 rgb(32, 33, 36) · 现状 rgb(34, 34, 56)",
+        "count · 可见 · 对象 有 · 现状 无",
+        "columnHead · fontWeight · 对象 510 · 现状 650",
+        "columnHead · lineHeight · 对象 15.95px · 现状 normal",
+        "columnHead · color · 对象 rgb(92, 98, 108) · 现状 rgb(94, 97, 119)",
+        "整体 · 阅读顺序 · 对象 brand、title、range / subtitle / metricLabel / metricValue / metricNote / listTitle / columnHead · 现状 brand / title、range / subtitle / metricLabel / metricValue / metricNote / listTitle / columnHead",
+        "title→range · 间距 · 对象 14px · 现状 803.1px",
+        "subtitle↓metricLabel · 间距 · 对象 35px · 现状 44.5px",
+        "metricLabel↓metricValue · 间距 · 对象 9px · 现状 4px",
+        "metricValue↓metricNote · 间距 · 对象 5px · 现状 4px",
+        "metricNote↓listTitle · 间距 · 对象 326px · 现状 58.5px",
+        "listTitle↓columnHead · 间距 · 对象 23px · 现状 44px",
+        "共 74 处不同。属于对齐面的写进 alignment，其余注明保留。"
+      ],
+      "exit": 0
+    },
+    "评 · the page skeleton, default state · after": {
+      "lines": [
+        "对象一侧的选择器匹配到多个元素，读的是第一个：metric（4 个）、metricLabel（4 个）、metricValue（4 个）、metricNote（4 个）、columnHead（4 个）",
+        "现状一侧的选择器匹配到多个元素，读的是第一个：metric（4 个）、metricLabel（4 个）、metricValue（4 个）、metricNote（4 个）、columnHead（4 个）",
+        "比较 12 个部件：rail、brand、title、subtitle、range、metric、metricLabel、metricValue、metricNote、listTitle、count、columnHead",
+        "metricNote↓listTitle · 间距 · 对象 326px · 现状 45px",
+        "共 1 处不同。属于对齐面的写进 alignment，其余注明保留。"
+      ],
+      "exit": 0
+    },
+    "改 · brief page-shell": {
+      "lines": [
+        "page-shell 的对象、差距和预测已锁定，可以动手或派工。"
+      ],
+      "exit": 0
+    },
+    "改 · brief date-range": {
+      "lines": [
+        "date-range 的对象、差距和预测已锁定，可以动手或派工。"
+      ],
+      "exit": 0
+    },
+    "改 · brief figures": {
+      "lines": [
+        "figures 的对象、差距和预测已锁定，可以动手或派工。"
+      ],
+      "exit": 0
+    },
+    "改 · brief status-label": {
+      "lines": [
+        "status-label 的对象、差距和预测已锁定，可以动手或派工。"
+      ],
+      "exit": 0
+    },
+    "改 · brief run-detail": {
+      "lines": [
+        "run-detail 的对象、差距和预测已锁定，可以动手或派工。"
+      ],
+      "exit": 0
+    },
+    "改 · brief retry-receipt": {
+      "lines": [
+        "retry-receipt 的对象、差距和预测已锁定，可以动手或派工。"
+      ],
+      "exit": 0
+    },
+    "改 · brief list-tools": {
+      "lines": [
+        "list-tools 的对象、差距和预测已锁定，可以动手或派工。"
+      ],
+      "exit": 0
+    },
+    "改 · brief paging": {
+      "lines": [
+        "paging 的对象、差距和预测已锁定，可以动手或派工。"
+      ],
+      "exit": 0
+    }
+  }
+}

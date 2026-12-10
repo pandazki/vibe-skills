@@ -1,0 +1,48 @@
+{
+  "schema": 1,
+  "groups": [
+    "type",
+    "color",
+    "shape",
+    "space",
+    "layout"
+  ],
+  "tolerance": 0.5,
+  "compared": [],
+  "reference": {
+    "file": "dashboard-range-open.json",
+    "url": "file:///private/tmp/relay/dashboard.html",
+    "viewport": [
+      1440,
+      900
+    ]
+  },
+  "host": {
+    "file": "runs-range-open-before.json",
+    "url": "file:///private/tmp/relay/runs.html",
+    "viewport": [
+      1440,
+      900
+    ]
+  },
+  "differences": [
+    {
+      "part": "option",
+      "property": "可见",
+      "reference": "有",
+      "host": "无"
+    },
+    {
+      "part": "optionName",
+      "property": "可见",
+      "reference": "有",
+      "host": "无"
+    },
+    {
+      "part": "optionDates",
+      "property": "可见",
+      "reference": "有",
+      "host": "无"
+    }
+  ]
+}

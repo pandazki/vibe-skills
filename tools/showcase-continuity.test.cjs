@@ -12,7 +12,7 @@ function assertSamePosition(left, right, label) {
   assert.ok(Math.abs(left - right) <= 1, label + " moved from " + left + " to " + right);
 }
 
-test("the two home examples keep the same reading positions", async () => {
+test("the home examples keep the same reading positions", async () => {
   for (const width of [1440, 768, 390]) {
     const page = await browser.newPage({ viewport: { width, height: 850 }, reducedMotion: "reduce" });
     try {
@@ -48,7 +48,7 @@ test("the two home examples keep the same reading positions", async () => {
         if (first) anchors.forEach((anchor, i) => assertSamePosition(first[i], anchor, width + " case anchor " + i));
         first = anchors;
       }
-      assert.equal(await tabs.count(), 2);
+      assert.equal(await tabs.count(), 3);
     } finally { await page.close(); }
   }
 });
@@ -90,7 +90,7 @@ test("the vertical change list moves the note on its own axis inside a stationar
 });
 
 test("evidence and its controls retain their reading positions", async () => {
-  for (const app of ["dashboard", "agent-chat"]) {
+  for (const app of ["dashboard", "agent-chat", "run-activity"]) {
     const page = await browser.newPage({ viewport: { width: 1440, height: 900 }, reducedMotion: "reduce" });
     try {
       await page.goto(new URL("demos/" + app + "/?review=1", site).href);
