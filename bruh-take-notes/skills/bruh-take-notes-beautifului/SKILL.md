@@ -10,11 +10,13 @@ description: Refine or redesign UI using Beautiful UI by Turbo Product design st
 Codex 调用：`用 $bruh-take-notes-beautifului refine 当前项目的任务列表。`
 Claude Code 调用：`/bruh-take-notes-beautifului refine 当前项目的任务列表。`
 
-先按[主流程确认范围和深度](../bruh-take-notes/SKILL.md#启动先确认两件事)。Refine 从项目自己的视觉语言出发；重做再按用户指定的参考方向对齐。范围和深度已说明就直接记录，建账用 `--provider beautifului`。
+用户点名了 Beautiful UI，这一轮的对象 T 就在它的 demo 里找。[主 skill](../bruh-take-notes/SKILL.md) 的一圈照常走：定对象、量差距、写预测再改、回来再量。这一版只多管怎样在目录里把对象找准，并核对它确实来自当前的官方目录。
+
+先按[主流程确认范围和深度](../bruh-take-notes/SKILL.md#定对着什么借哪一面)。Refine 从项目自己的视觉语言出发，只向 demo 借做法；重做再按用户指定的参考方向对齐。范围和深度已说明就直接记录，建账用 `--provider beautifului`。
 
 ## 先扫目录，再打开原件
 
-下列命令在本 skill 目录运行。`glance` 从官方首页的真实 hash 导航和对应 section 读取当前全目录，一次完整看过再挑，不只看精选。网络或格式失败如实说明，在浏览器核实，不冒充已看过。
+下列命令在本 skill 目录运行。`glance` 从官方首页的真实 hash 导航和对应 section 读取当前全目录。完整看过一遍再挑，对象才是比较出来的，只看精选等于让别人替你选。网络或格式失败时照实说明，改在浏览器里核实；没看到的目录不能算看过。
 
 ```sh
 python3 scripts/beautifului.py glance
@@ -25,7 +27,7 @@ python3 scripts/beautifului.py find workspace --job "monitor agent" --save /path
 
 先查宿主名和用户任务，打开可比的整体布局，再挑局部交互。Agent Screen 可研究工作区，Task Rows 可研究任务行。如果用户要整页打磨，当前权限和目录只有局部参考，保存查询结果并用项目或用户提供的可比整屏补证据。按[整页研究和验收](../bruh-take-notes/references/reference-fit.md)记录可见区域和原页问题。
 
-按[任务索引与实测起点](references/index.md)缩小范围，打开命令返回的完整链接。亲手切换 demo 实际提供的变体，展开内容、输入、选择、退出再回来。菜单打开后也要看，别只凭默认截图判断。记录当前真正存在的控件与状态；示例动画不证明生产后端能力。官方公开网页可以直接操作，无需密钥。
+按[任务索引与实测起点](references/index.md)缩小范围，打开命令返回的完整链接。亲手切换 demo 实际提供的变体，展开内容、输入、选择、退出再回来。菜单打开以后也要看，默认截图里没有展开后的样子。记录当前真正存在的控件与状态；示例动画证明不了生产后端的能力。官方公开网页可以直接操作，无需密钥。
 
 ## 读出视觉语言，写成自己的实现
 
@@ -35,7 +37,7 @@ python3 scripts/beautifului.py find workspace --job "monitor agent" --save /path
 
 ## 逐行开工，回宿主终验
 
-[建账、证据与交接](../bruh-take-notes/SKILL.md)复用主流程。登记 `referencePolicy.mode = "supplied"`，`sources[hash-id] = 完整官方 hash 网址`；笔记的 `sourceId` 和 `source` 同样填写。例如 `task-rows` 对应 `https://www.beautifului.dev/#task-rows`。`locator` 点名变体与状态，`media` 留参考实拍；行为主张附录像或有定位的原文，不能靠截图推断时序。[笔记字段](../bruh-take-notes/references/take-note.md)
+[建账、证据与交接](../bruh-take-notes/SKILL.md)复用主流程。登记 `referencePolicy.mode = "supplied"`，`sources[hash-id] = 完整官方 hash 网址`；笔记的 `sourceId` 和 `source` 同样填写。例如 `task-rows` 对应 `https://www.beautifului.dev/#task-rows`。`locator` 点名变体与状态，`media` 留参考实拍。行为主张附录像或有定位的原文，时序从截图里推不出来。[笔记字段](../bruh-take-notes/references/take-note.md)
 
 ```sh
 python3 scripts/beautifului.py brief /path/to/audit entry-1 entry-2

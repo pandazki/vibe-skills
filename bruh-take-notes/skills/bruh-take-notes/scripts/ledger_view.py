@@ -1,14 +1,17 @@
-"""Render an offline HTML evidence dashboard."""
+"""Render the offline walkthrough page: one row per gap, in the order the loop runs."""
 
 import os
 from collections import Counter, defaultdict
 from html import escape
 from pathlib import Path
 from string import Template
+from struct import error as UnreadableHeader
 from tempfile import NamedTemporaryFile
 from urllib.parse import quote, urlsplit
 
 from ledger_inventory import inventory_panel
+from ledger_media import evidence_path, image_size
+from ledger_loop import BLOCKED, DONE, STAGES, entry_stage, stage_index
 
 
 ENTRY_STATES = {
@@ -24,6 +27,7 @@ STORY_STATES = {
     "failed": "未通过",
     "blocked": "受阻",
 }
+POLICY_MODES = {"supplied": "用户指定", "fallback": "用户没指定，本轮选定", "undecided": "还没定"}
 TEMPLATE = Path(__file__).resolve().parent.parent / "assets" / "dashboard.html"
 
 
@@ -35,6 +39,10 @@ def rows(value):
     return [row for row in value if isinstance(row, dict)] if isinstance(value, list) else []
 
 
+def record(value):
+    return value if isinstance(value, dict) else {}
+
+
 def tag(state, labels):
     valid = isinstance(state, str) and state in labels
     return f'<span class="tag {state if valid else "invalid"}">{labels[state] if valid else "待补录"}</span>'
@@ -43,6 +51,10 @@ def tag(state, labels):
 def pair(label, value, is_html=False):
     value = value if is_html else html(value)
     return f"<dt>{html(label)}</dt><dd>{value}</dd>" if value else ""
+
+
+def group(title, body):
+    return f"<h4>{title}</h4><dl>{body}</dl>" if body else ""
 
 
 def steps_list(items):
@@ -56,6 +68,24 @@ def revision(value):
     return str(value) if type(value) is int and value > 0 else ""
 
 
+class Media(dict):
+    """Media kinds by path, plus each image's pixel size.
+
+    The page loads captures as they scroll into view. Knowing their proportions beforehand lets it hold their
+    place, so a link to a row still lands on that row once the captures above it arrive.
+    """
+
+    def __init__(self, kinds, root):
+        super().__init__(kinds)
+        self.sizes = {}
+        for path, kind in kinds.items():
+            if kind == "image":
+                try:
+                    self.sizes[path] = image_size(evidence_path(root, path))
+                except (OSError, ValueError, UnreadableHeader):
+                    pass
+
+
 def asset(path, media, label):
     if not isinstance(path, str):
         return ""
@@ -65,7 +95,9 @@ def asset(path, media, label):
     full = "打开原图" if media[path] == "image" else "打开录像"
     link = f'<a href="{href}" target="_blank" rel="noopener noreferrer">'
     if media[path] == "image":
-        preview = f'{link}<img loading="lazy" src="{href}" alt="{html(label)}"></a>'
+        size = getattr(media, "sizes", {}).get(path)
+        box = f' width="{size[0]}" height="{size[1]}"' if size else ""
+        preview = f'{link}<img loading="lazy" src="{href}"{box} alt="{html(label)}"></a>'
     else:
         preview = f'<video controls preload="metadata" src="{href}" aria-label="{html(label)}"></video>'
     return f'<figure>{preview}<figcaption>{link}{full}</a></figcaption></figure>'
@@ -75,17 +107,31 @@ def assets(paths, media, label):
     return "".join(asset(path, media, label) for path in paths) if isinstance(paths, list) else ""
 
 
-def evidence_panel(row, media, historical=False, note=None):
+def measured_gap(path, gaps):
+    """Summarize one saved gap.py comparison under the capture it was measured on."""
+    report = gaps.get(path) if isinstance(path, str) else None
+    if report is None:
+        return ""
+    found = rows(report.get("differences"))
+    listed = "".join(
+        f'<li>{html(str(gap.get("part")))} · {html(str(gap.get("property")))} · '
+        f'对象 {html(str(gap.get("reference")))} · 现状 {html(str(gap.get("host")))}</li>' for gap in found)
+    if not listed:
+        return '<p class="measured">探针在比较的部件上没有量出差异。</p>'
+    return f'<details class="measured"><summary>探针量出 {len(found)} 处差异</summary><ul>{listed}</ul></details>'
+
+
+def evidence_panel(row, media, historical=False, note=None, gaps=None):
     columns = []
-    alignment = row.get("alignment") if isinstance(row.get("alignment"), dict) else {}
-    reference = row.get("reference")
-    reference = note or reference
-    reference_media = assets(reference.get("media"), media, "设计参考") if isinstance(reference, dict) else ""
+    alignment = record(row.get("alignment"))
+    measured = record(row.get("measured"))
+    reference = note or row.get("reference")
+    reference_media = assets(reference.get("media"), media, "对齐对象") if isinstance(reference, dict) else ""
     if reference_media:
-        columns.append(f'<div class="evidence reference"><h4>参考画面</h4>{reference_media}</div>')
-    for field, video, label in (
-        ("before", "videoBefore", "变更前"),
-        ("after", "video", "变更后"),
+        columns.append(f'<div class="evidence reference"><h4>对齐对象</h4>{reference_media}</div>')
+    for field, video, label, check_label in (
+        ("before", "videoBefore", "改前", "差距"),
+        ("after", "video", "改后", "再量"),
     ):
         if row.get("status") == "keep" and field == "after":
             label = "当前界面"
@@ -93,16 +139,16 @@ def evidence_panel(row, media, historical=False, note=None):
         movie = asset(row.get(video), media, f"{label}录像")
         observation = html(alignment.get(field))
         exception = html(row.get("videoBeforeException")) if field == "before" else ""
-        if not any((image, movie, observation, exception)):
+        probe = measured_gap(measured.get(field), gaps or {})
+        if not any((image, movie, observation, exception, probe)):
             continue
-        check_label = "初次对齐" if field == "before" else "二次对齐"
         check = (
             f'<p class="observation"><strong>{check_label}</strong> {observation}</p>'
             if observation else ""
         )
-        note = f'<p class="missing">变更前录像缺失 · {exception}</p>' if exception else ""
+        missing = f'<p class="missing">改前录像缺失 · {exception}</p>' if exception else ""
         heading = f"历史版本 · {label}" if historical else label
-        columns.append(f'<div class="evidence"><h4>{heading}</h4>{image}{movie}{note}{check}</div>')
+        columns.append(f'<div class="evidence"><h4>{heading}</h4>{image}{movie}{missing}{check}{probe}</div>')
     layout = "comparison with-reference" if len(columns) == 3 else "comparison"
     return f'<div class="{layout}">' + "".join(columns) + "</div>" if columns else ""
 
@@ -117,6 +163,30 @@ def reference_source(value):
     if parts.scheme in {"http", "https"} and parts.hostname:
         return f'<a href="{html(value)}" target="_blank" rel="noopener noreferrer">{html(value)}</a>'
     return html(value)
+
+
+def align_target(data):
+    """Say what this run aligns to and who chose it, before any row is read."""
+    policy = data.get("referencePolicy")
+    if not isinstance(policy, dict):
+        return ""
+    mode = policy.get("mode")
+    sources = policy.get("sources")
+    listed = "".join(f"<li>{reference_source(value)}</li>" for value in sources.values()
+                     if isinstance(value, str)) if isinstance(sources, dict) else ""
+    label = POLICY_MODES.get(mode, "还没定") if isinstance(mode, str) else "还没定"
+    return html(label) + (f"<ul>{listed}</ul>" if listed else "")
+
+
+def loop_strip(stage):
+    passed = stage_index(stage)
+    if passed is None:
+        return ""
+    steps = "".join(
+        f'<li class="{"done" if index < passed else "now" if index == passed else "todo"}">{name}</li>'
+        for index, name in enumerate(STAGES))
+    label = "已走完" if stage == DONE else f"停在{stage}"
+    return f'<ol class="loop" aria-label="对齐进度：{label}">{steps}</ol>'
 
 
 def review_details(review):
@@ -137,40 +207,86 @@ def render_history(row, media):
     return '<details class="history"><summary>历史版本</summary><ol>' + "".join(history) + "</ol></details>" if history else ""
 
 
-def render_entry(row, case, media, fields, notes):
+def entry_note(row, notes):
+    decision = record(row.get("takeNote"))
+    key = decision.get("id")
+    return decision, record(notes.get(key)) if isinstance(key, str) else {}
+
+
+def render_entry(row, case, media, fields, notes, root=None, gaps=None):
     entry_id = html(row.get("id"))
     status = html(row.get("status"))
-    reference = row.get("reference") if isinstance(row.get("reference"), dict) else {}
-    decision = row.get("takeNote")
-    decision = decision if isinstance(decision, dict) else {}
-    note = notes.get(str(decision.get("id")), {})
-    details = (pair("参考原件", reference_source(note.get("source")), is_html=True)
-               + pair("原件定位", note.get("locator"))
-               + pair("参考原文", note.get("excerpt"))
-               + pair("亲眼观察到的机制", note.get("observation"))
-               + pair("如何用项目原语实现", decision.get("translation"))
-               + pair("预期可见结果", decision.get("prediction"))
-               + pair("保留依据", row.get("referenceExemption"))
-               + pair("操作步骤", steps_list(row.get("steps")), is_html=True)
-               + pair("结论", row.get("verdict"))
-               + pair("阻塞原因", row.get("blocker"))
-               + pair("设计参考", reference_source(reference.get("source")), is_html=True)
-               + pair("选用理由", reference.get("reason"))
-               + "".join(pair(label, row.get(field)) for field, label in fields.items())
-               + review_details(row.get("acceptance")))
+    reference = record(row.get("reference"))
+    decision, note = entry_note(row, notes)
+    kept = row.get("status") == "keep"
+    target = (pair("参考原件", reference_source(note.get("source")), is_html=True)
+              + pair("原件定位", note.get("locator"))
+              + pair("参考原文", note.get("excerpt"))
+              + pair("亲眼观察到的机制", note.get("observation"))
+              + pair("设计参考", reference_source(reference.get("source")), is_html=True)
+              + pair("选用理由", reference.get("reason")))
+    change = (pair("为什么保留" if kept else "如何用项目原语实现", decision.get("translation"))
+              + pair("保留依据", row.get("referenceExemption"))
+              + pair("预测改完会看到什么", decision.get("prediction")))
+    result = (pair("操作步骤", steps_list(row.get("steps")), is_html=True)
+              + pair("结论", row.get("verdict"))
+              + pair("阻塞原因", row.get("blocker"))
+              + review_details(row.get("acceptance")))
+    extra = "".join(pair(label, row.get(field)) for field, label in fields.items())
+    details = (group("定 · 对着什么", target) + group("改 · 决定与预测", change)
+               + group("评 · 实测与结论", result) + group("其他记录", extra))
     details_panel = (
-        f'<details class="entry-details" open><summary>操作与验收记录</summary><dl>{details}</dl></details>'
+        f'<details class="entry-details" open><summary>这一行怎么走完的</summary>{details}</details>'
         if details else ""
     )
+    stage, _, _ = entry_stage(row, notes, root)
     return (
         f'<article class="entry" id="entry-{entry_id}" data-status="{status}" data-case="{html(row.get("case"))}">'
         f'<div class="entry-heading"><div><p class="eyebrow">{case_label(case)}</p>'
         f'<h3><a href="#entry-{entry_id}">{html(row.get("title"))}</a></h3>'
         f'<p class="entry-id">{entry_id} · 版本 {revision(row.get("revision"))}</p></div>'
-        f'{tag(row.get("status"), ENTRY_STATES)}</div>'
-        f'{evidence_panel(row, media, note=note)}{details_panel}'
+        f'<div class="entry-state">{loop_strip(stage)}{tag(row.get("status"), ENTRY_STATES)}</div></div>'
+        f'{evidence_panel(row, media, note=note, gaps=gaps)}{details_panel}'
         f'{render_history(row, media)}</article>'
     )
+
+
+def probe_count(path, gaps):
+    report = gaps.get(path) if isinstance(path, str) else None
+    return f'<p>探针 {len(rows(report.get("differences")))} 处差异</p>' if report else ""
+
+
+def render_overview(entries, by_case, notes, root=None, gaps=None):
+    """One line per row, so a reviewer can scan the whole run before opening any capture."""
+    gaps = gaps or {}
+    lines = []
+    for row in entries:
+        decision, note = entry_note(row, notes)
+        alignment = record(row.get("alignment"))
+        kept = row.get("status") == "keep"
+        stage, waiting, _ = entry_stage(row, notes, root)
+        target = " · ".join(filter(None, (html(note.get("source")), html(note.get("locator")))))
+        target = target or html(record(row.get("reference")).get("source"))
+        kept_because = html(decision.get("translation")) or html(row.get("referenceExemption"))
+        where = "" if stage == DONE else waiting if stage == BLOCKED else f"停在「{stage}」：{waiting}"
+        entry_id = html(row.get("id"))
+        measured = record(row.get("measured"))
+        cells = (target,
+                 html(alignment.get("before")) + probe_count(measured.get("before"), gaps),
+                 "不改 · " + kept_because if kept and kept_because else html(decision.get("prediction")),
+                 (html(row.get("verdict")) if kept else html(alignment.get("after")))
+                 + probe_count(measured.get("after"), gaps))
+        lines.append(
+            f'<tr><th scope="row"><a href="#entry-{entry_id}">{html(row.get("title"))}</a>'
+            f'<span class="entry-id">{case_label(by_case.get(str(row.get("case")), {}))}</span></th>'
+            + "".join(f"<td>{cell}</td>" if cell else '<td class="none">—</td>' for cell in cells)
+            + f'<td>{tag(row.get("status"), ENTRY_STATES)}{f"<p>{html(where)}</p>" if where else ""}</td></tr>')
+    table = ('<div class="table-wrap"><table><thead><tr><th scope="col">条目</th><th scope="col">对着什么</th>'
+             '<th scope="col">改前差在哪</th><th scope="col">预测改完会看到什么</th><th scope="col">改后实测</th>'
+             '<th scope="col">进度</th></tr></thead><tbody>' + "".join(lines) + '</tbody></table></div>')
+    return ('<section id="overview" aria-labelledby="overview-title"><h2 id="overview-title">总览</h2>'
+            '<p class="lede">一行是一条差距走过的一圈：对着什么，差在哪，预测什么，实测如何。点条目名看实拍。</p>'
+            + (table if lines else "<p>暂无条目。</p>") + '</section>')
 
 
 def case_label(case):
@@ -294,22 +410,23 @@ def render_controls(data, media):
     sections = []
     for surface in rows(data.get("controlSurfaces")):
         groups = []
-        for group in rows(surface.get("groups")):
-            states = group.get("states")
+        for group_row in rows(surface.get("groups")):
+            states = group_row.get("states")
             if not isinstance(states, dict):
                 continue
             captures = []
-            for name, record in states.items():
-                if isinstance(record, dict):
+            for name, state in states.items():
+                if isinstance(state, dict):
                     captures.append('<div><strong>' + html(name) + '</strong><p>' +
-                                    html(record.get("observed")) + '</p>' +
-                                    asset(record.get("image"), media, name) + '</div>')
-            groups.append('<details><summary>' + html(group.get("primitive")) +
+                                    html(state.get("observed")) + '</p>' +
+                                    asset(state.get("image"), media, name) + '</div>')
+            groups.append('<details><summary>' + html(group_row.get("primitive")) +
                           '</summary><div class="comparison">' + ''.join(captures) + '</div></details>')
         sections.append('<article class="entry"><h3>' + html(surface.get("host")) +
                         '</h3><p>' + html(surface.get("entry")) + '</p>' +
                         html(surface.get("emptyReason")) + ''.join(groups) + '</article>')
-    return ('<section><h2>输入控件状态</h2>' + ''.join(sections) + '</section>') if sections else ''
+    return ('<section id="controls"><h2>输入控件状态</h2><p class="lede">控件点进去以后还是不是同一个产品：每组的静止、聚焦和实际作用状态。</p>'
+            + ''.join(sections) + '</section>') if sections else ''
 
 
 def render_continuity(data, media):
@@ -339,7 +456,8 @@ def render_continuity(data, media):
                       + pair("允许变化", plan.get("variation")) + pair("实测", review.get("observed"))
                       + '</dl><div class="comparison">' + ''.join(captures) + '</div>'
                       + asset(motion.get("video"), media, "切换实拍") + steps_list(observations) + '</article>')
-    return '<section><h2>同组状态对照</h2>' + ''.join(groups) + '</section>' if groups else ''
+    return ('<section id="continuity"><h2>同组状态对照</h2><p class="lede">同组画面共用的基准有没有漂移，切换时内容往哪边走。</p>'
+            + ''.join(groups) + '</section>') if groups else ''
 
 
 def render_reference_studies(data, notes, media):
@@ -376,10 +494,12 @@ def render_reference_studies(data, notes, media):
                        + asset(study.get("before"), media, "整页改前") + asset(review.get("image"), media, "整页改后")
                        + '</div><details><summary>参考原件与取舍</summary><ul>' + ''.join(candidates)
                        + '</ul></details></article>')
-    return '<section><h2>页面参考与实测答案</h2>' + ''.join(studies) + '</section>' if studies else ''
+    return ('<section id="page-study"><h2>页面参考与实测答案</h2><p class="lede">整页改动的底线：原页面一眼能答的问题，'
+            '改后要在同一视口找回，操作次数不能变多。</p>' + ''.join(studies) + '</section>') if studies else ''
 
 
-def write_dashboard(root, data, media, errors, finish_issues, fields):
+def write_dashboard(root, data, media, errors, finish_issues, fields, gaps=None):
+    media = Media(media, root)
     entries, cases, stories = (rows(data.get(key)) for key in ("entries", "index", "stories"))
     notes = {n["id"]: n for n in rows(data.get("takeNotes")) if isinstance(n.get("id"), str)}
     by_case = {case["id"]: case for case in cases if isinstance(case.get("id"), str)}
@@ -390,7 +510,8 @@ def write_dashboard(root, data, media, errors, finish_issues, fields):
             case_entries[row["case"]].append(row)
     status_options = "".join(f'<option value="{key}">{value}</option>' for key, value in ENTRY_STATES.items())
     case_options = "".join(f'<option value="{html(key)}">{case_label(case)}</option>' for key, case in by_case.items())
-    metadata = pair("用户旅程", data.get("journey")) + pair("构建版本", data.get("build"))
+    metadata = (pair("对齐对象", align_target(data), is_html=True)
+                + pair("用户旅程", data.get("journey")) + pair("构建版本", data.get("build")))
     if data.get("intakeConfirmed") is True:
         scope = "整个系统" if data.get("scope") == "product" else "局部"
         mode = "彻底重做" if data.get("mode") == "redesign" else "Refine"
@@ -399,9 +520,10 @@ def write_dashboard(root, data, media, errors, finish_issues, fields):
     view = Template(TEMPLATE.read_text(encoding="utf-8")).substitute(
         title=html(data.get("title")) or "界面走查",
         metadata=f'<dl class="hero-details">{metadata}</dl>' if metadata else "",
-        product=(inventory_panel(data, root=root) + render_product(data, media)
-                 + render_reference_studies(data, notes, media) + render_controls(data, media)
-                 + render_continuity(data, media)),
+        overview=render_overview(entries, by_case, notes, root, gaps),
+        product=render_product(data, media) + render_reference_studies(data, notes, media),
+        support=render_controls(data, media) + render_continuity(data, media),
+        coverage=inventory_panel(data, root=root),
         state="终验通过" if not (errors or finish_issues) else "走查进行中",
         metrics=metrics(entries, stories),
         status_options=status_options,
@@ -409,7 +531,8 @@ def write_dashboard(root, data, media, errors, finish_issues, fields):
         diagnostics=render_diagnostics(entries, errors, finish_issues),
         cases="".join(render_case(case, case_entries[key], fields) for key, case in by_case.items())
         or "<li>暂无清单项</li>",
-        entries="".join(render_entry(row, by_case.get(str(row.get("case")), {}), media, fields, notes) for row in entries),
+        entries="".join(render_entry(row, by_case.get(str(row.get("case")), {}), media, fields, notes, root, gaps)
+                        for row in entries),
         stories="".join(render_story(story, media, by_id) for story in stories) or "<p>暂无终验记录</p>",
     )
     path = root / "index.html"

@@ -89,7 +89,9 @@ def control_issues(ledger, *, check_images=True):
             actual_contexts.update((key, surface["host"], surface["entry"]) for key in mapped)
             revisions = {r["id"]: r.get("revision") for r in entries if nonempty(r.get("id")) and r.get("case") in mapped}
             if surface.get("revisions") != revisions:
-                issues.append(f"{where}.revisions · 控件复核与当前清单的条目修订不符。")
+                listed = "、".join(f"{key}={value}" for key, value in list(revisions.items())[:8])
+                issues.append(f"{where}.revisions · 控件复核与当前清单的条目修订不符；"
+                              f"须列出这些清单项下全部条目（含保留项）的修订：{listed}{' 等' if len(revisions) > 8 else ''}。")
         try:
             found = inventory(ledger.root, surface.get("inventory"))
             if surface.get("method") == "native":
@@ -133,9 +135,9 @@ def control_issues(ledger, *, check_images=True):
                     issues.append(f"{pos}.{state} · 缺少这一状态的画面观察。")
                     continue
                 try:
-                    digest = screenshot(record.get("image")) if check_images else record.get("image")
-                    if not nonempty(digest):
+                    if not nonempty(record.get("image")):
                         raise ValueError("缺少状态截图")
+                    digest = screenshot(record["image"]) if check_images else record["image"]
                     if digest in seen:
                         raise ValueError("不同状态使用了相同画面")
                     seen.add(digest)

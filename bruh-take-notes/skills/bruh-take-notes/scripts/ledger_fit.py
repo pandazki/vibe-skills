@@ -318,8 +318,12 @@ class ReferenceFit:
 
     def review(self, study, rows):
         review = study.get("review")
-        if not isinstance(review, dict) or review.get("revisions") != {claim(r.get("id"), "entry.id"): r.get("revision") for r in rows}:
-            raise ValueError(f"{study.get('surface')}.review · 对照当前修订重新打开原件和目标页面")
+        current = {claim(r.get("id"), "entry.id"): r.get("revision") for r in rows}
+        if not isinstance(review, dict) or review.get("revisions") != current:
+            listed = "、".join(f"{key}={value}" for key, value in list(current.items())[:8])
+            more = f" 等 {len(current)} 项" if len(current) > 8 else ""
+            raise ValueError(f"{study.get('surface')}.review · 对照当前修订重新打开原件和目标页面；"
+                             f"revisions 须列出本页全部条目（含保留项）的修订：{listed}{more}")
         image = self.evidence.file_fingerprint(review.get("image"), "review.image", media=True, kind="image")
         if any(r.get("status") == "accepted" for r in rows):
             before = self.evidence.file_fingerprint(study["before"], "study.before")

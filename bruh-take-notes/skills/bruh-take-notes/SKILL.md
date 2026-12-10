@@ -1,31 +1,94 @@
 ---
 name: bruh-take-notes
-description: Find and study visual references to refine or redesign an interface. Use when a user brings a design they admire or wants an agent to discover one. Implement in the project’s design language and verify the result in a visual audit.
+description: Refine or redesign an interface by aligning it to a chosen target, measuring the gap, and closing it. The target is a design the user admires, one the agent finds, or the project’s own approved work when no reference is given. Use when a user brings a reference, wants one found, or asks to polish UI. Implement in the project’s design language and verify the result in a visual audit.
 ---
 
 # Bruh, Take Notes.
 
-Bruh，你看看人家这一下做得多好。用户！用户！还是用户！到底这句话给了什么信息？用户的动机和动线有没有可能用到你这个信息？！盯着一个真实动作看。人家让用户少猜了哪一步？记下来，回自己的界面试。
+Bruh，你看看人家这一下做得多好。而你呢？用户！用户！还是用户！到底这句话给了什么信息？用户的动机和动线有没有可能用到你这个信息？！盯着一个真实动作看。人家让用户少猜了哪一步？记下来，回自己的界面试。
 
-## 启动先确认两件事
+## 原点：把「好不好」换成一个优化问题
 
-1. **范围多大？** 整个系统，还是某个子模块？局部就点名到模块、页面或交互。
-2. **这次动多深？** Refine 沿用现有风格和交互逻辑。彻底重做可以换风格、重排交互，用用户指定或你调研选定的视觉参考落实新方向。
+界面好不好，见仁见智。同一个设计换个场景、换个人，评价就不一样，所以这个 skill 不裁定哪种设计更好。它把问题换成一件能验证的事：先定一个明确的对象，量出现状和它差在哪，把差距改小，再回来量一次。
 
-原请求已答的直接记下；有一项没说清，只问那一项，等用户回答再动手。整套系统也可以只做 refine。各模块授权不同时分别记范围和模式。只问方法就答方法，只要审计就停在走查网页。
+```
+T  对象    用户指给你看的那个「人家」。没指时，取项目里用户已经认可的东西
+H  现状    真实宿主里，用户此刻看到和操作到的界面
+A  对齐面  这一次向 T 借的属性：一个行为、一种布局，或整套视觉。A 以外归项目自己
+Δ  差距    在 A 上做同一个动作，H 和 T 之间看得见、别人能复验的不同
+P  预测    动手前写下的一句话：改完以后，在 H 上重做这个动作会看到什么
 
-确认后[建账](references/ledger.md)。页面、模块按整页研究，全产品按每个宿主研究，单改控件用 `--scale component`。在首页、菜单和子页列清实际案例入口并打开对应状态，按[同组状态和共享基准](references/visual-review.md#同组状态与切换)核对成对画面。逐个登记用户给的网址和附件，可用 `--request-file` 从原话提取链接。用户点名参考库时，可用 [affectUI 版](../bruh-take-notes-affectui/SKILL.md)或 [Beautiful UI 版](../bruh-take-notes-beautifului/SKILL.md)深入对应目录。
+目标  让 Δ 变小，同时 H 原来做对的地方不退步
+一圈  定 T、A  →  量 Δ  →  写 P，再改 H  →  评：回到同一个 T 再量，得到 Δ′，对照 P
+再来  Δ′ 里还有不该留的差距，或者 P 落空，就带着 Δ′ 回到「量」
+```
 
-打开原页面，记用户一眼能答出的问题、实际数据和位置。先用宿主名称和主要任务找整屏、布局区块或可比产品，再查局部动作。打开候选，说明哪些区域支持这些判断，逐项记采用或舍弃的理由。缺少可用整屏参考时，保存搜索结果，用第一方页面或用户材料补同尺度实拍。[匹配参考与改动范围](references/reference-fit.md) · [如何研究参考](references/using-a-reference.md)
+「改好了」在这里只有一个意思：在 A 上，H 离 T 更近了，原来做对的也没丢。T 本身好不好由用户决定，这个 skill 不评。「人家」是 T，「而你呢」是 Δ。
 
-## 先看懂，再派工
+一圈里的每一步都对应一种会发生的偏差：
 
-- **用户来干嘛？** 从真实入口走到第一个有用结果。全产品先排[旅程主次](references/product-review.md)，再按故事、测试、API 和界面入口逐项[登记覆盖范围](references/inventory.md)。同类交互的连续一致优先于局部精彩。
-- **参考到底做对了哪一步？** 去原件里重做同一动作。记下具体状态、帧或原文，再写这处设计为何有效、本项目用什么原语实现、看见什么算有效。[如何观察和转化](references/using-a-reference.md) · [Take Note 与开工凭据](references/take-note.md)
-- **拿什么验？** 留宿主改前实拍，动效或打断补录像。每条改动先跑 `python3 scripts/ledger.py brief <走查目录> --entry <行号>`，拿到本次修订凭据再派工。先做样片，按约定分批。[执行器分工](references/delivery.md)
+- 没有 T，方向就成了 agent 自己的口味，用户没见过，也没法同意或反对。
+- 没有 A，对齐会滑向照抄，改完用户认不出自己的产品。
+- 没量 Δ，改动没有依据，只剩「我觉得这样更好」。
+- 没有 P，改成什么样都能说成功。
+- 不回同一个 T 再量，没人知道近了没有。
 
-## 收回来，看成品
+下面四节各展开一步。每节末尾的「展开」是那一步的做法和字段，走到那一步再读，不必一次读完。[台账](references/ledger.md)记的就是这一圈，一行是一条差距。脚本能查每一步有没有留下东西；你有没有真的看，它查不出来。
 
-协调者重开同一参考及成品，逐个找到原页面能回答的问题，在相同视口记录答案、位置与操作次数。重要答案被藏深就继续修正。再走原任务和新增能力。点进输入框、打开选项、改值再退回。[清点控件并验状态](references/control-states.md)。同组画面在同一视口并排比较。对可切换状态按正常速度试正向、反向和中途改选，检查内容方向、外框和文字比例。[视觉验收](references/visual-review.md)
+## 定：对着什么，借哪一面
 
-首轮盘点就交[走查网页](references/ledger.md)。大任务把进度写回主表，用 `next <走查目录> --limit 12` 接续。整合后走完主要用户故事，核对全量清单再终验。
+动手前要有三个答案。
+
+1. **范围多大？** H 是整个系统，还是某个子模块？局部就点名到模块、页面或交互。
+2. **这次动多深？** 这决定 A 有多宽。Refine 沿用现有风格和交互逻辑，只向 T 借具体做法。彻底重做可以换风格、重排交互，由 T 来定新的方向。
+3. **对着什么？** 用户给的链接、截图、录像和文档就是 T，逐个登记。用户点名参考库时，用 [affectUI 版](../bruh-take-notes-affectui/SKILL.md)或 [Beautiful UI 版](../bruh-take-notes-beautifului/SKILL.md)进对应目录找。用户什么都没给时，T 先在项目里找：成文的规范和组件，加上用户明确说过满意的实现。项目里确实没有先例，再提出外部候选请用户选。「像设置页那样」说的是项目自己的页面。
+
+这三项定错了，后面每一步都在朝错的方向优化。原请求已经回答的直接记下；有一项没说清，只问那一项，等用户回答再动手。整套系统也可以只做 refine。各模块授权不同时分别记范围和深度。用户只问方法就答方法，只要审计就停在走查网页。
+
+确认后[建账](references/ledger.md)。T 有多大，研究就做多大：页面和模块按整页研究，全产品按每个宿主研究，只改一个控件用 `--scale component`。用户原话里的链接用 `--request-file` 提取，附件用 `--supplied` 登记，每份材料最后都要有去向。
+
+定下 T 以后要读懂它，才定得出 A。用户说「改得像它一样好用」，借的是机制；说「就照图做」，借的是指定对象的尺寸和外观；说「整个产品按这个风格」，T 成了新的全局基线。页面级的改动要一个同样大小的对象，拿一个下拉菜单量不出整页差在哪。
+
+展开：[读懂对象，定对齐面](references/using-a-reference.md) · [给页面选同样大小的对象](references/reference-fit.md) · [没给参考时，对象从哪里来](references/project-standard.md) · [离线可用的行为参考](references/reference-library.md)
+
+## 量：同一个动作，两边各做一次
+
+差距要在动作里量。先在 H 上走一遍：用户从真实入口进来，走到第一个有用结果，一路上一眼能答出哪些问题，答案在什么位置。这些是 H 已经做对的地方，改完不能更难找。全产品先排[旅程主次](references/product-review.md)，再按故事、测试、API 和界面入口[登记覆盖范围](references/inventory.md)，没进清单的界面没人去量。在首页、菜单和子页把实际的案例入口列清，逐个打开对应状态。
+
+再去 T 里重做同一个动作，记下具体的状态、帧或原文。把 T 的名字拿掉，你还能讲清它让用户少猜了哪一步吗？讲得清，这句话就是观察；讲不清，说明还没看懂，先不要往下量。
+
+两边都走过，Δ 就能写成一句别人能复验的话：在哪个状态、看哪里、两边各是什么。字体、间距、边线、顺序这类能读数的差距交给[探针](references/gap.md)，它不会把「差不多」算成相同。输入和选择控件要点进去量，差距常藏在聚焦和展开以后。有同级视图或切换的画面放进同一视口并排，量共用的基准有没有漂。
+
+展开：[认识现状：基线、故事和入口](references/discovery.md) · [一行的改前记录](references/take-note.md) · [用探针量差距](references/gap.md) · [控件要点进去量](references/control-states.md) · [同组状态与切换](references/visual-review.md#同组状态与切换)
+
+## 改：先写预测，再动手
+
+每条差距动手前先写两句话。一句是取舍：T 的做法在本项目里用哪个原语实现，哪些属性继续由项目决定。一句是预测 P：改完以后重做哪个动作，会看到什么具体结果。P 要写到实测能推翻它。「体验更顺」推翻不了；「按 Enter 后三本书恢复，焦点回到搜索框」可以。
+
+然后运行 `python3 scripts/ledger.py brief <走查目录> --entry <行号>`。它把这次修订的对象、差距、预测和改前实拍锁成一份回执，之后谁改了其中一样，检查都会发现。拿到回执再动手或派工。执行器收到的是已经定好的 T、Δ 和 P，它负责实现并复现自己改动的路径，不重新选对象。先做一个样片，站得住再分批推广。同一种交互在全产品保持一致，比某一处单独出彩更重要，用户只想学一次。
+
+展开：[取舍、预测和开工回执](references/take-note.md) · [样片、批次和执行器](references/delivery.md)
+
+## 评：回到同一个对象，再量一次
+
+协调者重新打开同一个 T 和改完的 H，用相同的视口和数据重做 P 里写的动作。先对 P：预测的结果出现了吗？再量 Δ′：还差什么，哪些是有意保留的。然后查有没有退步：改前一眼能答的问题逐个找回，记下答案、位置和操作次数，重要答案被藏深了就继续改。输入框点进去、选项打开、改值再退回。可切换的状态按正常速度试正向、反向和中途改选，看内容方向、外框和文字比例。
+
+P 落空，或者 Δ′ 里还有不该留的差距，就提高修订号再走一圈。保留也是一个要验收的决定：这一处已经和 T 对上，或者它在 A 以外，写明是哪一种。整合后从真实入口走完主要用户故事，核对全量清单，再终验。
+
+[走查网页](references/ledger.md)是给用户追踪和审查的，首轮盘点就可以交。它先说这一轮对着什么，再用一张总览表把每条差距排成一行：对着什么、改前差在哪、预测、改后实测、停在哪一步。大任务把进度写回主表，用 `python3 scripts/ledger.py next <走查目录> --limit 12` 接续。
+
+展开：[协调者怎样看片](references/visual-review.md) · [清点控件并验状态](references/control-states.md) · [主表与走查网页](references/ledger.md)
+
+## 每一步的工具
+
+| 一步 | 工具 | 它替你做的事 |
+| --- | --- | --- |
+| 定 | `scripts/project_standard.py` | 没给参考时，在项目里找规范、token、组件示例和之前的走查 |
+| 定 | 两个库专版的 `glance`、`find`、`pick` | 在用户点名的参考库里找对象 |
+| 量、评 | `scripts/gap-probe.js`、`scripts/gap.py` | 在 T 和 H 上读同名部件的字体、颜色、边线、间距和顺序，列出不同 |
+| 量、评 | `scripts/visible-controls.js`、`scripts/motion-trace.js` | 清点输入控件；逐帧记录一次切换 |
+| 改 | `ledger.py brief` | 锁定一次修订的对象、差距和预测 |
+| 全程 | `ledger.py next` | 报出每一行停在哪一步、下一步补什么 |
+| 评 | `ledger.py render`、`ledger.py finish` | 生成走查网页；检查每一圈是否走完 |
+
+脚本在本 skill 目录运行，需要 Python 3.9 或更新版本。
