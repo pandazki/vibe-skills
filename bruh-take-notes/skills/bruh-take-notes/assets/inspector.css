@@ -1,0 +1,95 @@
+/* The audit uses an inspector. The standalone showcase keeps its storyboard. */
+#walks{margin-top:24px}
+#walks>h2{font-size:14px;font-weight:600;color:#5e626d;margin-bottom:12px}
+.review .walk{padding:0;box-shadow:var(--shadow);border-radius:14px;--walk-dim:var(--muted);--walk-fill:white}
+.review .walk header{padding:18px 22px 0;gap:10px}
+.review .walk h3{font-size:18px;letter-spacing:-.018em;flex:1 1 280px}
+.review .walk-intent{max-width:none;margin:4px 22px 16px;color:var(--muted);font-size:13px}
+.review .walk-gaps{color:#925614;margin:0 22px 12px}
+.review .walk-switch{padding:3px;background:#f2f2f4;border:0;border-radius:9px;gap:1px}
+.review .walk-switch button{color:#60636e;padding:5px 16px;font-size:13px;border-radius:6px;min-height:30px;font-weight:520}
+.review .walk-switch button[aria-pressed=true]{color:#191b21;background:white;box-shadow:0 1px 3px #11121a21,0 0 1px #17181f1f}
+.view-mode,.stage-tools button{cursor:pointer;border:1px solid #e1e2e7;background:white;border-radius:8px;box-shadow:0 1px 2px #171a260b;color:#484c57}
+.view-mode{font-size:13px;padding:6px 12px;min-height:34px}
+.view-mode:hover,.stage-tools button:enabled:hover,.review .walk-switch button:hover{color:#18191e;background:#f8f8fa}
+.review .walk footer{margin:0;min-height:46px;padding:12px 22px;gap:10px;font-size:13px}
+.review .walk footer small{font-size:12px}
+.reader{display:grid;grid-template-columns:clamp(255px,29%,355px) minmax(0,1fr);border-top:1px solid var(--line)}
+.route-list{min-width:0;padding:16px 12px;background:#fcfcfd;border-right:1px solid var(--line)}
+.stage{align-self:start;position:sticky;top:0;min-width:0;display:flex;flex-direction:column;padding:20px 22px}
+.stage-view{display:flex;flex-direction:column;gap:10px}
+.stage-view .walk-action{padding:0;font-size:15px;line-height:22px;min-height:30px;margin-right:148px}
+.stage-view .walk-shot,.stage-view .walk-placeholder{background:#f7f7fa;border:1px solid #e2e3e9;border-radius:9px;box-shadow:0 2px 6px #1517270a;position:relative}
+.stage-view .walk-shot:after{content:"⤢";position:absolute;right:9px;bottom:9px;display:grid;place-items:center;width:28px;height:28px;border-radius:7px;border:1px solid #1717171a;background:#fffffff5;color:var(--ink);font:19px/1 system-ui;box-shadow:var(--shadow)}
+.stage-view .walk-result{font-size:14px;color:#333743;margin-top:4px}
+.stage-view small{font-size:12px;color:var(--muted)}
+.stage-tools{position:absolute;right:22px;top:16px;display:flex;align-items:center;gap:5px}
+.stage-tools span{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;margin-right:6px}
+.stage-tools button{font:21px/1 system-ui;display:grid;place-items:center;width:30px;height:30px;padding:0 0 3px}
+.stage-tools button:disabled{opacity:.46;cursor:default}
+.review .walk:not(.all-steps) .route-list .walk-lane{display:flex;flex-direction:column;gap:7px}
+.review .walk:not(.all-steps) .route-list .walk-lane>li{display:block;max-width:none;padding:13px 12px 13px 44px;position:relative;border-radius:10px;border:1px solid transparent;scroll-margin-top:var(--scroll)}
+.review .walk:not(.all-steps) .route-list li:target{outline:none}
+.review .walk:not(.all-steps) .route-list li:hover{background:#f2f3f6}
+.review .walk:not(.all-steps) .route-list li.current{background:#eff2ff;border-color:#e1e6ff}
+.review .walk:not(.all-steps) .route-list li::before{content:none}
+.review .walk:not(.all-steps) .route-list .walk-num{inset:0;position:absolute;display:flex;align-items:flex-start;padding:13px 10px;text-decoration:none;color:#696e7b;font:500 12px/22px ui-monospace,monospace;border-radius:10px}
+.review .walk:not(.all-steps) .current .walk-num{color:var(--accent)}
+.review .walk:not(.all-steps) .walk-num:before{content:"";position:absolute;width:26px;height:24px;top:11px;left:5px;border:1px solid #c9cbd580;border-radius:7px}
+.review .walk:not(.all-steps) .current .walk-num:before{border-color:#6074e069}
+.review .walk:not(.all-steps) .route-list [data-capture]{display:block}
+.review .walk[data-active-version=before]:not(.all-steps) .route-list [data-capture=after],
+.review .walk[data-active-version=after]:not(.all-steps) .route-list [data-capture=before],
+.review .walk:not(.all-steps) .route-list :is(.walk-shot,.walk-placeholder,small,.walk-question){display:none}
+.review .walk:not(.all-steps) .route-list .walk-action{font-size:14px;font-weight:600;padding:0}
+.review .walk:not(.all-steps) .route-list .walk-result{font-size:13px;color:#656977;line-height:1.6;margin-top:4px}
+.review .walk:not(.all-steps) .route-list li>a:not(.walk-num){position:relative;margin:7px 0 0;display:inline-block;font-size:12px;line-height:1.65}
+.review .walk:not(.all-steps) .walk-branch{margin-top:12px;padding:12px 0 0}
+.review .walk:not(.all-steps) .walk-branch summary{font-size:13px;line-height:1.65;padding:7px 10px;border-radius:7px}
+.review .walk:not(.all-steps) .walk-branch summary:hover{background:#f1f2f6}
+.review .walk:not(.all-steps) .walk-branch summary span{display:block;font-size:12px;margin:2px 0 0 14px}
+.review .walk:not(.all-steps) .walk-branch[open] summary{margin-bottom:2px}
+.review .all-steps .reader{display:block}
+.review .all-steps .route-list{background:none;border:none;padding:22px}
+.review .all-steps .stage{display:none}
+.review .walk:not(:has(.reader)){padding:16px}
+@container(max-width:740px){
+ .review .walk header{padding:14px 14px 0}
+ .review .walk h3{font-size:16px}
+ .review .walk-intent{margin:8px 14px 12px}
+ .review .walk footer{padding:12px 14px}
+ .reader{display:flex;flex-direction:column}
+ .stage{order:-1;position:relative;width:100%;padding:16px 14px 14px}
+ .stage-view{gap:8px}
+ .stage-tools{right:14px;top:13px}
+ .stage-view .walk-action{font-size:14px}
+ .route-list{border-right:0;border-top:1px solid var(--line);padding:10px}
+ .review .all-steps .route-list{padding:14px}
+ .review .walk:not(.all-steps) .route-list .walk-lane>li{padding-block:11px}
+}
+@container(max-width:480px){
+ .review .walk h3{flex-basis:100%}
+ .review .walk-switch{margin-right:auto}
+ .view-mode{margin-left:auto}
+ .stage-tools{right:12px;top:9px}
+ .stage-view .walk-action{margin-right:132px;min-height:32px;padding-top:1px}
+ .stage-tools span{margin-right:auto}
+ .stage-tools button{width:36px;height:36px}
+
+ .review .walk-switch button{min-height:34px}
+}
+@media print{
+ .reader{display:block}
+ .reader .stage,.view-mode{display:none}
+ .review .walk:not(.all-steps) .route-list .walk-shot{display:block;max-width:480px}
+}
+
+@media(max-width:740px){
+ #walks{margin-top:15px}
+ #walks>h2{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+}
+@container(max-width:305px){
+ .stage-tools{position:static;order:-1;margin-bottom:6px}
+ .stage-view .walk-action{margin:0;min-height:0}
+ .review .walk-switch button{padding-inline:11px}
+}

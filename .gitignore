@@ -1,3 +1,4 @@
+.wrangler/
 .env
 .venv/
 __pycache__/

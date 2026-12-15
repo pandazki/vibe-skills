@@ -85,6 +85,27 @@ body {
 }
 
 .crumb-divider { color: #737378; }
+.demo-heading .demo-repo {
+  order: 1;
+  padding-inline: 9px;
+  gap: 4px;
+  font-size: 12px;
+  font-weight: 540;
+}
+.demo-repo::after { content: "↗"; font-size: 11px; }
+@media (min-width:751px) and (max-width:980px) {
+  .demo-header { grid-template-columns: auto 1fr auto; gap: 8px; }
+  .demo-modes { justify-self: center; }
+  .demo-heading { gap: 6px; }
+  .demo-heading .demo-repo { padding: 0; }
+  .demo-links { gap: 8px; }
+}
+@media (max-width:480px) {
+  .demo-heading .showcase-home { font-size: 0; gap: 0; min-width: 21px; }
+  .demo-heading .demo-repo { padding: 0 2px; }
+  .demo-heading h1 { font-size: 12px; }
+  .demo-heading .crumb-divider { display:none; }
+}
 
 .demo-links {
   justify-self: end;

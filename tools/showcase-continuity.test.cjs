@@ -140,10 +140,14 @@ test("each walkthrough keeps the branch and the selected capture in place", asyn
           const box = a.getBoundingClientRect();
           return [box.x, box.y + scrollY, box.width, box.height];
         }));
-        await page.locator(".walk img").evaluateAll(images => Promise.all(images.map(img => {
-          img.loading = "eager";
-          return img.decode();
-        })));
+        await page.locator(".walk img").evaluateAll(images => {
+          for (const image of images) image.loading = "eager";
+        });
+        await page.waitForFunction(() => [...document.querySelectorAll(".walk img")].every(image => image.complete));
+        const missing = await page.locator(".walk img").evaluateAll(images =>
+          images.filter(img => !img.naturalWidth).map(img => img.src));
+        assert.deepEqual(missing, [], "All step images must load");
+        await page.locator(".walk img").evaluateAll(images => Promise.all(images.map(img => img.decode())));
         const baseline = await boxes(before);
         assert.equal(baseline.length, 4);
         await page.getByRole("button", { name:"After", exact:true }).click();
@@ -192,5 +196,109 @@ test("the lesson walks the failure before comparison and can stop at the journey
       await link.click();
       await audit.locator("#entry-retry-receipt details.entry-details[open]").waitFor();
     } finally { await page.close(); }
+  }
+});
+
+test("the offline audit compares the same branch at full size and restores the evidence link", async () => {
+  const url = new URL("demos/run-activity/audit/index.html", site);
+  for (const width of [1440, 768, 390, 320]) {
+    const page = await browser.newPage({ viewport:{ width, height:900 } });
+    const errors = [];
+    page.setDefaultTimeout(4000);
+    page.on("pageerror", error => errors.push(error.message));
+    try {
+      await page.goto(url.href);
+      const shot = page.locator(".stage-view .walk-shot");
+      const branch = page.locator(".walk-branch");
+      const first = await shot.boundingBox();
+      if (width === 1440) {
+        assert.ok(first.y + first.height <= 900);
+        const handle = await branch.locator("summary").boundingBox();
+        assert.ok(handle.y + handle.height <= 900);
+      }
+      await page.getByRole("button", {name:"下一步",exact:true}).click();
+      assert.match(await shot.getAttribute("href"), /walk-cause-before/);
+      await branch.locator("summary").click();
+      await page.waitForSelector('.stage-view a[href*="walk-undo-before"]');
+      await shot.click();
+      const viewer = page.getByRole("dialog");
+      await viewer.getByRole("button", {name:"改后",exact:true}).click();
+      assert.match(await viewer.locator("img").getAttribute("src"), /walk-undo-after/);
+      await page.keyboard.press("Escape");
+      await page.waitForFunction(() => document.activeElement.matches(".stage-view .walk-shot"));
+      assert.ok(await branch.evaluate(el => el.open));
+      assert.match(await shot.getAttribute("href"), /walk-undo-after/);
+      await page.getByRole("button", {name:"全部步骤"}).click();
+      assert.equal(await page.locator(".route-list .walk-shot:visible").count(), 4);
+      await page.getByRole("button", {name:"单步查看"}).click();
+      assert.match(await shot.getAttribute("href"), /walk-undo-after/);
+      await page.locator("#search").fill("NO_SUCH_EVIDENCE");
+      assert.equal(await page.locator("#entries .entry:visible").count(), 0);
+      await branch.locator('a[href="#entry-retry-receipt"]').click();
+      await page.locator("#entry-retry-receipt .entry-details[open]").waitFor();
+      assert.equal(await page.locator("#search").inputValue(), "");
+      await page.goto(url.href + "#walk-run-activity.undo");
+      await page.waitForSelector('.stage-view a[href*="walk-undo-"]');
+      assert.ok(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth));
+      assert.deepEqual(errors, []);
+    } finally {
+      await page.close();
+    }
+  }
+});
+
+test("a story opens in place, replays the user path, and compares only paired evidence", async () => {
+  for (const width of [1440, 390]) {
+    const page = await browser.newPage({viewport:{width, height:900}});
+    page.setDefaultTimeout(5500);
+    const errors = [];
+    page.on("pageerror", e => errors.push(e.message));
+    page.on("popup", () => errors.push("Media opened a new window"));
+    try {
+      await page.goto(new URL("demos/run-activity/audit/#stories",site).href);
+      const viewer = page.getByRole("dialog");
+      const image = page.locator("#stories figure a").first();
+      await image.click();
+      await viewer.waitFor();
+      assert.equal(await viewer.getByRole("button",{name:"对比",exact:true}).count(),0);
+      await page.keyboard.press("Escape");
+      await page.waitForFunction(() => document.activeElement.matches("#stories figure a"));
+      await page.locator(".story-path button").first().click();
+      const divider = viewer.getByRole("slider");
+      await divider.focus();
+      await divider.press("ArrowLeft");
+      assert.equal(await divider.getAttribute("aria-valuenow"),"49");
+      await divider.press("Home");
+      assert.equal(await divider.getAttribute("aria-valuenow"),"0");
+      await divider.press("End");
+      assert.equal(await divider.getAttribute("aria-valuenow"),"100");
+      await viewer.getByRole("button",{name:"下一步"}).click();
+      await viewer.getByRole("button",{name:"下一步"}).click();
+      await viewer.locator(".proof-route").click();
+      assert.match(await viewer.locator(".proof-after").getAttribute("src"),/walk-undo-after/);
+      await viewer.locator(".proof-route").click();
+      assert.match(await viewer.locator(".proof-after").getAttribute("src"),/walk-retry-after/);
+      await page.keyboard.press("Escape");
+      await page.locator("#entries .pair-trigger").first().click();
+      await divider.waitFor();
+      assert.equal(await viewer.locator(".proof-split img").count(),2);
+      await page.keyboard.press("Escape");
+      await page.locator(".walk [data-compare]").first().click();
+      const inline = page.locator(".stage .proof-divider");
+      const rect = await inline.boundingBox();
+      const x = rect.x + rect.width/2, y = rect.y + rect.height/2;
+      await page.mouse.move(x,y);
+      await page.mouse.down();
+      await page.mouse.move(x+60,y,{steps:8});
+      await page.mouse.up();
+      assert.ok(Number(await inline.getAttribute("aria-valuenow")) > 50);
+      await page.locator(".proof-expand").click();
+      assert.equal(await divider.getAttribute("aria-valuenow"), await inline.getAttribute("aria-valuenow"));
+      await page.keyboard.press("Escape");
+      await page.waitForFunction(() => document.activeElement.matches(".proof-expand"));
+      assert.deepEqual(errors,[]);
+    } finally {
+      await page.close();
+    }
   }
 });

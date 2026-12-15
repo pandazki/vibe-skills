@@ -14,7 +14,8 @@ def h(value):
 
 
 def walk_style():
-    return "<style>" + (ASSETS / "walk.css").read_text(encoding="utf-8") + "</style>"
+    return "<style>" + "\n".join((ASSETS / path).read_text(encoding="utf-8")
+                                  for path in ("walk.css", "viewer.css")) + "</style>"
 
 
 def walk_script():
@@ -41,7 +42,7 @@ def render_walk(walk, media, entries, *, english=False, prefix=""):
         else:
             content += f'<div class="walk-placeholder">{tag}</div>'
         if isinstance(video, str) and media.get(video) == "video":
-            tag += f' · <a href="{h(prefix + quote(video))}">{label("看录像", "Recording")}</a>'
+            tag += f' · <a href="{h(prefix + quote(video))}" data-media="video">{label("看录像", "Recording")}</a>'
         if shot.get("locator"):
             tag += " · " + h(shot["locator"])
         return (f'<div data-capture="{moment}">{content}<p class="walk-result">{result}</p>'
@@ -74,7 +75,7 @@ def render_walk(walk, media, entries, *, english=False, prefix=""):
     branches = ""
     for branch in objects(walk.get("branches")):
         origin = actions.get(str(branch.get("from")), 0)
-        branches += (f'<details class="walk-branch"><summary>{h(branch.get("title"))}'
+        branches += (f'<details class="walk-branch" data-origin="{origin}"><summary>{h(branch.get("title"))}'
                      f'<span>↳ {label("从主线", "From step")} {origin:02}</span></summary>{lane(branch)}</details>')
     more = ""
     if stable_id(walk.get("story")):

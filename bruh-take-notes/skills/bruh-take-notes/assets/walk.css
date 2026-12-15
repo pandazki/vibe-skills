@@ -27,11 +27,6 @@
 .walk-branch summary{font-size:15px;font-weight:600;cursor:pointer;min-height:32px}
 .walk-branch span{margin-left:12px}
 .walk-branch[open] summary{margin-bottom:10px}
-.walk-dialog{max-width:96vw;width:fit-content;max-height:96dvh;background:#171717;color:white;border:none;padding:12px;border-radius:10px}
-.walk-dialog::backdrop{background:#101010d9}
-.walk-dialog img{display:block;max-width:100%;max-height:76dvh;object-fit:contain;margin:auto}
-.walk-dialog div{display:flex;align-items:center;gap:16px;justify-content:space-between;padding-bottom:8px;font:14px/1.45 system-ui}
-.walk-dialog button{font:24px/1 system-ui;padding:6px 10px;cursor:pointer;border:none;border-radius:6px;color:inherit;background:#333}
 /* Keep each route in a single row or a single column. Never point off the left edge of a wrapped row. */
 .walk .walk-gaps{margin:-8px 0 17px;color:var(--walk-dim);font-size:14px}
 .walk-lane:has(> :nth-child(5)) :is(.walk-shot,.walk-placeholder),.walk-lane li:only-child{max-width:540px}

@@ -101,13 +101,13 @@ def page(app):
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{name} · User journey · Bruh, Take Notes.</title>
-  <link rel="stylesheet" href="../../showcase/gallery.css?v=walk1">
+  <link rel="stylesheet" href="../../showcase/gallery.css?v=walk2">
   {walk_style()}
 </head>
 <body class="walk-site">
   <header class="masthead">
     <a class="brand" href="../../index.html#{app}">← Showcase</a>
-    <nav aria-label="Try this case"><a href="index.html#compare">Try the demo</a><a class="install-link" href="index.html?review=1">Design notes</a></nav>
+    <nav aria-label="Try this case"><a class="repository" href="https://github.com/pandazki/vibe-skills">GitHub</a><a href="index.html#compare">Try the demo</a><a class="install-link" href="index.html?review=1">Design notes</a></nav>
   </header>
   <main>
     <nav class="walk-nav" aria-label="User journeys">{nav}</nav>
