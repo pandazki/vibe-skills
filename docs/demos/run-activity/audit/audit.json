@@ -651,5 +651,102 @@
       ]
     }
   ],
-  "build": "runs.html · 对齐后"
+  "build": "runs.html · 对齐后",
+  "walks": [
+    {
+      "id": "run-activity",
+      "title": "重试失败的 Payments sync",
+      "intent": "值班员要弄清 #49177 失败的原因，重试后确认任务处于什么状态。",
+      "build": "before.html",
+      "afterBuild": "after.html",
+      "context": "本地演示 · Chromium 1440 × 900 · 英文 · 复走于 2026-12-15",
+      "steps": [
+        {
+          "id": "list",
+          "action": "打开 Run activity",
+          "before": {
+            "basis": "observed",
+            "result": "第一行标为 Failed，每条运行都要点 View 看详情。",
+            "image": "media/walk-list-before.webp"
+          },
+          "after": {
+            "basis": "observed",
+            "action": "打开 Run activity",
+            "result": "最近一次失败已展开，其余成功项收起。",
+            "image": "media/walk-list-after.webp"
+          },
+          "case": "runs",
+          "entries": [
+            "status-label"
+          ]
+        },
+        {
+          "id": "cause",
+          "action": "点击第一行的 View",
+          "before": {
+            "basis": "observed",
+            "result": "弹窗解释了 30 秒超时，底部提供 Retry run。",
+            "image": "media/walk-cause-before.webp"
+          },
+          "after": {
+            "basis": "observed",
+            "action": "直接读第一行",
+            "result": "不用打开弹窗就能读到超时原因和 Retry。",
+            "image": "media/walk-cause-after.webp"
+          },
+          "case": "runs",
+          "entries": [
+            "run-detail"
+          ]
+        },
+        {
+          "id": "retry",
+          "action": "点击 Retry run",
+          "before": {
+            "basis": "observed",
+            "result": "提示声称重试成功，列表显示 Queued。任务仍在排队。",
+            "image": "media/walk-retry-before.webp"
+          },
+          "after": {
+            "basis": "observed",
+            "action": "点击 Retry",
+            "result": "原行显示 Retry queued，旁边可以撤销。",
+            "image": "media/walk-retry-after.webp"
+          },
+          "case": "runs",
+          "entries": [
+            "retry-receipt"
+          ]
+        }
+      ],
+      "branches": [
+        {
+          "title": "如果重试错了，能撤销吗？",
+          "from": "retry",
+          "steps": [
+            {
+              "id": "undo",
+              "action": "重新打开 View",
+              "before": {
+                "basis": "observed",
+                "result": "弹窗显示 Queued，只能关闭。",
+                "image": "media/walk-undo-before.webp"
+              },
+              "after": {
+                "basis": "observed",
+                "action": "点击 Undo retry",
+                "result": "该行恢复 Failed，可以再次点 Retry。",
+                "image": "media/walk-undo-after.webp"
+              },
+              "case": "runs",
+              "entries": [
+                "retry-receipt"
+              ]
+            }
+          ]
+        }
+      ],
+      "story": "retry-failed"
+    }
+  ]
 }

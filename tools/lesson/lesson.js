@@ -206,13 +206,13 @@
     }
   }
 
-  // ---- 01 · the same page, two questions ----
+  // ---- 01 · Walk the task before selecting a reference ----
   (() => {
     const strip = makeStrip($("#try-strip"), ["target", "host"], $("#try-bar")), card = $("#try-card");
-    const state = { feeling: null, placed: false, busy: false, result: null, blocked: false };
-    const feelings = [["good", "好看"], ["fine", "还行"], ["bad", "不好看"]];
-    strip.label("target", "对象", "还没有", "对象 · 还没有");
-    strip.empty("target", "对象的位置还空着", "没有对着的东西，只能凭感觉评。");
+    const state = { route: null, answer: null, placed: false, busy: false, result: null, blocked: false };
+    strip.label("target", "对象", "走完再找参考", "对象 · 待选");
+    strip.empty("target", "先走当前任务", "你可以只看现状，暂时不选参考。");
+    strip.show("host");
     strip.label("host", "现状", "Run activity 页 · 还是老样子", "现状 · Run activity");
     const host = strip.page("host", "try-host", "Run activity 页，改之前的样子");
     host.load(PAGES.before).catch(() => { state.blocked = true; paint(); });
@@ -221,16 +221,25 @@
       const active = key || (card.contains(document.activeElement) ? document.activeElement.dataset.key : null);
       const parts = [];
       if (state.blocked) parts.push(BLOCKED);
-      if (!state.placed) {
-        parts.push(`<p class="q">问题一：这一页好看吗？</p>`, `<div class="choices inline">${feelings.map(([value, label]) =>
-          `<button type="button" class="choice" data-do="feel" data-value="${value}" data-key="feel-${value}" aria-pressed="${state.feeling === value}">${label}</button>`).join("")}</div>`);
-        if (state.feeling) {
-          const said = feelings.find(([value]) => value === state.feeling)[1];
-          parts.push(`<div class="answer" role="status"><p>你选了「${said}」。换一个人、换一个场景，会选另外两个，而且谁也没法验证谁对。这个问题没有答案，所以这个 skill 不回答它。</p></div>`,
-            `<div class="btn-row"><button type="button" class="btn primary" data-do="place" data-key="place">换一个问题：把 Overview 放上来</button></div>`);
+      if (!state.route) {
+        parts.push(`<p class="q">值班员要重试 #49177。点过 Retry run，能确定它跑成功了吗？</p>
+          <p class="note">下面的按钮会从初始状态重走一次。打开第一条失败记录，点重试，再打开详情检查能否撤销。</p>
+          <div class="btn-row"><button class="btn primary" type="button" data-do="trace" data-key="trace"${state.busy ? " disabled" : ""}>${state.busy ? "正在走…" : "重走这条路径 →"}</button></div>`);
+      } else if (!state.placed) {
+        const t = state.route;
+        parts.push(`<div class="answer" role="status"><p>${esc(t.id)} · ${esc(t.cause)}</p>
+          <p>重试提示写着「${esc(t.receipt)}」，列表写着「${esc(t.status)}」。再次打开详情，${t.canUndo ? "有" : "没找到"}撤销入口。</p></div>
+          <p class="q">根据刚才实走的结果，可以确定什么？</p>
+          <div class="choices inline">${[["done","运行成功了"],["queued","重试已排队"]].map(([value,label]) =>
+            `<button type="button" class="choice" data-do="interpret" data-key="${value}" data-value="${value}" aria-pressed="${state.answer === value}">${label}</button>`).join("")}</div>`);
+        if (state.answer) {
+          parts.push(`<div class="answer" role="status"><p>${state.answer === "queued" ? "对。" : "再看看列表。"}只能确认已排队。用户可能误以为运行成功，这是待验证的推测。只读走查到这里就能交付。</p>
+            <p>要继续改进，先找谁把操作结果说清楚了。团队认可过的 Overview 就把回执和撤销放在原行。</p></div>
+            <div class="btn-row"><button type="button" class="btn primary" data-do="place" data-key="place">继续改进，看看 Overview →</button>
+            <a class="btn" href="../demos/run-activity/audit/index.html#walks">只看旅程图 ↗</a></div>`);
         }
       } else {
-        parts.push(`<p class="small muted">问题一：这一页好看吗？　没有答案。</p>`, `<p class="q">问题二：Run activity 和 Overview 差在哪？</p>`);
+        parts.push(`<p class="small muted">刚刚走到的疑点 · 已排队与已成功</p>`, `<p class="q">Run activity 和 Overview 差在哪？</p>`);
         if (!state.result) {
           parts.push(`<p class="answer">这是团队说过「这版对了」的 Overview 仪表盘，和 Run activity 在同一个侧栏里。两页都可以直接点。探针会在两个 1440 × 900 的窗口里各读一遍。</p>`,
             `<div class="btn-row"><button type="button" class="btn primary" data-do="count" data-key="count"${state.busy ? " disabled" : ""}>${state.busy ? "探针正在读两页…" : "让探针数一数"}</button></div>`);
@@ -240,7 +249,7 @@
           parts.push(`<div class="found"><div><div class="answer" role="status" tabindex="-1" data-key="count"><p><span class="big-number">${state.result.differences.length}</span> 处不同。探针在两页的默认状态读了 ${state.result.shared.length} 个同名部件：侧栏、标题块、日期范围、数字卡和列表的表头。开头几条是这样的：</p></div>`,
             `<pre class="term">${esc(lines.slice(0, 9).join("\n"))}\n…</pre>`,
             `<details class="more"><summary>全部 ${state.result.differences.length} 条读数</summary><pre class="term">${esc(lines.join("\n"))}</pre></details></div>`,
-            `<div class="answer take"><p>这个问题有答案。每一处都带着两边的读数，换个人再量一次，还是这些。</p><p>从「好不好看」换成「和你认可的那一页差多少」，优化就有了方向，改完也知道有没有变好。这个 skill 的出发点就在这里。它不评 Overview 本身好不好，那是团队的决定。</p></div></div>`);
+            `<div class="answer take"><p>这个问题有答案。每一处都带着两边的读数，换个人再量一次，还是这些。</p><p>从「好不好看」换成「和你认可的那一页差多少」，优化就有了方向，改完也知道有没有变好。这些数只描述外观。是否还会把排队当作成功，要回到原任务验证。它不评 Overview 本身好不好，那是团队的决定。</p></div></div>`);
         }
       }
       card.innerHTML = parts.join("");
@@ -250,11 +259,23 @@
     card.addEventListener("click", async event => {
       const button = event.target.closest("[data-do]");
       if (!button || button.disabled) return;
-      if (button.dataset.do === "feel") {
-        state.feeling = button.dataset.value;
+      if (button.dataset.do === "trace") {
+        state.busy = true;
+        paint();
+        try {
+          await host.load(PAGES.before);
+          state.route = await holdingFocus(() => host.call("walk"));
+        } catch (error) {
+          state.blocked = true;
+        }
+        state.busy = false;
+        paint(state.route ? "done" : "trace");
+      } else if (button.dataset.do === "interpret") {
+        state.answer = button.dataset.value;
         paint();
       } else if (button.dataset.do === "place") {
         state.placed = true;
+        host.load(PAGES.before).catch(() => { state.blocked = true; paint(); });
         strip.label("target", "对象", "Overview 仪表盘 · 团队说过「这版对了」", "对象 · Overview", true);
         strip.page("target", "try-target", "Overview 仪表盘，团队认可过的版本").load(PAGES.target).catch(() => { state.blocked = true; paint(); });
         strip.show("both");
@@ -566,6 +587,7 @@
       source(data) { state.source = data.value; paint(); },
       place() {
         state.placed = true;
+        host.load(PAGES.before).catch(() => { state.blocked = true; paint(); });
         strip.label("target", "对象 T", "Overview 仪表盘 · 团队说过「这版对了」", "对象 · Overview", true);
         target = strip.page("target", "lab-target", "Overview 仪表盘，团队认可过的版本");
         target.load(PAGES.target).catch(() => { state.blocked = true; paint(); });

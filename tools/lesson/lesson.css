@@ -282,7 +282,7 @@ footer p+p{margin-top:6px}
   details.say summary:hover{color:var(--bright)}
 }
 @media(min-width:860px){
-  .ring{grid-template-columns:repeat(4,minmax(0,1fr))}
+  .ring{grid-template-columns:repeat(5,minmax(0,1fr))}
   .ring li+li::before{content:"→";position:absolute;top:30px;left:calc(clamp(24px,2.3vw,39px) * -.5 - .5em);color:#77777a}
   .three{grid-template-columns:repeat(3,minmax(0,1fr))}
   .replies,.cols,.limits,.gloss{grid-template-columns:repeat(2,minmax(0,1fr))}

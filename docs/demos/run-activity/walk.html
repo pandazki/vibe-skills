@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Run Activity · User journey · Bruh, Take Notes.</title>
+  <link rel="stylesheet" href="../../showcase/gallery.css?v=walk1">
+  <style>.walk{container-type:inline-size;overflow-wrap:anywhere;--walk-line:var(--line,#484848);--walk-dim:var(--muted,#c0bfbb);--walk-fill:white;--walk-accent:var(--accent,#f6f4ef);background:var(--walk-fill);padding:clamp(16px,2.3vw,32px);border:1px solid var(--walk-line);border-radius:12px;scroll-margin-top:16px}
+.walk+.walk{margin-top:24px}
+.walk header,.walk footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.walk h3,.walk p,.walk ol{margin:0}
+.walk h3{font-size:21px;line-height:1.3}
+.walk .walk-intent{margin:8px 0 22px;color:var(--walk-dim);max-width:78ch}
+.walk-switch{display:flex;gap:3px;border:1px solid var(--walk-line);padding:3px;border-radius:8px}
+.walk-switch button{border:0;color:inherit;font:inherit;font-size:14px;background:none;padding:7px 18px;border-radius:5px;cursor:pointer;min-height:36px}
+.walk-switch [aria-pressed=true]{color:var(--walk-fill);background:var(--walk-accent);font-weight:600}
+.walk[data-active-version=before] [data-capture=after],.walk[data-active-version=after] [data-capture=before]{visibility:hidden;pointer-events:none}
+.walk-lane{display:grid;gap:35px 36px;list-style:none;padding:0;grid-template-columns:var(--columns,1fr)}
+.walk-lane li{scroll-margin-top:24px;position:relative;min-width:0;display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:7px}
+.walk-lane li:target{outline:2px solid var(--walk-accent);outline-offset:5px}
+.walk-lane [data-capture]{grid-area:1/1;display:grid;grid-template-rows:subgrid;grid-row:1/span 4;align-items:start;min-width:0}
+.walk-lane li+li:before{content:var(--direction,"↓");position:absolute;font-size:20px;left:var(--dx,2px);top:var(--dy,-34px);color:var(--walk-dim)}
+.walk .walk-num{position:absolute;top:2px;left:0;color:var(--walk-dim);font:500 13px/1.6 ui-monospace,monospace;text-decoration:none}
+.walk .walk-num:hover{text-decoration:underline}
+.walk .walk-action{padding-left:29px;font-size:16px;font-weight:600;line-height:1.55}
+.walk-shot,.walk-placeholder{display:grid;place-items:center;aspect-ratio:16/10;width:100%;border:1px solid var(--walk-line);border-radius:6px;overflow:hidden;color:var(--walk-dim);background:color-mix(in srgb,currentColor 6%,transparent)}
+.walk-shot{cursor:zoom-in}
+.walk-shot img{display:block;width:100%;height:100%;object-fit:contain;min-height:0;min-width:0}
+.walk-shot:hover{outline:2px solid var(--walk-accent)}
+.walk-result,.walk-question,.walk-lane li>a:not(.walk-num),.walk footer a{font-size:14px;line-height:1.55}
+.walk-question{border-left:2px solid var(--walk-accent);padding-left:10px}
+.walk small,.walk-branch span{font-size:13px;color:var(--walk-dim);font-weight:400}
+.walk-branch,.walk footer{border-top:1px solid var(--walk-line);margin-top:20px;padding-top:14px}
+.walk-branch summary{font-size:15px;font-weight:600;cursor:pointer;min-height:32px}
+.walk-branch span{margin-left:12px}
+.walk-branch[open] summary{margin-bottom:10px}
+.walk-dialog{max-width:96vw;width:fit-content;max-height:96dvh;background:#171717;color:white;border:none;padding:12px;border-radius:10px}
+.walk-dialog::backdrop{background:#101010d9}
+.walk-dialog img{display:block;max-width:100%;max-height:76dvh;object-fit:contain;margin:auto}
+.walk-dialog div{display:flex;align-items:center;gap:16px;justify-content:space-between;padding-bottom:8px;font:14px/1.45 system-ui}
+.walk-dialog button{font:24px/1 system-ui;padding:6px 10px;cursor:pointer;border:none;border-radius:6px;color:inherit;background:#333}
+/* Keep each route in a single row or a single column. Never point off the left edge of a wrapped row. */
+.walk .walk-gaps{margin:-8px 0 17px;color:var(--walk-dim);font-size:14px}
+.walk-lane:has(> :nth-child(5)) :is(.walk-shot,.walk-placeholder),.walk-lane li:only-child{max-width:540px}
+@container (min-width:556px){
+  .walk-lane:has(> :nth-child(2):last-child){--columns:repeat(2,minmax(0,1fr));--direction:"→";--dx:-28px;--dy:1px}
+}
+@container (min-width:706px){
+  .walk-lane:has(> :nth-child(3):last-child){--columns:repeat(3,minmax(0,1fr));--direction:"→";--dx:-28px;--dy:1px}
+}
+@container (min-width:916px){
+  .walk-lane:has(> :nth-child(4):last-child){--columns:repeat(4,minmax(0,1fr));--direction:"→";--dx:-28px;--dy:1px}
+}
+@container (max-width:555px){
+  .walk-branch span{display:block;margin:4px 0 0 17px}
+}
+/* On a long vertical route, put the result beside its capture and keep the next action in view. */
+@container (min-width:706px){
+  .walk-lane:has(> :nth-child(5)),.walk-lane:has(> :only-child){--thumb:clamp(220px,30%,340px);--indent:calc(var(--thumb) + 24px)}
+  .walk-lane:is(:has(> :nth-child(5)),:has(> :only-child)) li{max-width:none}
+  .walk-lane:is(:has(> :nth-child(5)),:has(> :only-child)) [data-capture]{
+    grid-row:1;grid-template-columns:var(--thumb) minmax(0,1fr);grid-template-rows:auto auto 1fr;gap:8px 24px
+  }
+  .walk-lane:is(:has(> :nth-child(5)),:has(> :only-child)) :is(.walk-shot,.walk-placeholder){grid-area:1/1/4/2}
+  .walk-lane:is(:has(> :nth-child(5)),:has(> :only-child)) .walk-num{left:var(--indent)}
+}
+</style>
+</head>
+<body class="walk-site">
+  <header class="masthead">
+    <a class="brand" href="../../index.html#run-activity">← Showcase</a>
+    <nav aria-label="Try this case"><a href="index.html#compare">Try the demo</a><a class="install-link" href="index.html?review=1">Design notes</a></nav>
+  </header>
+  <main>
+    <nav class="walk-nav" aria-label="User journeys"><a href="../agent-chat/walk.html" aria-current="false">Agent Chat</a><a href="../dashboard/walk.html" aria-current="false">Dashboard</a><a href="../run-activity/walk.html" aria-current="page">Run Activity</a></nav>
+    <article class="walk" id="walk-run-activity" data-active-version="before"><header><h3>Retry a failed payment run</h3><div class="walk-switch" role="group" aria-label="Journey version"><button type="button" data-moment="before" aria-pressed="true">Before</button><button type="button" data-moment="after" aria-pressed="false">After</button></div></header><p class="walk-intent">Find out why run #49177 failed, retry it and check what actually happened.</p><ol class="walk-lane"><li id="walk-run-activity.list"><a class="walk-num" href="#walk-run-activity.list">01</a><div data-capture="before"><p class="walk-action">Find Payments sync</p><a class="walk-shot" href="audit/media/walk-list-before.webp" aria-label="Inspect · Find Payments sync"><img loading="lazy" src="audit/media/walk-list-before.webp" alt="The row says Failed. Each run has a View button."></a><p class="walk-result">The row says Failed. Each run has a View button.</p><small>Observed</small></div><div data-capture="after"><p class="walk-action">Find Payments sync</p><a class="walk-shot" href="audit/media/walk-list-after.webp" aria-label="Inspect · Find Payments sync"><img loading="lazy" src="audit/media/walk-list-after.webp" alt="The latest failure is expanded. Successful runs stay compact."></a><p class="walk-result">The latest failure is expanded. Successful runs stay compact.</p><small>Observed</small></div></li><li id="walk-run-activity.cause"><a class="walk-num" href="#walk-run-activity.cause">02</a><div data-capture="before"><p class="walk-action">Open View</p><a class="walk-shot" href="audit/media/walk-cause-before.webp" aria-label="Inspect · Open View"><img loading="lazy" src="audit/media/walk-cause-before.webp" alt="A dialog explains the 30-second timeout. Retry run is at the bottom."></a><p class="walk-result">A dialog explains the 30-second timeout. Retry run is at the bottom.</p><small>Observed</small></div><div data-capture="after"><p class="walk-action">Read the open row</p><a class="walk-shot" href="audit/media/walk-cause-after.webp" aria-label="Inspect · Read the open row"><img loading="lazy" src="audit/media/walk-cause-after.webp" alt="The timeout and Retry are visible without opening a dialog."></a><p class="walk-result">The timeout and Retry are visible without opening a dialog.</p><small>Observed</small></div></li><li id="walk-run-activity.retry"><a class="walk-num" href="#walk-run-activity.retry">03</a><div data-capture="before"><p class="walk-action">Choose Retry run</p><a class="walk-shot" href="audit/media/walk-retry-before.webp" aria-label="Inspect · Choose Retry run"><img loading="lazy" src="audit/media/walk-retry-before.webp" alt="A success message appears, but the row says Queued. Completion is still unknown."></a><p class="walk-result">A success message appears, but the row says Queued. Completion is still unknown.</p><small>Observed</small></div><div data-capture="after"><p class="walk-action">Choose Retry</p><a class="walk-shot" href="audit/media/walk-retry-after.webp" aria-label="Inspect · Choose Retry"><img loading="lazy" src="audit/media/walk-retry-after.webp" alt="The receipt says Retry queued. Undo retry appears beside it."></a><p class="walk-result">The receipt says Retry queued. Undo retry appears beside it.</p><small>Observed</small></div></li></ol><details class="walk-branch"><summary>What if you retried the wrong run?<span>↳ From step 03</span></summary><ol class="walk-lane"><li id="walk-run-activity.undo"><a class="walk-num" href="#walk-run-activity.undo">01</a><div data-capture="before"><p class="walk-action">Open View again</p><a class="walk-shot" href="audit/media/walk-undo-before.webp" aria-label="Inspect · Open View again"><img loading="lazy" src="audit/media/walk-undo-before.webp" alt="The dialog says Queued. It only offers Close."></a><p class="walk-result">The dialog says Queued. It only offers Close.</p><small>Observed</small></div><div data-capture="after"><p class="walk-action">Choose Undo retry</p><a class="walk-shot" href="audit/media/walk-undo-after.webp" aria-label="Inspect · Choose Undo retry"><img loading="lazy" src="audit/media/walk-undo-after.webp" alt="The row returns to Failed. Retry is available again."></a><p class="walk-result">The row returns to Failed. Retry is available again.</p><small>Observed</small></div></li></ol></details><footer><small>Local demo · Chromium · 1440 × 900 · English · before.html → after.html</small></footer></article>
+    <section class="walk-decision"><div><p class="route">What we borrowed</p><h2>Relay’s approved dashboard</h2></div>
+      <div><p>Show the cause in place. Distinguish a queued retry from a successful run and let the operator undo it.</p><a href="index.html?review=1">See the design decisions →</a> <a href="audit/index.html#walks" lang="zh-CN">中文走查 →</a></div>
+    </section>
+  </main>
+  <script>(() => {
+  const zoom = document.createElement("dialog");
+  zoom.className = "walk-dialog";
+  zoom.innerHTML = '<div><span></span><button type="button">×</button></div>';
+  zoom.querySelector("button").ariaLabel = document.documentElement.lang.startsWith("zh") ? "关闭实拍" : "Close screenshot";
+  zoom.addEventListener("click", e => {
+    if (e.target === zoom || e.target.closest("button")) zoom.close();
+  });
+  zoom.addEventListener("close", () => zoom.querySelector("img")?.remove());
+  document.body.append(zoom);
+  document.querySelectorAll(".walk").forEach(walk => {
+    walk.addEventListener("click", e => {
+      const button = e.target.closest("[data-moment]");
+      if (button) {
+        walk.dataset.activeVersion = button.dataset.moment;
+        walk.querySelectorAll("[data-moment]").forEach(b => b.setAttribute("aria-pressed", String(b === button)));
+      }
+      const link = e.target.closest(".walk-shot");
+      if (!link || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      const caption = link.querySelector("img").alt;
+      zoom.querySelector("span").textContent = caption;
+      zoom.setAttribute("aria-label", caption);
+      const full = new Image();
+      full.alt = caption;
+      full.src = link.href;
+      zoom.append(full);
+      zoom.showModal();
+    });
+  });
+  function reveal() {
+    if (!location.hash.startsWith("#walk-")) return;
+    const target = document.getElementById(location.hash.slice(1));
+    const branch = target?.closest("details");
+    if (branch) {
+      branch.open = true;
+      target.scrollIntoView({block: "center"});
+    }
+  }
+  addEventListener("hashchange", reveal);
+  reveal();
+})();
+</script>
+</body>
+</html>
