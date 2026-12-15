@@ -16,6 +16,8 @@ The original page says the retry succeeded. The row says **Queued**. Which can t
 
 **[Walk the Run Activity example →](https://pandazki.im/vibe-skills/demos/run-activity/walk.html)** · [How Walk records evidence](bruh-take-notes/skills/bruh-take-notes/references/walk.md) · [Hands-on lesson in Chinese](https://pandazki.im/vibe-skills/learn/)
 
+**Walk was inspired by [UI Journey Review](https://github.com/BIAsia/ui-journey-review).** Thank you, [BIAsia](https://github.com/BIAsia), for showing how to trace a task through real screenshots, open a branch where the outcome changes, and flag what remains unverified. Walk links those steps to design decisions in the audit so you can replay the same task and see what changed.
+
 ### One skill, different stopping points
 
 - **Walk** from a real entry to the first useful result. Capture actions, feedback and recovery. Distinguish observed behavior from code, requirements, hypotheses and unknowns. Real usage patterns need user research or usage data.
@@ -83,8 +85,6 @@ Choose a focused edition when you want to study a particular collection. If you 
 | [bruh-take-notes-beautifului](bruh-take-notes/skills/bruh-take-notes-beautifului/SKILL.md) | Explore Beautiful UI’s live examples and compare design choices across variants, such as the task list and capsules. |
 
 ## Thank you to the designers
-
-[BIAsia’s UI Journey Review](https://github.com/BIAsia/ui-journey-review) inspired the use of connected captures and branches. Walk brings those ideas into the existing audit so each action can link to its design decision and replay.
 
 We love the care the **affectUI** team puts into what happens *after* a click. Answer an item in Decision Inbox and watch it fold away. That small decision gives the next item room and taught us something concrete about our own queue. Thank you for making those interactions available to explore. [Visit affectUI](https://www.affectui.com/) · [Try Decision Inbox](https://www.affectui.com/components/decision-inbox)
 
