@@ -4,10 +4,10 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#141414">
-  <meta name="description" content="Try three before-and-after UI examples from Bruh! Take notes, a skill for Codex and Claude Code.">
-  <title>Bruh! Take notes. · UI refinements</title>
+  <meta name="description" content="Walk through three UI tasks with real screenshots. Explore branches, compare outcomes and see what guided each change.">
+  <title>Bruh, Take Notes. · User journeys and UI refinement</title>
   <link rel="preload" href="showcase/type/instrument-serif.woff2" as="font" type="font/woff2" crossorigin>
-  <link rel="stylesheet" href="showcase/gallery.css?v=learn1">
+  <link rel="stylesheet" href="showcase/gallery.css?v=walk1">
   <script defer src="showcase/gallery.js?v=layout1"></script>
 </head>
 <body>
@@ -24,13 +24,13 @@
     <symbol id="runs-icon" viewBox="0 0 20 20"><path d="M7 5h10.5M7 10h10.5M7 15h10.5M2.5 5h1.2m-1.2 5h1.2m-1.2 5h1.2"/></symbol>
   </svg>
   <header class="masthead">
-    <a class="brand" href="./"><svg class="brand-mark" aria-hidden="true"><use href="#notebook"/></svg>Bruh! Take notes.</a>
+    <a class="brand" href="./"><svg class="brand-mark" aria-hidden="true"><use href="#notebook"/></svg>Bruh, Take Notes.</a>
     <nav aria-label="Site"><a class="repository" href="https://github.com/pandazki/vibe-skills">GitHub <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a><a class="learn-link" href="learn/" hreflang="zh-Hans" title="A hands-on lesson, in Chinese">Learn</a><a class="install-link" href="#install">Install skill <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a></nav>
   </header>
   <main>
     <header class="intro">
-      <h1>Refine your UI<br><em>with a reference.</em></h1>
-      <p>Give Codex or Claude Code a screenshot, a link, or just the interaction you want to improve.</p>
+      <h1>Walk the flow.<br><em>Refine your UI.</em></h1>
+      <p>Ask Codex or Claude Code to show what happens at each step. Stop at a read-only walkthrough, or borrow a design idea and replay the task.</p>
     </header>
     <section class="notebook" aria-label="Three examples of the skill at work">
       <nav class="case-switch" aria-label="Choose an example">
@@ -59,6 +59,7 @@
             </figure>
           </div>
           <nav class="case-links" aria-label="Explore Agent Chat">
+            <a class="walk-link" href="demos/agent-chat/walk.html">User journey <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
             <a href="demos/agent-chat/?review=1"><svg class="icon" aria-hidden="true"><use href="#notes"/></svg>Design notes</a>
           </nav>
         </article>
@@ -82,6 +83,7 @@
             </figure>
           </div>
           <nav class="case-links" aria-label="Explore Dashboard">
+            <a class="walk-link" href="demos/dashboard/walk.html">User journey <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
             <a href="demos/dashboard/?review=1"><svg class="icon" aria-hidden="true"><use href="#notes"/></svg>Design notes</a>
           </nav>
         </article>
@@ -105,14 +107,15 @@
             </figure>
           </div>
           <nav class="case-links" aria-label="Explore Run Activity">
+            <a class="walk-link" href="demos/run-activity/walk.html">User journey <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a>
             <a href="demos/run-activity/?review=1"><svg class="icon" aria-hidden="true"><use href="#notes"/></svg>Design notes</a>
           </nav>
         </article>
       </div>
     </section>
     <section class="installation" id="install" aria-labelledby="install-title">
-      <div><h2 id="install-title">Try it in your project.</h2><p>Start with one interaction or ask for a full UI audit.</p>
-        <a class="lesson" href="learn/" hreflang="zh-Hans"><span>New to it? Walk through one loop yourself <span lang="zh-Hans">（中文）</span></span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></div>
+      <div><h2 id="install-title">Try it in your project.</h2><p>Start with a walkthrough, a reference, or one interaction to improve.</p>
+        <a class="lesson" href="learn/" hreflang="zh-Hans"><span>Learn the method on Run Activity <span lang="zh-Hans">（中文）</span></span><svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></div>
       <div class="command">
         <code id="install-command">npx skills add pandazki/vibe-skills -a codex claude-code -y</code>
         <button type="button" aria-label="Copy install command" title="Copy install command" hidden><svg class="icon" aria-hidden="true"><use href="#copy"/></svg></button>

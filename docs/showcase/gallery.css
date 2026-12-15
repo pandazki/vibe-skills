@@ -210,9 +210,10 @@ figure p { max-width: 40ch; margin-top: 12px; }
   .try-demo { min-height: 40px; margin-block: -10px; }
   figure p { font-size: 13px; margin-top: 8px; }
   .notebook[data-ready] .case-stage { grid-template-rows: repeat(8, auto); }
-  .notebook[data-ready] .spread { grid-row: 2 / span 6; }
-  .notebook[data-ready] .case-links { position: static; grid-row: 8; }
-  .case-links, .notebook[data-ready] .case-links { margin-top: 14px; gap: 22px; }
+  .notebook[data-ready] .case-intro { grid-row: 2; }
+  .notebook[data-ready] .spread { grid-row: 3 / span 6; }
+  .notebook[data-ready] .case-links { position: static; grid-row: 1; }
+  .study .case-links, .notebook[data-ready] .case-links { margin-top: -10px; margin-bottom: 10px; gap: 22px; }
   .case-links a { min-height: 44px; }
   .installation { padding: 30px 2px 40px; }
   .command { width: 100%; gap: 12px; padding: 8px 8px 8px 13px; }
@@ -236,4 +237,29 @@ figure p { max-width: 40ch; margin-top: 12px; }
 @media (forced-colors: active) {
   .notebook, .case-switch, .print, .study, .command button { border: 1px solid CanvasText; }
   .case-switch a[aria-selected="true"] { outline: 2px solid Highlight; }
+}
+
+/* The walkthroughs use the same evidence renderer as a local audit. */
+.case-links .walk-link { color: var(--ink); font-weight: 600; }
+.walk-site .walk { --walk-fill:#202020; --walk-accent:var(--ink); --walk-line:#444; --walk-dim:#c3c2bd; }
+.walk-site .walk h3, .walk-decision h2 { font:400 clamp(36px,4.1vw,68px)/1.05 var(--serif); letter-spacing:-.018em; }
+.walk-site .walk h3 { flex:1 1 400px; }
+.walk-site .walk .walk-intent { max-width:68ch; margin:12px 0 30px; }
+.walk-site .walk small { font-size:12px; }
+.walk-nav { display:flex; align-items:center; gap:clamp(16px,3vw,42px); margin:22px 0; font-size:14px; color:#bbb; }
+.walk-nav a { padding:12px 0; border-bottom:1px solid transparent; }
+.walk-nav [aria-current=page] { color:var(--ink); border-color:currentColor; }
+.walk-nav a:hover, .walk-site .masthead a:hover, .walk-decision a:hover { text-decoration:underline; }
+.walk-decision { display:grid; grid-template-columns:1fr 1fr; gap:24px; padding:42px 1%; }
+.walk-decision h2 { margin:10px 0; font-size:clamp(34px,3vw,52px); }
+.walk-decision p:not(.route) { color:#cdccc9; max-width:54ch; line-height:1.55; }
+.walk-decision a { display:inline-block; padding:14px 14px 14px 0; font-size:14px; }
+@media(max-width:890px) and (min-width:601px) {
+  .notebook[data-ready] .case-links { position:static; grid-row:auto; justify-content:flex-end; margin-top:16px; }
+}
+@media(max-width:650px) {
+  .walk-nav { font-size:13px; justify-content:space-between; gap:6px; margin:10px 0 18px; }
+  .walk-decision { grid-template-columns:1fr; gap:5px; padding:26px 0; }
+  .walk-site .masthead nav { gap:10px; }
+  .walk-site .brand { font-size:15px; }
 }

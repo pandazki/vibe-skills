@@ -16,6 +16,7 @@ from ledger_media import evidence_path, media_kind
 from ledger_fit import INTAKE_FILE, read_intake
 from ledger_intake import confirm_intake, require_intake
 from ledger_product import product_issues
+from ledger_walk import validate_walks, walk_only, replay_issues
 from ledger_view import ENTRY_STATES, STORY_STATES, write_dashboard
 
 
@@ -258,6 +259,7 @@ class Ledger:
                     self.error(f"{location}.entries", f"未知条目（{entry}）")
             self.evidence_list(story, "evidence", location, required=result == "passed")
 
+        validate_walks(self)
         self.errors.extend(note_issues(self))
         self._checked_all_notes = "takeNotes" in self.data
 
@@ -294,6 +296,7 @@ class Ledger:
         if self.reference_intake or not self._checked_all_notes or "continuityPlan" in self.data:
             reported = set(self.errors)
             issues.extend(msg for msg in note_issues(self, finishing=True) if msg not in reported)
+        issues.extend(replay_issues(self.data))
         issues.extend(control_issues(self))
         return issues
 
@@ -445,16 +448,27 @@ def run(command, root, scope=None, *, key=None, section=None, batch_file=None, l
         issues = []
         if ledger.data.get("scope") == "product":
             issues = product_issues(ledger, planning=True) + inventory_issues(ledger, planning=True)
+        if not issues and ledger.data.get("walks"):
+            validate_walks(ledger)
+            issues = ledger.errors
         if not issues:
             issues = prepare_note(ledger, key)
         if not issues:
+            if ledger.data.get("walks"):
+                print("请按本次回执复走。时序或焦点预测需在改动前锁定 temporal、录像和 continuityPlan；复验填写 controlSurfaces。")
             print(f"{key} 的对象、差距和预测已锁定，可以动手或派工。")
         return report_issues(issues, limit)
     if command == "plan" and scope == "interaction":
         raise ValueError("plan 用于产品路线；单项走查使用 check")
     if command == "next":
+        if walk_only(ledger.data):
+            ledger.validate()
+            if not ledger.errors:
+                print("只读走查 · 用 walk 查看旅程和未验证的步骤。")
+            return report_issues(ledger.errors, limit)
         # Leave full reference and video validation to finish.
         def unprepared():
+            yield from replay_issues(ledger.data)
             yield from control_issues(ledger, check_images=False)
             for row in object_rows(ledger.data.get("entries")):
                 if row.get("status") in CHANGED:
@@ -473,13 +487,19 @@ def run(command, root, scope=None, *, key=None, section=None, batch_file=None, l
             return report_issues(issues, limit)
         print("产品路线检查通过。可进入试做；实际任务和视觉仍待验证。")
         return 0
-    finish_issues = ledger.finish_issues()
-    if command in {"render", "finish"}:
+    if command == "walk" and not ledger.data.get("walks"):
+        raise ValueError("在 audit.json 的 walks 登记至少一条旅程，见 references/walk.md")
+    standalone = walk_only(ledger.data) and command != "finish"
+    finish_issues = [] if standalone else ledger.finish_issues()
+    if command in {"walk", "render", "finish"}:
         path = write_dashboard(root, ledger.data, ledger.media, ledger.errors, finish_issues, DETAILS, ledger.gaps)
         print(f"已生成 {path}")
     issues = ledger.errors + (finish_issues if command == "finish" else [])
     if issues:
         return report_issues(issues, limit)
+    if standalone or command == "walk":
+        print(f"旅程结构检查通过，共 {len(ledger.data.get('walks', []))} 条。实走范围见各步依据。")
+        return 0
     counts = Counter(row.get("status") for row in object_rows(ledger.data["entries"]))
     action = {"check": "台账检查通过", "finish": "终验通过", "render": "台账已更新"}[command]
     print(f"{action}。已复核 {counts['accepted'] + counts['keep']} / {sum(counts.values())} 项"
@@ -489,7 +509,7 @@ def run(command, root, scope=None, *, key=None, section=None, batch_file=None, l
 
 def main():
     parser = argparse.ArgumentParser(description="维护本地界面走查证据台账")
-    parser.add_argument("command", choices=("init", "plan", "inventory", "next", "origins", "get", "apply", "brief", "render", "check", "finish"))
+    parser.add_argument("command", choices=("init", "walk", "plan", "inventory", "next", "origins", "get", "apply", "brief", "render", "check", "finish"))
     parser.add_argument("audit_dir", type=Path, metavar="台账目录")
     parser.add_argument("--scope", choices=("interaction", "product"),
                         help="产品级走查使用 product；记录后继续沿用，不能降级")

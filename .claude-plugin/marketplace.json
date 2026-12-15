@@ -5,14 +5,14 @@
     "email": "onlrrr@gmail.com"
   },
   "metadata": {
-    "description": "Skills for reference-led UI refinement and contextual illustration.",
-    "version": "2.5.0"
+    "description": "User journey walkthroughs, UI refinement and contextual illustration.",
+    "version": "2.6.0"
   },
   "plugins": [
     {
       "name": "bruh-take-notes",
       "source": "./bruh-take-notes",
-      "description": "Study visual references, credit the designers, and refine UI in the product’s own design language. Includes optional affectUI and Beautiful UI editions."
+      "description": "Walk user journeys with real screenshots, diagnose UX friction, or refine UI against references and replay the same task. Includes affectUI and Beautiful UI editions."
     },
     {
       "name": "contextual-illustrator",

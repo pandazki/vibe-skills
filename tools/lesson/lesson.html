@@ -4,10 +4,10 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#141414">
-<title>Bruh! Take notes. · 入门：不争论好不好看，只量差多少</title>
-<meta name="description" content="在真实页面上亲手走一圈「定、量、改、评」，学会用 Bruh! Take notes. 这个界面优化 skill。">
+<title>Bruh, Take Notes. · 从用户旅程到界面改进</title>
+<meta name="description" content="先走用户旅程，再在真实页面上做一轮「定、量、改、评」，学会用 Bruh, Take Notes. 这个界面优化 skill。">
 <link rel="icon" href="data:,">
-<link rel="stylesheet" href="../showcase/gallery.css?v=learn1">
+<link rel="stylesheet" href="../showcase/gallery.css?v=walk1">
 <style>
 {{CSS}}
 </style>
@@ -21,25 +21,25 @@
   <symbol id="down" viewBox="0 0 20 20"><path d="M10 3v14m-6-6 6 6 6-6"/></symbol>
 </svg>
 <header class="masthead">
-  <a class="brand" href="../" lang="en"><svg class="brand-mark" aria-hidden="true"><use href="#notebook"/></svg>Bruh! Take notes.</a>
+  <a class="brand" href="../" lang="en"><svg class="brand-mark" aria-hidden="true"><use href="#notebook"/></svg>Bruh, Take Notes.</a>
   <nav aria-label="Site" lang="en"><a class="repository" href="https://github.com/pandazki/vibe-skills">GitHub <svg class="icon" aria-hidden="true"><use href="#external"/></svg></a><a class="learn-link" href="./" aria-current="page">Learn</a><a class="install-link" href="../#install">Install skill <svg class="icon" aria-hidden="true"><use href="#down"/></svg></a></nav>
 </header>
 
 <main id="top">
 <header class="intro">
-  <h1>不争论好不好看，<br><em>只量差多少。</em></h1>
-  <p>一个给 Claude Code 和 Codex 用的界面优化 skill。它不替你裁定审美，只做一件能验证的事：对着你认可的那个设计，量出差距，改小，再量一次。</p>
+  <h1>先走一遍，<br><em>再看怎么改。</em></h1>
+  <p>让 Codex 或 Claude Code 从入口走到结果，看看用户要在哪一步猜。你可以停在只读走查，也可以选一个值得借鉴的做法，改完再沿原路验证。</p>
 </header>
 <section class="opening" aria-label="这一页讲什么">
   <div>
     <q>Bruh，你看看人家这一下做得多好。而你呢？</q>
-    <p>名字是一句吐槽，也是整个方法。「人家」是你指定的对象，「而你呢」是差距。</p>
+    <p>先问用户来办什么事，再问这句话。「人家」是你指定的对象，「而你呢」是差距。</p>
   </div>
   <div>
     <p class="route">读完这一页，你能</p>
     <ol class="gains">
-      <li>说清它为什么不评「好不好看」</li>
-      <li>在两个真页面上亲手走完一圈：定、量、改、评</li>
+      <li>区分实走结果、源码、需求、推测与尚未验证的部分</li>
+      <li>先走用户的任务，再做一轮「定、量、改、评」</li>
       <li>看懂 agent 交回来的走查网页，知道先看哪里</li>
       <li>知道怎么开口，以及它会对着什么改</li>
     </ol>
@@ -47,7 +47,7 @@
   </div>
 </section>
 <nav class="contents" id="top-nav" aria-label="本页目录">
-  <a href="#try">先试一下</a>
+  <a href="#try">走用户旅程</a>
   <a href="#words">五个词</a>
   <a href="#lab">走一圈</a>
   <a href="#walk">读走查网页</a>
@@ -59,10 +59,10 @@
 
 <section class="part" id="try">
   <header class="part-head">
-    <div><p class="route">01 · 先试一下</p><h2>同一个页面，两个问题</h2></div>
+    <div><p class="route">01 · 走 · Walk</p><h2>点了重试，就成功了吗？</h2></div>
     <div class="prose">
       <p>Relay 是一个示例产品，用来看管自动化任务。它有两个相邻的页面。Overview 仪表盘是上一轮改版做好的，团队看过，说「这版对了」。Run activity 还是老样子，团队觉得它哪里不对，又说不上来。</p>
-      <p>下面就是那个 Run activity 页。它是真的页面，可以点，可以输入。先回答第一个问题。</p>
+      <p>在下面的 Run activity 里找第一条失败记录，读原因，试着重试。如果点错了，能撤销吗？沿途留意五件事。动机是什么、看见什么、怎么选、收到什么反馈、能否恢复。</p>
     </div>
   </header>
   <div class="notebook book needs-js">
@@ -78,7 +78,7 @@
   <header class="part-head">
     <div><p class="route">02 · 五个词</p><h2>把刚才那件事说准</h2></div>
     <div class="prose">
-      <p>刚才那一下里，五样东西已经到齐了。skill 的开头用五个字母把它们固定下来，后面每份文档、每个工具、每张表都只用这几个词。每一行先是原文，再是它在 Relay 里指什么。</p>
+      <p>走完以后，如果要动手改，就需要一个明确的对照。skill 的开头用五个字母把它们固定下来，后面每份文档、每个工具、每张表都只用这几个词。每一行先是原文，再是它在 Relay 里指什么。</p>
     </div>
   </header>
   <div class="terms-block">
@@ -91,8 +91,13 @@
   </div>
   <p class="terms-source">定义和最后三行是 SKILL.md「原点」一节的原文。</p>
 
-  <h3>一圈四步，每一步防一种偏差</h3>
+  <h3>先走任务，再为一条差距走一圈</h3>
   <ol class="ring">
+    <li>
+      <h4><span class="step">走</span>用户在哪一步需要猜？</h4>
+      <p>留下主线、分支和每一步的证据。</p>
+      <p class="without">只看最后一张图，会漏掉消失的提示，也不知道原来的恢复路径能不能用。</p>
+    </li>
     <li>
       <h4><span class="step">定</span>对着什么，借哪一面</h4>
       <p>留下对象 T 和对齐面 A。</p>
@@ -124,7 +129,7 @@
   <header class="part-head">
     <div><p class="route">03 · 亲手走一圈</p><h2>把 Run activity 对回 Overview</h2></div>
     <div class="prose">
-      <p>真实使用时，这四步是 agent 做的，你负责定对象和看结果。这里换你做一遍，之后它交回来的东西，你就知道该怎么看。</p>
+      <p>刚刚已经走过原版。真实使用时，下面四步是 agent 做的，你负责定对象和看结果。这里换你做一遍，之后它交回来的东西，你就知道该怎么看。</p>
       <p>页面是真的，探针就是 skill 里的那一个，读数是在你的浏览器里现量的。命令和它们的输出，是 2026-12-10 那次真实走查里的原文。</p>
     </div>
   </header>
@@ -150,7 +155,7 @@
   <h3>真实使用时，谁做什么</h3>
   <ul class="three">
     <li><b>你</b><span>指出对象，或者确认 agent 在项目里找到的那一个。说清范围和这次动多深。最后看走查网页，决定哪些通过、哪些再来一圈。</span></li>
-    <li><b>agent</b><span>读懂对象，量差距，写预测，动手或派工。改完亲自回到同一个对象再量，把结论写进台账。</span></li>
+    <li><b>agent</b><span>先走任务，再读懂对象，量差距，写预测，动手或派工。改完亲自回到同一个对象再量，把结论写进台账。</span></li>
     <li><b>脚本</b><span>在项目里找规范，读两边的数，锁回执，检查每一步有没有留下东西。有没有人真的看过，它查不出来。</span></li>
   </ul>
 </section>
@@ -160,13 +165,14 @@
     <div><p class="route">04 · 读走查网页</p><h2>它交回来的那一页，按这个顺序看</h2></div>
     <div class="prose">
       <p>走查会留下一个网页，第一轮盘点完就可以交给你。它离线就能打开，整个目录可以一起发给别人。它是给你追踪和审查用的：不用重测，就能判断每条差距是不是真的变小了。</p>
-      <p>下面是 Relay 这次走查交回来的那一页，嵌在这里。按顺序点这六项，页面会跳到对应的位置。</p>
+      <p>下面是 Relay 这次走查交回来的那一页，嵌在这里。按顺序点这七项，页面会跳到对应的位置。</p>
     </div>
   </header>
   <div class="notebook book walk needs-js">
     <div class="book-bar">
     <ol class="tour segmented" id="tour" aria-label="按这个顺序看">
       <li><button type="button" data-hash="top"><b>这一轮对着什么</b><span>顶部写着范围、改动深度和对齐对象，以及对象是你指定的还是这一轮选定的。对象不对，下面的条目都不必看了。</span></button></li>
+      <li><button type="button" data-hash="walks"><b>用户旅程</b><span>看第一行、读超时原因、重试。展开「如果重试错了」，切换改前改后，点截图放大。点下面的条目能追到设计决定。</span></button></li>
       <li><button type="button" data-hash="overview"><b>总览</b><span>每条差距一行：对着什么、改前差在哪、预测、改后实测、进度。最后一行是「保留」，不改也要写明依据。读完这张表，就知道哪几行值得点开。</span></button></li>
       <li><button type="button" data-hash="page-study"><b>整页的对照</b><span>改前一眼能答的问题，改完还能不能答，要点几下。这里有三个问题，第三个「它为什么失败」从点一下变成了不用点。</span></button></li>
       <li><button type="button" data-hash="entry-run-detail"><b>证据条目</b><span>每条一张卡：对象、改前、改后三栏实拍，差距和再量写在各自的图下面，探针读数可以展开。右上角四格显示这一行走到了哪一步。</span></button></li>
@@ -176,7 +182,7 @@
       <nav class="case-links" aria-label="走查网页"><a href="../demos/run-activity/audit/">单独打开这一页 <svg class="icon" aria-hidden="true"><use href="#arrow"/></svg></a></nav>
     </div>
     <div class="book-body walk-body">
-      <p class="tour-note" id="tour-note" role="status">按顺序点上面的六项，这里会说明每一处该看什么。</p>
+      <p class="tour-note" id="tour-note" role="status">按顺序点上面的七项，这里会说明每一处该看什么。</p>
       <div class="walk-frame"><iframe id="walk-frame" title="Relay 这次走查交回来的走查网页"></iframe></div>
     </div>
   </div>
@@ -192,7 +198,7 @@
 
 <section class="part" id="ask">
   <header class="part-head">
-    <div><p class="route">05 · 怎么开口</p><h2>你怎么说，它就对着什么改</h2></div>
+    <div><p class="route">05 · 怎么开口</p><h2>你想看现状，还是继续改？</h2></div>
     <div class="prose">
       <p>带着参考来，想让它找一个参考，或者只是想把现有界面再打磨一下，都可以用它。装好以后不用记命令，直接说要做什么。你的说法里已经带着对象和对齐面，点开下面几句看看它会怎么理解。</p>
     </div>
@@ -219,6 +225,10 @@
     </div>
     <div>
       <h3>没有参考</h3>
+      <details class="say" name="say">
+        <summary>带我走一遍失败重试。只看哪里不清楚，先别改。</summary>
+        <dl><dt>起点</dt><dd>真实入口和本次要办的事。可以没有参考。</dd><dt>交付</dt><dd>主线、误操作和恢复分支。逐步标出实走、源码、需求、推测或未验证。用 ledger.py walk 生成只读报告，产品保持原样。</dd></dl>
+      </details>
       <details class="say" name="say">
         <summary>把刚写的导出弹窗再优化一下。</summary>
         <dl><dt>对象 T</dt><dd>先在项目里找：成文的规范、token、组件示例，加上你明确说过满意的实现。</dd><dt>对齐面 A</dt><dd>项目自己的视觉和交互做法。</dd><dt>接下来</dt><dd>项目里量不到的地方，比如从没做过的长任务进度，它才停下来问你要不要往外看，并给一到三个候选。</dd></dl>
@@ -292,7 +302,7 @@
     <li><b>它不评对象本身</b><span>对象好不好由你决定。对象选错了，它会很认真地朝错的方向优化。所以「定」那一步值得你多看一眼。</span></li>
     <li><b>探针只读得出外观和布局</b><span>字体、颜色、边线、间距和顺序它能读。行为、时序、焦点落在哪、文案有没有说清，要亲手操作。它只读网页的 DOM；原生应用要用平台的布局检测器，或者同视口实拍并排比。</span></li>
     <li><b>脚本查不出有没有人真的看过</b><span>它能查每一步有没有留下东西：对象的笔记、改前实拍、回执、验收结论。图里是什么，预测是否真的成立，要有人打开图、亲手做一遍。</span></li>
-    <li><b>Relay 这次走查，看的是 agent</b><span>它是 agent 在一个 1440 × 900 的 WebKit 窗口里跑的，验收那几句也是它亲手操作以后写的。别的浏览器和窄屏没有走。在你的项目里，最后那一眼该由你来看。</span></li>
+    <li><b>Relay 这次走查，看的是 agent</b><span>原始验收在 1440 × 900 的 WebKit 上完成。新增旅程图在相同尺寸的 Chromium 复走，展示本地演示数据，不代表真实用户研究。在你的项目里，最后那一眼该由你来看。</span></li>
   </ul>
 </section>
 
@@ -302,7 +312,7 @@
   </header>
   <ol class="quiz" id="quiz-list">
     <li data-answer="b">
-      <p class="q">你说「帮我弄好看点」。项目里没有规范，也没有你认可过的页面。它第一步该做什么？</p>
+      <p class="q">原任务已经走过，项目里没有规范，也没有你认可过的页面。接下来怎么定对象？</p>
       <div class="choices">
         <button type="button" class="choice" data-value="a">换一套更现代的配色和圆角，先给你看效果</button>
         <button type="button" class="choice" data-value="b">说明项目里查过什么、缺什么，给一到三个方向请你选</button>
@@ -369,6 +379,7 @@
     <div><dt>对齐面（A）</dt><dd>这一次向对象借的属性。对齐面以外的归项目自己。</dd></div>
     <div><dt>差距（Δ）与 Δ′</dt><dd>在对齐面上，现状和对象之间别人能复验的不同。改完再量到的叫 Δ′。</dd></div>
     <div><dt>预测（P）</dt><dd>动手前写下的一句话：改完重做哪个动作，会看到什么。</dd></div>
+    <div><dt>走 · Walk</dt><dd>从用户入口实际走到结果，分支走到恢复或受阻。只读时单独交付，改进后沿同一条路径复验。</dd></div>
     <div><dt>台账</dt><dd>记录这一圈的那份 audit.json。一行是一条差距。</dd></div>
     <div><dt>走查网页</dt><dd>从台账生成的 index.html，给你追踪和审查用。</dd></div>
     <div><dt>回执</dt><dd>动手前用 brief 锁下的一份记录：这一行这一次修订的对象、差距、预测和改前实拍。</dd></div>

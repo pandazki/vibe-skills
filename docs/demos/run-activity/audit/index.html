@@ -117,6 +117,66 @@ td:last-child{min-width:104px}
 @media(max-width:560px){.filter{grid-template-columns:repeat(2,minmax(0,1fr))}.filter-field:first-child{grid-column:1/-1}.comparison,.comparison.with-reference{grid-template-columns:minmax(0,1fr)}}
 @media(max-width:380px){.filter{grid-template-columns:minmax(0,.8fr) minmax(0,1.2fr)}}
 </style>
+<style>.walk{container-type:inline-size;overflow-wrap:anywhere;--walk-line:var(--line,#484848);--walk-dim:var(--muted,#c0bfbb);--walk-fill:white;--walk-accent:var(--accent,#f6f4ef);background:var(--walk-fill);padding:clamp(16px,2.3vw,32px);border:1px solid var(--walk-line);border-radius:12px;scroll-margin-top:16px}
+.walk+.walk{margin-top:24px}
+.walk header,.walk footer{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:12px}
+.walk h3,.walk p,.walk ol{margin:0}
+.walk h3{font-size:21px;line-height:1.3}
+.walk .walk-intent{margin:8px 0 22px;color:var(--walk-dim);max-width:78ch}
+.walk-switch{display:flex;gap:3px;border:1px solid var(--walk-line);padding:3px;border-radius:8px}
+.walk-switch button{border:0;color:inherit;font:inherit;font-size:14px;background:none;padding:7px 18px;border-radius:5px;cursor:pointer;min-height:36px}
+.walk-switch [aria-pressed=true]{color:var(--walk-fill);background:var(--walk-accent);font-weight:600}
+.walk[data-active-version=before] [data-capture=after],.walk[data-active-version=after] [data-capture=before]{visibility:hidden;pointer-events:none}
+.walk-lane{display:grid;gap:35px 36px;list-style:none;padding:0;grid-template-columns:var(--columns,1fr)}
+.walk-lane li{scroll-margin-top:24px;position:relative;min-width:0;display:grid;grid-template-columns:minmax(0,1fr);align-content:start;gap:7px}
+.walk-lane li:target{outline:2px solid var(--walk-accent);outline-offset:5px}
+.walk-lane [data-capture]{grid-area:1/1;display:grid;grid-template-rows:subgrid;grid-row:1/span 4;align-items:start;min-width:0}
+.walk-lane li+li:before{content:var(--direction,"↓");position:absolute;font-size:20px;left:var(--dx,2px);top:var(--dy,-34px);color:var(--walk-dim)}
+.walk .walk-num{position:absolute;top:2px;left:0;color:var(--walk-dim);font:500 13px/1.6 ui-monospace,monospace;text-decoration:none}
+.walk .walk-num:hover{text-decoration:underline}
+.walk .walk-action{padding-left:29px;font-size:16px;font-weight:600;line-height:1.55}
+.walk-shot,.walk-placeholder{display:grid;place-items:center;aspect-ratio:16/10;width:100%;border:1px solid var(--walk-line);border-radius:6px;overflow:hidden;color:var(--walk-dim);background:color-mix(in srgb,currentColor 6%,transparent)}
+.walk-shot{cursor:zoom-in}
+.walk-shot img{display:block;width:100%;height:100%;object-fit:contain;min-height:0;min-width:0}
+.walk-shot:hover{outline:2px solid var(--walk-accent)}
+.walk-result,.walk-question,.walk-lane li>a:not(.walk-num),.walk footer a{font-size:14px;line-height:1.55}
+.walk-question{border-left:2px solid var(--walk-accent);padding-left:10px}
+.walk small,.walk-branch span{font-size:13px;color:var(--walk-dim);font-weight:400}
+.walk-branch,.walk footer{border-top:1px solid var(--walk-line);margin-top:20px;padding-top:14px}
+.walk-branch summary{font-size:15px;font-weight:600;cursor:pointer;min-height:32px}
+.walk-branch span{margin-left:12px}
+.walk-branch[open] summary{margin-bottom:10px}
+.walk-dialog{max-width:96vw;width:fit-content;max-height:96dvh;background:#171717;color:white;border:none;padding:12px;border-radius:10px}
+.walk-dialog::backdrop{background:#101010d9}
+.walk-dialog img{display:block;max-width:100%;max-height:76dvh;object-fit:contain;margin:auto}
+.walk-dialog div{display:flex;align-items:center;gap:16px;justify-content:space-between;padding-bottom:8px;font:14px/1.45 system-ui}
+.walk-dialog button{font:24px/1 system-ui;padding:6px 10px;cursor:pointer;border:none;border-radius:6px;color:inherit;background:#333}
+/* Keep each route in a single row or a single column. Never point off the left edge of a wrapped row. */
+.walk .walk-gaps{margin:-8px 0 17px;color:var(--walk-dim);font-size:14px}
+.walk-lane:has(> :nth-child(5)) :is(.walk-shot,.walk-placeholder),.walk-lane li:only-child{max-width:540px}
+@container (min-width:556px){
+  .walk-lane:has(> :nth-child(2):last-child){--columns:repeat(2,minmax(0,1fr));--direction:"→";--dx:-28px;--dy:1px}
+}
+@container (min-width:706px){
+  .walk-lane:has(> :nth-child(3):last-child){--columns:repeat(3,minmax(0,1fr));--direction:"→";--dx:-28px;--dy:1px}
+}
+@container (min-width:916px){
+  .walk-lane:has(> :nth-child(4):last-child){--columns:repeat(4,minmax(0,1fr));--direction:"→";--dx:-28px;--dy:1px}
+}
+@container (max-width:555px){
+  .walk-branch span{display:block;margin:4px 0 0 17px}
+}
+/* On a long vertical route, put the result beside its capture and keep the next action in view. */
+@container (min-width:706px){
+  .walk-lane:has(> :nth-child(5)),.walk-lane:has(> :only-child){--thumb:clamp(220px,30%,340px);--indent:calc(var(--thumb) + 24px)}
+  .walk-lane:is(:has(> :nth-child(5)),:has(> :only-child)) li{max-width:none}
+  .walk-lane:is(:has(> :nth-child(5)),:has(> :only-child)) [data-capture]{
+    grid-row:1;grid-template-columns:var(--thumb) minmax(0,1fr);grid-template-rows:auto auto 1fr;gap:8px 24px
+  }
+  .walk-lane:is(:has(> :nth-child(5)),:has(> :only-child)) :is(.walk-shot,.walk-placeholder){grid-area:1/1/4/2}
+  .walk-lane:is(:has(> :nth-child(5)),:has(> :only-child)) .walk-num{left:var(--indent)}
+}
+</style>
 </head>
 <body>
 <main>
@@ -124,10 +184,11 @@ td:last-child{min-width:104px}
   <p>终验通过</p>
   <h1>Run activity 页 · 向已认可的 Overview 仪表盘对齐</h1>
 <dl class="hero-details"><dt>范围</dt><dd>局部 · Run activity 页</dd><dt>改动深度</dt><dd>Refine</dd><dt>对齐对象</dt><dd>用户没指定，本轮选定<ul><li>project://dashboard.html</li></ul></dd><dt>构建版本</dt><dd>runs.html · 对齐后</dd></dl>
-  <nav aria-label="台账目录"><a href="#overview">总览</a><a href="#entries">证据条目</a><a href="#stories">最终用户故事</a><a href="#inventory">走查清单</a></nav>
+  <nav aria-label="台账目录"><a href="#walks">用户旅程</a><a href="#overview">总览</a><a href="#entries">证据条目</a><a href="#stories">最终用户故事</a><a href="#inventory">走查清单</a></nav>
   <dl class="metrics" aria-label="走查进度"><div><dt>已复核 / 全部条目</dt><dd>9 / 9</dd></div><div><dt>已验收变更</dt><dd>8</dd></div><div><dt>保留</dt><dd>1</dd></div><div><dt>待处理</dt><dd>0</dd></div><div><dt>已实现待验收</dt><dd>0</dd></div><div><dt>阻塞</dt><dd>0</dd></div><div><dt>通过的用户故事</dt><dd>1</dd></div></dl>
 
 </header>
+<section id="walks"><h2>用户旅程</h2><article class="walk" id="walk-run-activity" data-active-version="before"><header><h3>重试失败的 Payments sync</h3><div class="walk-switch" role="group" aria-label="旅程版本"><button type="button" data-moment="before" aria-pressed="true">改前</button><button type="button" data-moment="after" aria-pressed="false">改后</button></div></header><p class="walk-intent">值班员要弄清 #49177 失败的原因，重试后确认任务处于什么状态。</p><ol class="walk-lane"><li id="walk-run-activity.list"><a class="walk-num" href="#walk-run-activity.list">01</a><div data-capture="before"><p class="walk-action">打开 Run activity</p><a class="walk-shot" href="media/walk-list-before.webp" aria-label="放大 · 打开 Run activity"><img loading="lazy" src="media/walk-list-before.webp" alt="第一行标为 Failed，每条运行都要点 View 看详情。"></a><p class="walk-result">第一行标为 Failed，每条运行都要点 View 看详情。</p><small>实走</small></div><div data-capture="after"><p class="walk-action">打开 Run activity</p><a class="walk-shot" href="media/walk-list-after.webp" aria-label="放大 · 打开 Run activity"><img loading="lazy" src="media/walk-list-after.webp" alt="最近一次失败已展开，其余成功项收起。"></a><p class="walk-result">最近一次失败已展开，其余成功项收起。</p><small>实走</small></div><a href="#entry-status-label">每一行都有一枚彩色胶囊，失败的不比成功的显眼 →</a></li><li id="walk-run-activity.cause"><a class="walk-num" href="#walk-run-activity.cause">02</a><div data-capture="before"><p class="walk-action">点击第一行的 View</p><a class="walk-shot" href="media/walk-cause-before.webp" aria-label="放大 · 点击第一行的 View"><img loading="lazy" src="media/walk-cause-before.webp" alt="弹窗解释了 30 秒超时，底部提供 Retry run。"></a><p class="walk-result">弹窗解释了 30 秒超时，底部提供 Retry run。</p><small>实走</small></div><div data-capture="after"><p class="walk-action">直接读第一行</p><a class="walk-shot" href="media/walk-cause-after.webp" aria-label="放大 · 直接读第一行"><img loading="lazy" src="media/walk-cause-after.webp" alt="不用打开弹窗就能读到超时原因和 Retry。"></a><p class="walk-result">不用打开弹窗就能读到超时原因和 Retry。</p><small>实走</small></div><a href="#entry-run-detail">失败原因要点 View 进弹窗才看得到 →</a></li><li id="walk-run-activity.retry"><a class="walk-num" href="#walk-run-activity.retry">03</a><div data-capture="before"><p class="walk-action">点击 Retry run</p><a class="walk-shot" href="media/walk-retry-before.webp" aria-label="放大 · 点击 Retry run"><img loading="lazy" src="media/walk-retry-before.webp" alt="提示声称重试成功，列表显示 Queued。任务仍在排队。"></a><p class="walk-result">提示声称重试成功，列表显示 Queued。任务仍在排队。</p><small>实走</small></div><div data-capture="after"><p class="walk-action">点击 Retry</p><a class="walk-shot" href="media/walk-retry-after.webp" aria-label="放大 · 点击 Retry"><img loading="lazy" src="media/walk-retry-after.webp" alt="原行显示 Retry queued，旁边可以撤销。"></a><p class="walk-result">原行显示 Retry queued，旁边可以撤销。</p><small>实走</small></div><a href="#entry-retry-receipt">重试的回执是 3 秒后消失的提示，写着成功，不能撤销 →</a></li></ol><details class="walk-branch"><summary>如果重试错了，能撤销吗？<span>↳ 从主线 03</span></summary><ol class="walk-lane"><li id="walk-run-activity.undo"><a class="walk-num" href="#walk-run-activity.undo">01</a><div data-capture="before"><p class="walk-action">重新打开 View</p><a class="walk-shot" href="media/walk-undo-before.webp" aria-label="放大 · 重新打开 View"><img loading="lazy" src="media/walk-undo-before.webp" alt="弹窗显示 Queued，只能关闭。"></a><p class="walk-result">弹窗显示 Queued，只能关闭。</p><small>实走</small></div><div data-capture="after"><p class="walk-action">点击 Undo retry</p><a class="walk-shot" href="media/walk-undo-after.webp" aria-label="放大 · 点击 Undo retry"><img loading="lazy" src="media/walk-undo-after.webp" alt="该行恢复 Failed，可以再次点 Retry。"></a><p class="walk-result">该行恢复 Failed，可以再次点 Retry。</p><small>实走</small></div><a href="#entry-retry-receipt">重试的回执是 3 秒后消失的提示，写着成功，不能撤销 →</a></li></ol></details><footer><small>本地演示 · Chromium 1440 × 900 · 英文 · 复走于 2026-12-15 · before.html → after.html</small><a href="#story-retry-failed">查看终验故事 →</a></footer></article></section>
 <section id="overview" aria-labelledby="overview-title"><h2 id="overview-title">总览</h2><p class="lede">一行是一条差距走过的一圈：对着什么，差在哪，预测什么，实测如何。点条目名看实拍。</p><div class="table-wrap"><table><thead><tr><th scope="col">条目</th><th scope="col">对着什么</th><th scope="col">改前差在哪</th><th scope="col">预测改完会看到什么</th><th scope="col">改后实测</th><th scope="col">进度</th></tr></thead><tbody><tr><th scope="row"><a href="#entry-page-shell">外壳和标题块跟 Overview 对不上，切页时标题下移 67px</a><span class="entry-id">Run activity 页 · 默认、日期范围展开、失败运行展开、重试之后</span></th><td>project://dashboard.html · dashboard.html，默认状态，1440 × 900</td><td>默认状态。Run activity 还是旧外壳：紫色标志，白色侧栏宽 210px，顶上一条面包屑栏。标题上沿在 91px，Overview 的在 24px，从侧栏切过来标题下移 67px。标题下面是一句 Review workflow runs and retry failures.，Overview 在同一位置写的是所选区间的起止日期。<p>探针 47 处差异</p></td><td>同一视口先后打开两页：标题上沿都在 24px、左沿都在 222.5px，日期范围按钮上沿 33.5px、右沿距视口 34.5px，侧栏都宽 188px。探针在 rail、brand、title、subtitle、range 上不再报差异。</td><td>标题块和侧栏与 Overview 重合，五个共用基准逐项相同：24、222.5、33.5、34.5、188。探针只剩 1 处：当前导航项离标题下面那一行 76px，Overview 是 37px，因为 Run activity 是侧栏的第二项。这一处保留。<p>探针 1 处差异</p></td><td><span class="tag accepted">已验收</span></td></tr><tr><th scope="row"><a href="#entry-date-range">日期范围是浏览器菜单，选之前看不到起止日期</a><span class="entry-id">Run activity 页 · 默认、日期范围展开、失败运行展开、重试之后</span></th><td>project://dashboard.html · dashboard.html，点开右上角的 Last 7 days 之后</td><td>点右上角的 Last 7 days。Run activity 弹出的是浏览器菜单，只列 Last 7 days 和 Last 30 days 两个名字；Overview 的列表在每个名字下面写着起止日期，已选项带勾。浏览器菜单由系统绘制，截图里是它聚焦时收起的样子。<p>探针 3 处差异</p></td><td>点开 Last 7 days，出现两个选项，名字下面分别是 Nov 24–30, 2026 和 Nov 1–30, 2026，已选的一项带勾；按 Esc 收起，焦点留在按钮上。</td><td>列表和 Overview 的逐项相同，探针在 option、optionName、optionDates 上没有量出差异。两个选项下面是 Nov 24–30, 2026 和 Nov 1–30, 2026，已选项带勾；按 Esc 后列表收起，焦点在按钮上。<p>探针 0 处差异</p></td><td><span class="tag accepted">已验收</span></td></tr><tr><th scope="row"><a href="#entry-figures">四张数字卡各用一种底色，第二行是套话</a><span class="entry-id">Run activity 页 · 默认、日期范围展开、失败运行展开、重试之后</span></th><td>project://dashboard.html · dashboard.html，默认状态，1440 × 900</td><td>默认状态的四张数字卡。Run activity 每张卡一种底色（紫、绿、粉、橙），右上角是同色的图标块，数字下面是 All workflow attempts、Runs with errors 这类不带信息的说明。Overview 的卡是白底细边，第二行给对照数：35.4 per day、240 succeeded、3.2% of runs。<p>探针 28 处差异</p></td><td>首屏四张卡都是白底细边。前三张的数字和第二行与 Overview 逐字相同：248 和 35.4 per day，96.8% 和 240 succeeded，8 和 3.2% of runs；第四张写 1m 30s 和 5m 41s longest。</td><td>四张卡和 Overview 同款，探针在 metric、metricLabel、metricValue、metricNote 上没有量出差异。前三张与 Overview 逐字相同，第四张是 1m 30s 和 5m 41s longest。<p>探针 0 处差异</p></td><td><span class="tag accepted">已验收</span></td></tr><tr><th scope="row"><a href="#entry-status-label">每一行都有一枚彩色胶囊，失败的不比成功的显眼</a><span class="entry-id">Run activity 页 · 默认、日期范围展开、失败运行展开、重试之后</span></th><td>project://dashboard.html · dashboard.html，默认状态下的 Incident queue</td><td>默认状态的列表。首屏 12 行里 7 行是绿色的 Succeeded 胶囊，5 行是粉色的 Failed 胶囊，两种一样重，扫一眼分不出哪几行要处理。Overview 只给需要人决定的状态上色，Open 是琥珀色标签加一个实心点。<p>探针 10 处差异</p></td><td>首屏的状态列里带底色的标签只有 5 枚，都是琥珀色的 Failed；7 行 Succeeded 是灰色文字。探针在 status 上不再报差异。</td><td>Failed 标签和 Overview 的 Open 同款，探针在 status 上没有量出差异。首屏状态列里带底色的只有 5 枚 Failed，7 行 Succeeded 是灰字；灰字是本页自己的做法，保留。<p>探针 0 处差异</p></td><td><span class="tag accepted">已验收</span></td></tr><tr><th scope="row"><a href="#entry-run-detail">失败原因要点 View 进弹窗才看得到</a><span class="entry-id">Run activity 页 · 默认、日期范围展开、失败运行展开、重试之后</span></th><td>project://dashboard.html · dashboard.html，默认状态下的 Incident queue</td><td>看第一条失败的运行 Payments sync #49177。Run activity 要点这一行的 View，弹窗盖住列表，粉色的 Error 框里写着原因，下面四格重复这一行已有的编号、时间、时长和状态，主操作是紫色的 Retry run。Overview 的第一条待处理事故进页面时已经在行内展开，主操作是墨色。<p>探针 37 处差异</p></td><td>打开 Run activity 不点任何东西，第一行 Payments sync #49177 下面就写着 Timed out after 30 seconds waiting for the payment provider. 和一个墨色的 Retry；点第二条失败，第一条收起，第二条展开。</td><td>第一条失败进页面就展开，原因和墨色的 Retry 在这一行下面。探针在 row、rowName、detail、primary 上没有量出差异，阅读顺序和 Overview 一样，是行名、说明、主操作。点第二条失败 #49175，第一条收起。成功的行不能展开，是有意的。<p>探针 0 处差异</p></td><td><span class="tag accepted">已验收</span></td></tr><tr><th scope="row"><a href="#entry-retry-receipt">重试的回执是 3 秒后消失的提示，写着成功，不能撤销</a><span class="entry-id">Run activity 页 · 默认、日期范围展开、失败运行展开、重试之后</span></th><td>project://dashboard.html · dashboard.html 第 700–705 行；在第一条事故上点 Resolve 之后</td><td>在 Payments sync #49177 的弹窗里点 Retry run。弹窗关闭，右上角出现绿色提示 Run retried successfully，3.2 秒后消失；这一行的胶囊变成 Queued，其实只是排进了队列。没有撤销，焦点落回页面顶部。Overview 处理完一条事故，回执和 Undo 留在那一行里。<p>探针 17 处差异</p></td><td>点第一行的 Retry：同一行里出现 Retry queued 和 Undo retry，标签变成 Queued，标题旁的计数从 8 failed 变成 7 failed，焦点在 Undo retry 上；点 Undo retry，标签、按钮和计数都变回去。</td><td>回执和撤销留在行内，探针在 receipt、undo 上没有量出差异。点 Retry 后这一行显示 Retry queued 和 Undo retry，标签是 Queued，计数 8 failed 变成 7 failed，焦点在 Undo retry；点 Undo retry 后回到 Failed 和 8 failed。等 1.1 秒不撤销，下一条失败 #49175 自动展开。<p>探针 0 处差异</p></td><td><span class="tag accepted">已验收</span></td></tr><tr><th scope="row"><a href="#entry-list-tools">搜索、筛选和计数用的是另一套控件</a><span class="entry-id">Run activity 页 · 默认、日期范围展开、失败运行展开、重试之后</span></th><td>project://dashboard.html · dashboard.html 第 105 行，.data-toggle；第 127 行，.open-count</td><td>列表顶部。Run activity 的搜索框高 38px、圆角 8px；状态筛选是浏览器下拉（All statuses、Succeeded、Failed），只看失败要打开它再选；标题 All runs 旁边没有计数。Overview 的小按钮高 29px、圆角 6px，区块标题旁有一枚计数。<p>探针 20 处差异</p></td><td>标题 Runs 旁写着 8 failed。点一次 Failed only，列表只剩 8 行，底部写 1–8 of 8；再点一次回到 1–12 of 248。在搜索框输入 payments，列表里只剩 Payments sync。</td><td>标题、计数、列头和开关都是 Overview 的原语，探针在 listTitle、count、columnHead、toggle 上没有量出差异。点一次 Failed only 得到 8 行，底部写 1–8 of 8；再点一次回到 1–12 of 248。搜索 payments 只剩 Payments sync，共 41 行。Succeeded 单选去掉了，是有意的。<p>探针 0 处差异</p></td><td><span class="tag accepted">已验收</span></td></tr><tr><th scope="row"><a href="#entry-paging">翻页按钮还是旧样式，当前页是紫色填充</a><span class="entry-id">Run activity 页 · 默认、日期范围展开、失败运行展开、重试之后</span></th><td>project://dashboard.html · dashboard.html 第 105 行，.data-toggle；第 127 行，.open-count</td><td>滚到列表底部。翻页是 Previous、页码、Next，当前页用紫色填充，左边写 Showing 1 to 12 of 248 results。Overview 没有翻页，能借的只有小按钮的样式：11px 字、圆角 6px、细边。<p>探针 12 处差异</p></td><td>滚到底部，左边写 1–12 of 248，右边是 Previous 1 2 3 … 21 Next；点 2 以后左边变成 13–24 of 248，页码 2 是灰底。探针在 pageButton 上不再报差异。</td><td>按钮和 Overview 的小按钮同款，探针在 pageButton 上没有量出差异。底部写 1–12 of 248，点 2 以后是 13–24 of 248，页码 2 是灰底。Previous、页码、Next 的结构没有动。<p>探针 0 处差异</p></td><td><span class="tag accepted">已验收</span></td></tr><tr><th scope="row"><a href="#entry-columns">列表的四列是这一页自己的内容，原样保留</a><span class="entry-id">Run activity 页 · 默认、日期范围展开、失败运行展开、重试之后</span></th><td>project://dashboard.html · dashboard.html，默认状态下的 Incident queue</td><td class="none">—</td><td>不改 · Overview 的队列列的是事故、影响范围和负责人；运行的编号、开始时间和时长是这一页自己的信息，Overview 里没有对应的列，所以四列原样保留，只换了字重和颜色。</td><td>Run、Started、Duration、Status 四列的顺序、列头文字和时间格式都没有动。</td><td><span class="tag keep">保留</span></td></tr></tbody></table></div></section>
 <section id="page-study"><h2>页面参考与实测答案</h2><p class="lede">整页改动的底线：原页面一眼能答的问题，改后要在同一视口找回，操作次数不能变多。</p><article class="entry"><h3>Run activity 页 · WebKit 1440 × 900</h3><p>Run activity 沿用 Overview 的页面骨架：同一个外壳，标题和日期范围在同一位置，四张数字卡，下面一张列表。失败的运行像事故队列里的事故那样，在行内读原因、重试和撤销。</p><h4>这一周有几次运行失败？</h4><dl><dt>原页</dt><dd>首屏第三张数字卡 Failed runs 写着 8。</dd><dt>原件区域</dt><dd>project://dashboard.html · Failed runs</dd><dt>预期</dt><dd>打开 Run activity，首屏第三张卡仍写 Failed runs 8，下面多一行 3.2% of runs。</dd><dt>成品答案</dt><dd>8，下面写着 3.2% of runs</dd><dt>实拍位置</dt><dd>首屏第三张数字卡 Failed runs</dd><dt>看到答案前的操作</dt><dd>改前 0 次 · 改后 0 次</dd></dl><h4>最近一次失败的是哪个工作流，什么时候？</h4><dl><dt>原页</dt><dd>列表第一行：Payments sync #49177，Nov 30, 09:41 UTC，粉色的 Failed。</dd><dt>原件区域</dt><dd>project://dashboard.html · Incident queue</dd><dt>预期</dt><dd>列表第一行仍是 Payments sync #49177 和 Nov 30, 09:41 UTC，状态是琥珀色的 Failed。</dd><dt>成品答案</dt><dd>Payments sync #49177，Nov 30, 09:41 UTC</dd><dt>实拍位置</dt><dd>列表第一行，状态是琥珀色的 Failed</dd><dt>看到答案前的操作</dt><dd>改前 0 次 · 改后 0 次</dd></dl><h4>它为什么失败？</h4><dl><dt>原页</dt><dd>要点这一行的 View，在弹窗的粉色 Error 框里读到 Timed out after 30 seconds waiting for the payment provider.</dd><dt>原件区域</dt><dd>project://dashboard.html · Incident queue</dd><dt>预期</dt><dd>不用点击，第一行下面就写着 Timed out after 30 seconds waiting for the payment provider.</dd><dt>成品答案</dt><dd>Timed out after 30 seconds waiting for the payment provider.</dd><dt>实拍位置</dt><dd>第一行下面展开的说明</dd><dt>看到答案前的操作</dt><dd>改前 1 次 · 改后 0 次</dd></dl><div class="comparison"><figure><a href="media/runs-before.webp" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="media/runs-before.webp" width="2880" height="1800" alt="整页改前"></a><figcaption><a href="media/runs-before.webp" target="_blank" rel="noopener noreferrer">打开原图</a></figcaption></figure><figure><a href="media/runs-after.webp" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="media/runs-after.webp" width="2880" height="1800" alt="整页改后"></a><figcaption><a href="media/runs-after.webp" target="_blank" rel="noopener noreferrer">打开原图</a></figcaption></figure></div><details><summary>参考原件与取舍</summary><ul><li>project://dashboard.html · first-party<p>这一页是官网 Dashboard 案例的成品（docs/demos/dashboard/after.html，PR #14 合并发布）；用户在 2026-12-09 的会话里把官网现有的例子指为标准。它和 Run activity 在同一个侧栏里，是同一个产品的相邻页面。</p>dashboard.html，默认状态，1440 × 900<p>标题下面一行是所选区间的起止日期，日期范围按钮在标题右侧；四张数字卡是白底细边，数字下面各给一个对照数；需要人处理的事故排成队列，放在页面下半部。全页只有墨色、灰和少量状态色，没有品牌色块。</p><figure><a href="media/dashboard.webp" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="media/dashboard.webp" width="2880" height="1800" alt="参考实拍"></a><figcaption><a href="media/dashboard.webp" target="_blank" rel="noopener noreferrer">打开原图</a></figcaption></figure></li></ul></details></article></section>
 <section id="entries" aria-labelledby="entries-title">
@@ -359,6 +420,49 @@ td:last-child{min-width:104px}
   window.addEventListener('hashchange', () => { reveal(location.hash); });
   visibility();
   reveal(location.hash);
+})();
+</script>
+<script>(() => {
+  const zoom = document.createElement("dialog");
+  zoom.className = "walk-dialog";
+  zoom.innerHTML = '<div><span></span><button type="button">×</button></div>';
+  zoom.querySelector("button").ariaLabel = document.documentElement.lang.startsWith("zh") ? "关闭实拍" : "Close screenshot";
+  zoom.addEventListener("click", e => {
+    if (e.target === zoom || e.target.closest("button")) zoom.close();
+  });
+  zoom.addEventListener("close", () => zoom.querySelector("img")?.remove());
+  document.body.append(zoom);
+  document.querySelectorAll(".walk").forEach(walk => {
+    walk.addEventListener("click", e => {
+      const button = e.target.closest("[data-moment]");
+      if (button) {
+        walk.dataset.activeVersion = button.dataset.moment;
+        walk.querySelectorAll("[data-moment]").forEach(b => b.setAttribute("aria-pressed", String(b === button)));
+      }
+      const link = e.target.closest(".walk-shot");
+      if (!link || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      const caption = link.querySelector("img").alt;
+      zoom.querySelector("span").textContent = caption;
+      zoom.setAttribute("aria-label", caption);
+      const full = new Image();
+      full.alt = caption;
+      full.src = link.href;
+      zoom.append(full);
+      zoom.showModal();
+    });
+  });
+  function reveal() {
+    if (!location.hash.startsWith("#walk-")) return;
+    const target = document.getElementById(location.hash.slice(1));
+    const branch = target?.closest("details");
+    if (branch) {
+      branch.open = true;
+      target.scrollIntoView({block: "center"});
+    }
+  }
+  addEventListener("hashchange", reveal);
+  reveal();
 })();
 </script>
 </body>

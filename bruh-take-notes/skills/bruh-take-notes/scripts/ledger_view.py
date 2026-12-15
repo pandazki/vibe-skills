@@ -9,6 +9,8 @@ from struct import error as UnreadableHeader
 from tempfile import NamedTemporaryFile
 from urllib.parse import quote, urlsplit
 
+from ledger_walk import walk_only
+from walk_view import walk_report, walk_script, walk_style
 from ledger_inventory import inventory_panel
 from ledger_media import evidence_path, image_size
 from ledger_loop import BLOCKED, DONE, STAGES, entry_stage, stage_index
@@ -517,7 +519,18 @@ def write_dashboard(root, data, media, errors, finish_issues, fields, gaps=None)
         mode = "彻底重做" if data.get("mode") == "redesign" else "Refine"
         metadata = (pair("范围", f"{scope} · {data.get('target', '')}") + pair("改动深度", mode)
                     + pair("风格参考", data.get("styleReference")) + metadata)
-    view = Template(TEMPLATE.read_text(encoding="utf-8")).substitute(
+    walks = walk_report(data, media, by_id)
+    template = TEMPLATE.read_text(encoding="utf-8")
+    standalone = walk_only(data)
+    if standalone:
+        template = (template.split('<header class="hero">')[0]
+                    + '<header class="hero"><p>Walk · 只读走查</p><h1>$title</h1>$diagnostics</header>'
+                    + '$walks</main>$walk_script</body></html>')
+    view = Template(template).substitute(
+        walks=walks,
+        walk_link='<a href="#walks">用户旅程</a>' if walks else "",
+        walk_style=walk_style() if walks else "",
+        walk_script=walk_script() if walks else "",
         title=html(data.get("title")) or "界面走查",
         metadata=f'<dl class="hero-details">{metadata}</dl>' if metadata else "",
         overview=render_overview(entries, by_case, notes, root, gaps),

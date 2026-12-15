@@ -1,10 +1,30 @@
-# Bruh! Take notes.
+# Bruh, Take Notes.
 
-Refine your UI with Codex or Claude Code. Bring a design reference, ask your agent to find one, or start from a page you already approved.
+Walk a task with Codex or Claude Code. See where the user has to guess, borrow a design idea and replay the same task to check the result. You can stop after the walkthrough.
 
 ```sh
 npx skills add pandazki/vibe-skills -a codex claude-code -y
 ```
+
+## Walk a task before changing it
+
+> Bruh, walk me through retrying a failed payment run. Show me what happens if I choose the wrong one. Leave the app untouched.
+
+[![Three screenshots of a failed run, its timeout dialog and the conflicting success message and queued state.](docs/showcase/walk.webp)](https://pandazki.im/vibe-skills/demos/run-activity/walk.html)
+
+The original page says the retry succeeded. The row says **Queued**. Which can the operator rely on? Open the recovery branch, then switch to **After** to see the receipt and undo action in the row.
+
+**[Walk the Run Activity example →](https://pandazki.im/vibe-skills/demos/run-activity/walk.html)** · [How Walk records evidence](bruh-take-notes/skills/bruh-take-notes/references/walk.md) · [Hands-on lesson in Chinese](https://pandazki.im/vibe-skills/learn/)
+
+### One skill, different stopping points
+
+- **Walk** from a real entry to the first useful result. Capture actions, feedback and recovery. Distinguish observed behavior from code, requirements, hypotheses and unknowns. Real usage patterns need user research or usage data.
+- **Study** a reference on its own, or choose one that helps with a specific question from the walk. Identify what to borrow and what to keep.
+- **Measure** the same action on both surfaces. Write down a difference someone else can reproduce.
+- **Refine** when asked. Predict a visible outcome before editing, then use the project’s own building blocks.
+- **Review** by repeating the task under matching conditions. Check the prediction, the recovery path and what already worked. Reuse the original walk for a later review.
+
+The offline report keeps the journey, evidence and design decisions together in one audit. A small control needs only its local path. A product review starts with the most important tasks.
 
 ## Agent Chat · bring a webpage
 
@@ -17,7 +37,7 @@ npx skills add pandazki/vibe-skills -a codex claude-code -y
 
 The reply shows who owes each decision and when. Open the handoff, change Alex’s deadline to Friday at 2 PM, and download the updated document.
 
-**[Drag to compare Agent Chat →](https://pandazki.im/vibe-skills/demos/agent-chat/)** · [Open the design notes](https://pandazki.im/vibe-skills/demos/agent-chat/?review=1) · [Watch the handoff edit](https://pandazki.im/vibe-skills/showcase/edit-a-handoff.mp4?v=relay2)
+[User journey](https://pandazki.im/vibe-skills/demos/agent-chat/walk.html) · **[Drag to compare Agent Chat →](https://pandazki.im/vibe-skills/demos/agent-chat/)** · [Open the design notes](https://pandazki.im/vibe-skills/demos/agent-chat/?review=1) · [Watch the handoff edit](https://pandazki.im/vibe-skills/showcase/edit-a-handoff.mp4?v=relay2)
 
 ## Dashboard · start with a reference library
 
@@ -32,7 +52,7 @@ Open the date range on each dashboard. The original opens the browser’s menu. 
 
 The dashboard studies [affectUI Agent / Model Usage](https://www.affectui.com/screens/agent-analytics), [Analytics](https://www.affectui.com/screens/analytics) and [Metrics Dashboard](https://www.affectui.com/blocks/metrics-dashboard). The date picker follows [Select](https://www.affectui.com/components/select?style=clean). The queue takes its cue from [Decision Inbox](https://www.affectui.com/components/decision-inbox).
 
-**[Drag to compare Dashboard →](https://pandazki.im/vibe-skills/demos/dashboard/)** · [Open the design notes](https://pandazki.im/vibe-skills/demos/dashboard/?review=1)
+[User journey](https://pandazki.im/vibe-skills/demos/dashboard/walk.html) · **[Drag to compare Dashboard →](https://pandazki.im/vibe-skills/demos/dashboard/)** · [Open the design notes](https://pandazki.im/vibe-skills/demos/dashboard/?review=1)
 
 ## Run Activity · start with a page you approved
 
@@ -45,7 +65,7 @@ The dashboard studies [affectUI Agent / Model Usage](https://www.affectui.com/sc
 
 Nobody supplied a reference this time, so the skill looked inside the project first. The dashboard above was already approved, and it became the target. Run activity now opens on the same frame as Overview. The newest failed run shows its reason and Retry in the row; retry it, and the receipt and Undo stay there. Read part by part against the dashboard, the page differed in 74 places before and 1 after.
 
-**[Drag to compare Run Activity →](https://pandazki.im/vibe-skills/demos/run-activity/)** · [Open the design notes](https://pandazki.im/vibe-skills/demos/run-activity/?review=1) · [Read the audit the skill handed back](https://pandazki.im/vibe-skills/demos/run-activity/audit/) (in Chinese)
+[User journey](https://pandazki.im/vibe-skills/demos/run-activity/walk.html) · **[Drag to compare Run Activity →](https://pandazki.im/vibe-skills/demos/run-activity/)** · [Open the design notes](https://pandazki.im/vibe-skills/demos/run-activity/?review=1) · [Read the audit the skill handed back](https://pandazki.im/vibe-skills/demos/run-activity/audit/) (in Chinese)
 
 [Explore all three examples](https://pandazki.im/vibe-skills/) · [Watch the design review](https://pandazki.im/vibe-skills/showcase/design-review.mp4?v=review9)
 
@@ -53,7 +73,7 @@ Nobody supplied a reference this time, so the skill looked inside the project fi
 
 Use the [general skill](bruh-take-notes/skills/bruh-take-notes/SKILL.md) with a link, screenshot, recording, or just a task. Ask for one interaction or a full UI audit. Your current style is the default.
 
-New to the method? [Walk through one loop yourself](https://pandazki.im/vibe-skills/learn/) on the Run Activity pages. The lesson is in Chinese; its source is in [tools/lesson](tools/lesson/).
+[The Chinese lesson](tools/lesson/) uses the same live pages and measurement tools as the Run Activity example.
 
 Choose a focused edition when you want to study a particular collection. If you install skills individually, include the general skill for its shared audit tools.
 
@@ -63,6 +83,8 @@ Choose a focused edition when you want to study a particular collection. If you 
 | [bruh-take-notes-beautifului](bruh-take-notes/skills/bruh-take-notes-beautifului/SKILL.md) | Explore Beautiful UI’s live examples and compare design choices across variants, such as the task list and capsules. |
 
 ## Thank you to the designers
+
+[BIAsia’s UI Journey Review](https://github.com/BIAsia/ui-journey-review) inspired the use of connected captures and branches. Walk brings those ideas into the existing audit so each action can link to its design decision and replay.
 
 We love the care the **affectUI** team puts into what happens *after* a click. Answer an item in Decision Inbox and watch it fold away. That small decision gives the next item room and taught us something concrete about our own queue. Thank you for making those interactions available to explore. [Visit affectUI](https://www.affectui.com/) · [Try Decision Inbox](https://www.affectui.com/components/decision-inbox)
 
@@ -100,9 +122,14 @@ The Bruh plugin includes the general skill, both library-specific editions, and 
 
 ```sh
 python3 tools/check_catalog.py
+python3 tools/build_walks.py --check
+python3 tools/lesson/build.py --check
+python3 tools/lesson/test_compare.py
 python3 -m unittest discover -s bruh-take-notes/tests
 node --test contextual-illustrator/skills/contextual-illustrator/tests/generate_image.test.mjs
 ```
+
+For browser checks, serve `docs` on port 8000 and run `node --test tools/showcase-continuity.test.cjs` with Playwright and Chromium available. See [the workflow](.github/workflows/check-showcase.yml). To refresh journey screenshots from the demo fixtures, run `node tools/capture-walks.cjs` and `python3 tools/build_walks.py`.
 
 </details>
 

@@ -10,9 +10,9 @@ description: Refine or redesign UI using Beautiful UI by Turbo Product design st
 Codex 调用：`用 $bruh-take-notes-beautifului refine 当前项目的任务列表。`
 Claude Code 调用：`/bruh-take-notes-beautifului refine 当前项目的任务列表。`
 
-用户点名了 Beautiful UI，这一轮的对象 T 就在它的 demo 里找。[主 skill](../bruh-take-notes/SKILL.md) 的一圈照常走：定对象、量差距、写预测再改、回来再量。这一版只多管怎样在目录里把对象找准，并核对它确实来自当前的官方目录。
+用户点名了 Beautiful UI，这一轮的对象 T 就在它的 demo 里找。[主 skill](../bruh-take-notes/SKILL.md) 的[走查方法](../bruh-take-notes/references/walk.md)照常用。打磨界面先在项目里走一遍任务，带着疑点选对象，再量差距、写预测、改进并沿原路复验。只研究参考就直接查库，不要求改动许可。这一版只多管怎样在目录里把对象找准，并核对它确实来自当前的官方目录。
 
-先按[主流程确认范围和深度](../bruh-take-notes/SKILL.md#定对着什么借哪一面)。Refine 从项目自己的视觉语言出发，只向 demo 借做法；重做再按用户指定的参考方向对齐。范围和深度已说明就直接记录，建账用 `--provider beautifului`。
+要改进时先按[主流程确认范围和深度](../bruh-take-notes/SKILL.md#定对着什么借哪一面)。Refine 从项目自己的视觉语言出发，只向 demo 借做法；重做再按用户指定的参考方向对齐。范围和深度已说明就直接记录，建账用 `--provider beautifului`。
 
 ## 先扫目录，再打开原件
 

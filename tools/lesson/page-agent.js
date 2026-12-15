@@ -80,6 +80,18 @@ config => {
   };
 
   const actions = {
+    // Preserve both readings before the original toast disappears.
+    walk() {
+      act(["click", "#rows .view"]);
+      const cause = text("#detail-error");
+      const id = text("#detail-id");
+      act(["click", "#retry"]);
+      const receipt = text("#toast").replace("✓", "");
+      const status = text("#rows .run-state");
+      act(["click", "#rows .view"]);
+      const canUndo = Boolean(find("dialog[open] [data-action=undo]"));
+      return { cause, id, receipt, status, canUndo };
+    },
     // Bring the page to a state for someone to look at; the waits let its own motion finish.
     async run({ steps }) {
       for (const step of steps) {

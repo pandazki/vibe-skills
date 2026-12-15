@@ -183,5 +183,140 @@
         "catalog"
       ]
     }
+  ],
+  "walks": [
+    {
+      "id": "bookshop",
+      "title": "记不清书名时怎样继续找？",
+      "intent": "按书名片段查找，记错时回到完整书架。",
+      "context": "本地示例 · Chromium 153 · 1000 × 690 · 中文 · 2026-12-15 复走",
+      "build": "original.html",
+      "afterBuild": "bookshop.html",
+      "story": "find-book",
+      "steps": [
+        {
+          "id": "all",
+          "action": "打开书目",
+          "case": "catalog",
+          "entries": [
+            "bookshop-language"
+          ],
+          "before": {
+            "result": "完整书目有三本书。",
+            "basis": "observed",
+            "image": "evidence/walk-before-all.png"
+          },
+          "after": {
+            "result": "同样三本书，输入框下方有数量。",
+            "basis": "observed",
+            "image": "evidence/walk-after-all.png"
+          }
+        },
+        {
+          "id": "hit",
+          "action": "输入「潮」",
+          "case": "catalog",
+          "entries": [
+            "bookshop-language"
+          ],
+          "before": {
+            "result": "只显示《潮汐图谱》。",
+            "basis": "observed",
+            "image": "evidence/walk-before-hit.png"
+          },
+          "after": {
+            "result": "仍只显示这本，并标明找到 1 本。",
+            "basis": "observed",
+            "image": "evidence/walk-after-hit.png"
+          }
+        }
+      ],
+      "branches": [
+        {
+          "from": "hit",
+          "title": "记错书名，尝试用键盘清除",
+          "steps": [
+            {
+              "id": "miss",
+              "action": "将书名改成「月亮」",
+              "case": "catalog",
+              "entries": [
+                "empty-recovery"
+              ],
+              "before": {
+                "result": "列表为空，页脚移到了输入框下方。",
+                "basis": "observed",
+                "image": "evidence/walk-before-miss.png"
+              },
+              "after": {
+                "result": "查找词仍在，说明无匹配，给出改词建议和清除入口。",
+                "basis": "observed",
+                "image": "evidence/walk-after-miss.png"
+              }
+            },
+            {
+              "id": "enter",
+              "action": "按 Tab，再按 Enter",
+              "case": "catalog",
+              "entries": [
+                "empty-recovery"
+              ],
+              "before": {
+                "result": "焦点离开查找框，原词保留，列表仍为空。",
+                "basis": "observed",
+                "image": "evidence/walk-before-enter.png"
+              },
+              "after": {
+                "result": "清除搜索词，三本书恢复，焦点回到查找框。",
+                "basis": "observed",
+                "image": "evidence/walk-after-enter.png"
+              }
+            }
+          ]
+        },
+        {
+          "from": "hit",
+          "title": "保留已有的原生快捷方式",
+          "steps": [
+            {
+              "id": "miss-again",
+              "action": "将书名改成「月亮」",
+              "case": "catalog",
+              "entries": [
+                "empty-recovery"
+              ],
+              "before": {
+                "result": "列表为空，页脚移到了输入框下方。",
+                "basis": "observed",
+                "image": "evidence/walk-before-miss.png"
+              },
+              "after": {
+                "result": "查找词仍在，说明无匹配，给出改词建议和清除入口。",
+                "basis": "observed",
+                "image": "evidence/walk-after-miss.png"
+              }
+            },
+            {
+              "id": "escape",
+              "action": "查找框内直接按 Esc",
+              "case": "catalog",
+              "entries": [
+                "empty-recovery"
+              ],
+              "before": {
+                "result": "浏览器清空原词，三本书恢复。",
+                "basis": "observed",
+                "image": "evidence/walk-before-escape.png"
+              },
+              "after": {
+                "result": "保留了同样的原生恢复方式。",
+                "basis": "observed",
+                "image": "evidence/walk-after-escape.png"
+              }
+            }
+          ]
+        }
+      ]
+    }
   ]
 }

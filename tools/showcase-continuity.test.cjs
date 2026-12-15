@@ -121,3 +121,76 @@ test("evidence and its controls retain their reading positions", async () => {
     } finally { await page.close(); }
   }
 });
+
+test("each walkthrough keeps the branch and the selected capture in place", async () => {
+  for (const width of [1440, 768, 390, 320]) {
+    const page = await browser.newPage({ viewport:{ width, height:880 }, reducedMotion:"reduce" });
+    page.setDefaultTimeout(5000);
+    const errors = [];
+    page.on("pageerror", error => errors.push(error.message));
+    try {
+      for (const app of ["agent-chat", "dashboard", "run-activity"]) {
+        await page.goto(new URL("demos/" + app + "/walk.html", site).href);
+        await page.evaluate(() => document.fonts.ready);
+        const branch = page.locator(".walk-branch");
+        await branch.locator("summary").click();
+        const before = page.locator('[data-capture="before"] .walk-shot');
+        const after = page.locator('[data-capture="after"] .walk-shot');
+        const boxes = loc => loc.evaluateAll(links => links.map(a => {
+          const box = a.getBoundingClientRect();
+          return [box.x, box.y + scrollY, box.width, box.height];
+        }));
+        await page.locator(".walk img").evaluateAll(images => Promise.all(images.map(img => {
+          img.loading = "eager";
+          return img.decode();
+        })));
+        const baseline = await boxes(before);
+        assert.equal(baseline.length, 4);
+        await page.getByRole("button", { name:"After", exact:true }).click();
+        assert.equal(await branch.evaluate(el => el.open), true);
+        (await boxes(after)).forEach((rect, i) => rect.forEach((n, j) =>
+          assertSamePosition(baseline[i][j], n, app + " step " + i)));
+        assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+        await after.last().click();
+        const dialog = page.getByRole("dialog");
+        await dialog.waitFor();
+        assert.equal(await dialog.locator("img").getAttribute("src"), await after.last().evaluate(a => a.href));
+        await page.keyboard.press("Escape");
+        assert.equal(await after.last().evaluate(a => document.activeElement === a), true);
+        const id = await branch.locator("li").first().getAttribute("id");
+        await branch.locator("summary").click();
+        await page.goto(new URL("demos/" + app + "/walk.html#" + id, site).href);
+        await branch.locator("li").first().waitFor();
+        assert.equal(await branch.evaluate(el => el.open), true);
+      }
+      assert.deepEqual(errors, []);
+    } finally { await page.close(); }
+  }
+});
+
+test("the lesson walks the failure before comparison and can stop at the journey", async () => {
+  for (const width of [1440, 390]) {
+    const page = await browser.newPage({ viewport: {width, height: 900}, reducedMotion: "reduce" });
+    page.setDefaultTimeout(6500);
+    try {
+      await page.goto(new URL("learn/index.html", site).href);
+      const card = page.locator("#try-card");
+      await card.locator("[data-do=trace]").click();
+      await card.locator('[data-key="queued"]').click();
+      assert.match(await card.innerText(), /Queued/);
+      assert.match(await card.innerText(), /Run retried successfully/);
+      assert.ok(await card.locator('a[href$="#walks"]').isVisible());
+      await card.locator("[data-do=place]").click();
+      await card.locator("[data-do=count]").click();
+      await card.locator(".big-number").waitFor();
+      assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+      await page.locator('[data-hash="walks"]').click();
+      const audit = page.frameLocator("#walk-frame");
+      await audit.locator("#walks [data-moment=after]").click();
+      await audit.locator(".walk-branch summary").click();
+      const link = audit.locator('.walk-branch a[href="#entry-retry-receipt"]');
+      await link.click();
+      await audit.locator("#entry-retry-receipt details.entry-details[open]").waitFor();
+    } finally { await page.close(); }
+  }
+});

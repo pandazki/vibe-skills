@@ -4,6 +4,9 @@ on:
     paths:
       - 'docs/**'
       - 'tools/showcase-continuity.test.cjs'
+      - 'tools/lesson/**'
+      - 'tools/build_walks.py'
+      - 'bruh-take-notes/skills/**'
       - '.github/workflows/check-showcase.yml'
   workflow_dispatch:
 permissions:
@@ -16,6 +19,11 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Check the generated walkthroughs and lesson
+        run: |
+          python3 tools/build_walks.py --check
+          python3 tools/lesson/build.py --check
+          python3 tools/lesson/test_compare.py
       - name: Install browser
         run: |
           npm install --prefix "$RUNNER_TEMP/showcase" --no-save playwright@1.61.1

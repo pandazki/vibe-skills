@@ -5,9 +5,9 @@ description: Study visual and interaction design in affectUI when the user choos
 
 # Bruh, Take Notes. · affectUI
 
-用户点名了 affectUI，这一轮的对象 T 就在它的目录里找。[主 skill](../bruh-take-notes/SKILL.md) 的一圈照常走：定对象、量差距、写预测再改、回来再量。这一版只多管两件事：怎样在库里把对象找准，以及核对官方来源和访问权限。
+用户点名了 affectUI，这一轮的对象 T 就在它的目录里找。[主 skill](../bruh-take-notes/SKILL.md) 的[走查方法](../bruh-take-notes/references/walk.md)照常用。打磨界面先在项目里走一遍任务，带着疑点选对象，再量差距、写预测、改进并沿原路复验。只研究参考就直接查库，不要求改动许可。这一版只多管两件事：怎样在库里把对象找准，以及核对官方来源和访问权限。
 
-先和用户[确认范围和深度](../bruh-take-notes/SKILL.md#定对着什么借哪一面)，答案齐了再查库；范围没定就翻目录，容易被好看的条目带着走。建账用 `--provider affectui`。Refine 只向库借做法，项目原有的设计语言不动；重做按已确认的视觉方向落实。
+要改进时先和用户[确认范围和深度](../bruh-take-notes/SKILL.md#定对着什么借哪一面)，答案齐了再查库；范围没定就翻目录，容易被好看的条目带着走。建账用 `--provider affectui`。Refine 只向库借做法，项目原有的设计语言不动；重做按已确认的视觉方向落实。
 
 ## 先扫全库，再挑原件
 
