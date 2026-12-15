@@ -263,3 +263,8 @@ figure p { max-width: 40ch; margin-top: 12px; }
   .walk-site .masthead nav { gap:10px; }
   .walk-site .brand { font-size:15px; }
 }
+
+@media(max-width:410px){
+  .walk-site .masthead { flex-wrap:wrap; gap:0 12px; padding:4px 0 10px; }
+  .walk-site .masthead nav { width:100%; justify-content:space-between; }
+}

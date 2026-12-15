@@ -94,8 +94,8 @@ def asset(path, media, label):
     if path not in media:
         return f'<p class="missing">证据不可用 · {html(path)}</p>'
     href = html(quote(path))
-    full = "打开原图" if media[path] == "image" else "打开录像"
-    link = f'<a href="{href}" target="_blank" rel="noopener noreferrer">'
+    full = "放大查看" if media[path] == "image" else "查看录像"
+    link = f'<a href="{href}" data-media="{media[path]}">'
     if media[path] == "image":
         size = getattr(media, "sizes", {}).get(path)
         box = f' width="{size[0]}" height="{size[1]}"' if size else ""
@@ -150,7 +150,7 @@ def evidence_panel(row, media, historical=False, note=None, gaps=None):
         )
         missing = f'<p class="missing">改前录像缺失 · {exception}</p>' if exception else ""
         heading = f"历史版本 · {label}" if historical else label
-        columns.append(f'<div class="evidence"><h4>{heading}</h4>{image}{movie}{missing}{check}{probe}</div>')
+        columns.append(f'<div class="evidence" data-side="{field}"><h4>{heading}</h4>{image}{movie}{missing}{check}{probe}</div>')
     layout = "comparison with-reference" if len(columns) == 3 else "comparison"
     return f'<div class="{layout}">' + "".join(columns) + "</div>" if columns else ""
 
@@ -523,22 +523,37 @@ def write_dashboard(root, data, media, errors, finish_issues, fields, gaps=None)
     template = TEMPLATE.read_text(encoding="utf-8")
     standalone = walk_only(data)
     if standalone:
-        template = (template.split('<header class="hero">')[0]
-                    + '<header class="hero"><p>Walk · 只读走查</p><h1>$title</h1>$diagnostics</header>'
-                    + '$walks</main>$walk_script</body></html>')
+        # Keep the same shell and reader without the edit-only filters and sections.
+        template = template.split("$overview")[0] + "</main>\n<script>$review_script</script>\n$walk_script</body></html>"
+    product = render_product(data, media) + render_reference_studies(data, notes, media)
+    support = render_controls(data, media) + render_continuity(data, media)
+    coverage = inventory_panel(data, root=root)
+    sections = [("walks", "用户旅程", len(rows(data.get("walks"))))] if walks else []
+    if not standalone:
+        sections.append(("overview", "总览", None))
+        optional = (("product", "产品质量"), ("page-study", "页面参考"), ("controls", "输入控件"),
+                    ("continuity", "同组状态"), ("coverage-sources", "覆盖来源"))
+        sections.extend((key, name, None) for key, name in optional[:2] if f'id="{key}"' in product)
+        sections.extend([("entries", "证据条目", len(entries)), ("stories", "最终用户故事", len(stories))])
+        sections.extend((key, name, None) for key, name in optional[2:] if f'id="{key}"' in support + coverage)
+        sections.append(("inventory", "走查清单", len(cases)))
+    navigation = "".join(f'<a href="#{key}">{name}' + (f'<span>{n}</span>' if n is not None else "") + "</a>"
+                         for key, name, n in sections)
+    ready = not (errors or finish_issues)
+    summary = f'<dl class="metrics" aria-label="走查进度">{metrics(entries, stories)}</dl>'
     view = Template(template).substitute(
-        walks=walks,
-        walk_link='<a href="#walks">用户旅程</a>' if walks else "",
-        walk_style=walk_style() if walks else "",
-        walk_script=walk_script() if walks else "",
+        walks=walks, navigation=navigation, progress="" if standalone else summary,
+        review_style=TEMPLATE.with_name("review.css").read_text(encoding="utf-8"),
+        inspector_style=TEMPLATE.with_name("inspector.css").read_text(encoding="utf-8") if walks else "",
+        review_script=TEMPLATE.with_name("review.js").read_text(encoding="utf-8"),
+        walk_style=walk_style(),
+        walk_script=walk_script(),
         title=html(data.get("title")) or "界面走查",
-        metadata=f'<dl class="hero-details">{metadata}</dl>' if metadata else "",
+        metadata=f'<dl class="hero-details">{metadata}</dl>' if metadata and not standalone else "",
         overview=render_overview(entries, by_case, notes, root, gaps),
-        product=render_product(data, media) + render_reference_studies(data, notes, media),
-        support=render_controls(data, media) + render_continuity(data, media),
-        coverage=inventory_panel(data, root=root),
-        state="终验通过" if not (errors or finish_issues) else "走查进行中",
-        metrics=metrics(entries, stories),
+        product=product, support=support, coverage=coverage,
+        state="Walk · 只读走查" if standalone else ("终验通过" if ready else "走查进行中"),
+        tone="readonly" if standalone else ("passed" if ready else "pending"),
         status_options=status_options,
         case_options=case_options,
         diagnostics=render_diagnostics(entries, errors, finish_issues),

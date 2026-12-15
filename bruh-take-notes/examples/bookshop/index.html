@@ -5,60 +5,150 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>周末书店 · 空搜索结果验收</title>
 <style>
-:root{color-scheme:light;--ink:#18252c;--muted:#495a61;--line:#dae0dd;--ground:#f3f5f2;--accent:#235b49}
+:root{
+  color-scheme:light;--ink:#191a20;--muted:#696c77;--line:#e7e7eb;--ground:#f8f8f9;
+  --accent:#3e51c7;--scroll:20px;--shadow:0 1px 3px #171a2607,0 1px 1px #15172305
+}
 *{box-sizing:border-box}
-body{margin:0;background:var(--ground);color:var(--ink);font:15px/1.55 system-ui,-apple-system,"PingFang SC","Microsoft YaHei",sans-serif}
-main{max-width:1440px;margin:auto;padding:0 clamp(16px,4vw,56px) 64px}
-a{color:var(--accent);text-underline-offset:.2em}
-h1,h2,h3,h4,p,figure,dl,ul,ol{margin:0}
+html{scroll-padding-top:0}
+body{margin:0;color:var(--ink);background:var(--ground);font:14px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;-webkit-font-smoothing:antialiased}
+.review{display:grid;grid-template-columns:216px minmax(0,1fr);align-items:start}
+main{min-width:0;background:white;border:1px solid var(--line);border-radius:18px;min-height:calc(100dvh - 16px);margin:8px 8px 8px 0;padding:0 clamp(20px,2.65vw,50px) 70px}
+main>*{max-width:1500px;margin-inline:auto}
+a{color:var(--accent);text-decoration:none;text-underline-offset:3px}
+a:hover{text-decoration:underline}
+button{color:inherit;font:inherit}
+:focus-visible{outline:2px solid #6077ef;outline-offset:3px}
+h1,h2,h3,h4,p,figure,dl,dd,ul,ol{margin:0}
 ul,ol{padding-left:1.4em}
-h1{font-size:clamp(30px,5vw,54px);line-height:1.16;overflow-wrap:anywhere}
-h2{font-size:23px;line-height:1.3}
-h3{font-size:20px;line-height:1.35;overflow-wrap:anywhere}
-h4{font-size:15px}
-.hero{padding:clamp(26px,6vw,65px) 0 32px;border-bottom:1px solid var(--line)}
-.hero>p{color:var(--accent);font-weight:650;margin-bottom:9px}
-.hero-details{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:4px 10px;margin:11px 0;overflow-wrap:anywhere}
-.hero-details dt{color:var(--muted)}
-.hero-details dd{margin:0}
-nav{display:flex;flex-wrap:wrap;gap:8px 20px;margin:14px 0 24px}
-.metrics{display:grid;grid-template-columns:repeat(auto-fit,minmax(145px,1fr));gap:9px}
-.metrics>div{padding:12px;background:white;border:1px solid var(--line);border-radius:10px}
-.metrics dt{color:var(--muted);font-size:13px}
-.metrics dd{margin:4px 0 0;font-size:26px;font-weight:670;font-variant-numeric:tabular-nums}
-section{margin-top:34px;scroll-margin-top:16px}
+h1,h2,h3,h4{font-weight:620;line-height:1.38;overflow-wrap:anywhere}
+h1{font-size:clamp(20px,1.85vw,28px);letter-spacing:-.035em}
+h2{font-size:20px;letter-spacing:-.025em}
+h3{font-size:17px;letter-spacing:-.015em}
+h4{font-size:14px}
+section{margin-top:38px;scroll-margin-top:var(--scroll)}
 section>h2{margin-bottom:14px}
-.warning{background:#fff6df;border:1px solid #e4d7ad;padding:12px 16px;margin-top:10px;border-radius:10px}
+section>.entry+.entry{margin-top:14px}
+.rail{position:sticky;top:0;display:flex;flex-direction:column;min-width:0;height:100dvh;padding:22px 14px 16px;overflow:auto}
+.identity,.rail nav a,.credit,.report-head,.status,.metrics div{display:flex;align-items:center}
+.identity{color:var(--ink);font-size:15px;font-weight:680;letter-spacing:-.045em;gap:9px;padding:1px 6px}
+.identity svg{width:27px;flex:none}
+.rail a:hover{text-decoration:none}
+.rail nav{display:grid;gap:3px;margin:32px 0 24px}
+.rail nav a{gap:10px;padding:9px 11px;min-height:37px;line-height:1.4;color:#54565e;border-radius:8px;font-weight:500;font-size:13px}
+.rail nav a:hover{color:var(--ink);background:#ededf1}
+.rail nav a[aria-current]{background:#e8e9ee;color:var(--ink);font-weight:620}
+.rail nav svg{width:17px;height:17px;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round;fill:none;flex:none}
+.rail nav span{margin-left:auto;font-size:12px;font-weight:450;color:var(--muted);font-variant-numeric:tabular-nums}
+.rail nav a[aria-current] svg{color:var(--accent)}
+.metrics{font-size:12px;color:var(--muted);padding:12px 10px 0;border-top:1px solid var(--line);margin-top:auto;font-variant-numeric:tabular-nums}
+.metrics div{justify-content:space-between;gap:10px;line-height:2.1}
+.metrics dd{font-weight:550;color:var(--ink)}
+.metrics div:first-child{font-weight:550;color:var(--ink);flex-wrap:wrap;row-gap:0}
+.metrics div:first-child progress{flex:0 0 100%}
+.back-to-top{display:none}
+.metrics progress{display:block;appearance:none;border:0;width:100%;height:5px;margin:6px 0 9px;border-radius:5px;overflow:hidden;background:#e3e4eb;accent-color:#6778dc}
+progress::-webkit-progress-bar{background:#e3e4eb}
+progress::-webkit-progress-value{background:#6778dc;border-radius:8px}
+.credit{font-size:12px;color:var(--muted);padding:18px 5px 0;gap:4px;flex-wrap:wrap}
+.credit a{color:#434650;font-weight:600}
+.credit a:hover{color:var(--accent)}
+.rail:not(:has(.metrics)) .credit{margin-top:auto}
+.hero{padding:26px 0 21px;border-bottom:1px solid var(--line)}
+.report-head{justify-content:space-between;gap:8px 16px;flex-wrap:wrap}
+.status{font-size:12px;font-weight:550;line-height:1.6;flex:none;gap:6px;padding:3px 9px;border-radius:7px;background:#f0f1f5;color:#505569}
+.status::before{content:"";width:6px;height:6px;background:currentColor;border-radius:100%}
+.status.passed{color:#3454ba;background:#edf3ff}
+.status.pending{color:#935612;background:#fff5e4}
+.hero-details{display:flex;align-items:baseline;flex-wrap:wrap;gap:4px 7px;line-height:1.7;font-size:12px;margin-top:10px;overflow-wrap:anywhere;color:#454955}
+.hero-details dt{color:var(--muted)}
+.hero-details dt:not(:first-child)::before{content:"";border-left:1px solid var(--line);margin:0 12px 0 6px}
+.hero-details dd{min-width:0}
+.hero-details ul{display:inline;padding:0;list-style:none}
+.hero-details li{display:inline;margin-left:.55em}
+.hero-details li a{display:inline-block;border-radius:5px;padding:0 5px;background:#f2f4ff;max-width:100%}
+.hero-details dt:has(+ dd ul li:nth-child(2)){flex-basis:100%;margin-top:4px}
+.hero-details dt:has(+ dd ul li:nth-child(2))::before{display:none}
+.hero .warning{font-size:13px;max-height:168px;overflow:auto}
+.hero .warning summary,.hero .warning h2{font-size:13px}
+@media(max-width:1100px){
+ .review{grid-template-columns:182px minmax(0,1fr)}
+ .rail{padding-inline:9px}
+ .identity{font-size:14px;gap:6px}
+}
+@media(max-width:940px){
+ :root{--scroll:12px}
+ .back-to-top:not([hidden]){display:block;position:fixed;bottom:max(12px,env(safe-area-inset-bottom));right:12px;z-index:4;padding:9px 14px;background:#22232bef;color:white;border-radius:22px;font-size:13px;box-shadow:0 4px 16px #10142824}
+ .review{display:block}
+ .rail{position:static;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;gap:8px;height:auto;overflow:visible;padding:12px 16px 0}
+ .identity{padding:0}
+ .identity svg{width:23px}
+ .credit{grid-area:1/2;padding:0;justify-content:flex-end}
+ .rail nav{grid-column:1/-1;display:flex;margin:0 -12px;padding:1px 12px 8px;overflow:auto;scrollbar-width:none}
+ .rail nav a{flex:none;min-height:38px;padding:8px;gap:6px}
+ .rail nav svg{width:15px}
+ .metrics{grid-column:1/-1;display:flex;gap:16px;font-size:11px;margin:0;padding:5px 0 8px;overflow:auto;scrollbar-width:none}
+ .metrics div{flex:none;gap:5px}
+ .metrics div:first-child{flex-wrap:nowrap}
+ .metrics progress{display:none}
+ main{margin:0;padding:0 16px 46px;border-radius:16px 16px 0 0;border-inline:0}
+ .hero{padding:17px 0 14px}
+ .hero-details{font-size:12px;margin-top:7px;gap:2px 6px}
+ .hero-details dt:not(:first-child)::before{display:none}
+ .hero-details dd{margin-right:6px}
+ .status{padding:2px 6px}
+ section{margin-top:28px}
+}
+@media(max-width:540px){
+ .hero-details{display:grid;grid-template-columns:max-content minmax(0,1fr)}
+ .hero-details li{margin:0 5px}
+ .hero .status{order:-1}
+ .report-head{display:grid;justify-items:start}
+ .entry-heading{flex-wrap:wrap}
+ .entry-heading h3{font-size:16px}
+ .entry-state{max-width:100%}
+ .loop{flex-wrap:wrap}
+ .entry dl,.cases dl{font-size:13px}
+ .metrics div:has(dd[data-zero]){display:none}
+}
+@media(max-width:380px){.credit{font-size:0;gap:4px}.credit a{font-size:11px}}
+@media print{
+ .review{display:block}
+ .rail{display:none}
+ main{padding:0;border:none}
+}
+
+.warning{background:#fffbf2;border:1px solid #f0e4ce;padding:12px 16px;margin-top:10px;border-radius:10px}
 .warning h2,.warning summary{font-size:15px}
 .warning ul{margin-top:8px;overflow-wrap:anywhere}
 .filter{display:grid;grid-template-columns:minmax(160px,2fr) minmax(130px,1fr) minmax(130px,1fr);gap:10px;margin-bottom:8px;-webkit-tap-highlight-color:transparent}
 .filter-field{display:grid;gap:5px;min-width:0}
 .filter label{font-size:13px;color:var(--muted)}
-.search-box,.picker,.filter select{min-width:0;min-height:44px;width:100%;border:1px solid #a7b4af;border-radius:8px;background:#fff;color:var(--ink);font:inherit}
+.search-box,.picker,.filter select{min-width:0;min-height:44px;width:100%;border:1px solid #dedfe4;box-shadow:0 1px 2px #00000008;border-radius:9px;background:#fff;color:var(--ink);font:inherit}
 .search-box,.picker{display:flex;align-items:center;gap:9px;padding:0 12px}
-.search-box:focus-within,.picker:focus-visible,.picker[aria-expanded=true]{border-color:var(--accent);outline:2px solid var(--accent);outline-offset:2px}
+.search-box:focus-within,.picker:focus-visible,.picker[aria-expanded=true]{border-color:var(--accent);box-shadow:0 0 0 3px #5369eb24;outline:none}
 .search-box svg{width:17px;height:17px;flex:none;stroke:var(--muted);fill:none;stroke-width:1.7}
 .search-box input{appearance:none;min-width:0;flex:1;height:42px;margin:0;padding:0;background:transparent;color:var(--ink);font:inherit;font-size:16px;border:0;outline:0}
-.search-box input::placeholder{color:#607069}
+.search-box input::placeholder{color:#737680}
 .search-box input::-webkit-search-cancel-button,.search-box input::-webkit-search-decoration,.search-box input::-webkit-search-results-button{appearance:none;display:none}
 .search-clear,.picker{appearance:none;cursor:pointer}
 .search-clear{display:grid;place-items:center;flex:none;width:44px;align-self:stretch;margin-right:-12px;padding:0;border:0;border-radius:7px;background:transparent;color:var(--muted)}
-.search-clear:hover,.search-clear:focus-visible{color:var(--accent);background:#eef4ef}
+.search-clear:hover,.search-clear:focus-visible{color:var(--accent);background:#f3f4f7}
 .search-clear:focus-visible{outline:2px solid var(--accent);outline-offset:-3px}
 .search-clear svg{width:14px;height:14px;stroke:currentColor}
 .picker{justify-content:space-between;text-align:start}
 .picker:hover,.search-box:hover{border-color:var(--accent)}
-.picker:active,.search-clear:active{background:#eef4ef}
+.picker:active,.search-clear:active{background:#f3f4f7}
 .picker span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .picker::after{content:"";flex:none;width:7px;height:7px;margin:0 2px 3px;border:solid var(--accent);border-width:0 1.5px 1.5px 0;transform:rotate(45deg)}
 .picker[aria-expanded=true]::after{margin:3px 2px 0;transform:rotate(225deg)}
-.filter-options{position:fixed;z-index:3;overflow-y:auto;overscroll-behavior:contain;margin:0;padding:4px;list-style:none;border:1px solid #a7b4af;border-radius:9px;background:#fff;box-shadow:0 4px 14px #18252c1c}
+.filter-options{position:fixed;z-index:20;overflow-y:auto;overscroll-behavior:contain;margin:0;padding:4px;list-style:none;border:1px solid #d3d5db;border-radius:9px;background:#fff;box-shadow:0 4px 14px #17191e16}
 .filter-option{display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:40px;padding:7px 9px;border-radius:5px;line-height:1.4;overflow-wrap:anywhere;cursor:pointer}
-.filter-option.active{background:#e9f0eb;color:var(--accent);outline:1px solid var(--accent);outline-offset:-1px}
+.filter-option.active{background:#f0f3ff;color:var(--accent);outline:1px solid var(--accent);outline-offset:-1px}
 .filter-option[aria-selected=true]::after{content:"";width:6px;height:11px;flex:none;margin:0 5px;border:solid var(--accent);border-width:0 2px 2px 0;transform:rotate(45deg)}
 .filter [hidden]{display:none}
 @media(pointer:coarse){.filter-option{min-height:44px}}
-.entry,.cases>li{background:white;border:1px solid var(--line);border-radius:12px;padding:clamp(12px,2.4vw,24px);scroll-margin-top:16px}
+.entry,.cases>li{background:white;border:1px solid var(--line);border-radius:13px;padding:clamp(14px,2vw,22px);scroll-margin-top:var(--scroll);box-shadow:var(--shadow)}
 .entry:target,.cases>li:target{outline:2px solid var(--accent);outline-offset:3px}
 .stack,.cases{display:grid;gap:16px}
 .cases{list-style:none;padding:0;grid-template-columns:repeat(auto-fit,minmax(min(100%,265px),1fr))}
@@ -70,19 +160,19 @@ section>h2{margin-bottom:14px}
 .eyebrow,.entry-id,#visible-count{font-size:13px;color:var(--muted);overflow-wrap:anywhere}
 #visible-count{margin:0 0 14px}
 .eyebrow{margin-bottom:2px}
-.tag{flex:none;display:inline-block;border-radius:5px;background:#e9eeed;color:#34474b;padding:2px 7px;font-size:12px;font-weight:650}
-.tag.accepted,.tag.passed{background:#dceee3;color:#1c583f}
+.tag{flex:none;display:inline-block;border-radius:5px;background:#f1f2f5;color:#4a4e59;padding:2px 7px;font-size:12px;font-weight:650}
+.tag.accepted,.tag.passed{background:#edf2ff;color:#3451aa}
 .tag.blocked,.tag.failed{background:#f9e3df;color:#853426}
 .tag.implemented{background:#fff0d0;color:#744b10}
 .comparison{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}
 .comparison.with-reference{grid-template-columns:repeat(3,minmax(0,1fr))}
 .comparison>*:only-child{grid-column:1/-1}
-.evidence,.comparison>figure{min-width:0;border:1px solid var(--line);border-radius:8px;background:#f6f8f6;padding:9px}
-.evidence.reference{background:#f0f5f1}
+.evidence,.comparison>figure{min-width:0;border:1px solid var(--line);border-radius:8px;background:#fafafa;padding:9px}
+.evidence.reference{background:#f6f7fb}
 .evidence h4{margin-bottom:6px}
 figure+figure{margin-top:8px}
 .comparison>figure+figure{margin-top:0}
-figure img,figure video{display:block;width:100%;height:auto;max-height:520px;object-fit:contain;background:#dce2df;border-radius:4px}
+figure img,figure video{display:block;width:100%;height:auto;max-height:520px;object-fit:contain;background:#eef0f4;border-radius:4px}
 figcaption{padding-top:4px;font-size:13px}
 .observation,.missing{margin-top:8px;overflow-wrap:anywhere}
 .missing{color:#853426}
@@ -95,7 +185,8 @@ summary{cursor:pointer;font-weight:650}
 .history>ol>li{padding-top:10px}
 .lede{color:var(--muted);margin:-8px 0 14px;max-width:72ch}
 .table-wrap{overflow-x:auto;background:white;border:1px solid var(--line);border-radius:12px}
-table{border-collapse:collapse;width:100%;min-width:920px;font-size:14px}
+table{border-collapse:collapse;width:100%;min-width:920px;font-size:13px}
+thead{background:#fafafa}
 th,td{padding:10px 12px;text-align:start;vertical-align:top;border-bottom:1px solid var(--line);overflow-wrap:anywhere}
 thead th{color:var(--muted);font-size:13px;white-space:nowrap}
 tbody tr:last-child>*{border-bottom:0}
@@ -107,8 +198,8 @@ td.none{color:var(--muted)}
 td:last-child{min-width:104px}
 .entry-state{display:flex;flex-wrap:wrap;justify-content:flex-end;align-items:center;gap:8px}
 .loop{display:flex;gap:3px;padding:0;list-style:none;font-size:12px;font-weight:650}
-.loop li{padding:2px 6px;border-radius:5px;background:#e9eeed;color:var(--muted)}
-.loop .done{background:#dceee3;color:#1c583f}
+.loop li{padding:2px 6px;border-radius:5px;background:#f1f2f5;color:var(--muted)}
+.loop .done{background:#edf2ff;color:#3451aa}
 .loop .now{background:#fff;color:var(--accent);outline:1.5px solid var(--accent);outline-offset:-1.5px}
 .entry-details h4{margin-top:12px;color:var(--accent)}
 .measured{margin-top:8px;font-size:13px}
@@ -146,11 +237,6 @@ td:last-child{min-width:104px}
 .walk-branch summary{font-size:15px;font-weight:600;cursor:pointer;min-height:32px}
 .walk-branch span{margin-left:12px}
 .walk-branch[open] summary{margin-bottom:10px}
-.walk-dialog{max-width:96vw;width:fit-content;max-height:96dvh;background:#171717;color:white;border:none;padding:12px;border-radius:10px}
-.walk-dialog::backdrop{background:#101010d9}
-.walk-dialog img{display:block;max-width:100%;max-height:76dvh;object-fit:contain;margin:auto}
-.walk-dialog div{display:flex;align-items:center;gap:16px;justify-content:space-between;padding-bottom:8px;font:14px/1.45 system-ui}
-.walk-dialog button{font:24px/1 system-ui;padding:6px 10px;cursor:pointer;border:none;border-radius:6px;color:inherit;background:#333}
 /* Keep each route in a single row or a single column. Never point off the left edge of a wrapped row. */
 .walk .walk-gaps{margin:-8px 0 17px;color:var(--walk-dim);font-size:14px}
 .walk-lane:has(> :nth-child(5)) :is(.walk-shot,.walk-placeholder),.walk-lane li:only-child{max-width:540px}
@@ -176,19 +262,180 @@ td:last-child{min-width:104px}
   .walk-lane:is(:has(> :nth-child(5)),:has(> :only-child)) :is(.walk-shot,.walk-placeholder){grid-area:1/1/4/2}
   .walk-lane:is(:has(> :nth-child(5)),:has(> :only-child)) .walk-num{left:var(--indent)}
 }
+
+.walk-dialog,.walk-dialog *,.proof-split,.proof-split *{box-sizing:border-box}
+.walk-dialog{padding:0;border:1px solid #ffffff40;background:#fff;border-radius:16px;box-shadow:0 18px 80px #080a2144;width:min(96vw,1680px);max-width:none;max-height:96dvh;color:#1e2027;font:14px/1.5 -apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC",sans-serif}
+.walk-dialog[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto;overflow:hidden}
+.walk-dialog::backdrop{background:#18192499;backdrop-filter:blur(5px)}
+.proof-bar,.proof-footer,.proof-actions,.proof-modes,.story-path{display:flex;align-items:center;gap:10px}
+.proof-bar,.proof-footer{padding:12px 18px;justify-content:space-between}
+.proof-bar{border-bottom:1px solid #e6e7ea}
+.proof-bar strong{line-height:1.4;max-height:4.2em;overflow:auto;overflow-wrap:anywhere;font-weight:600}
+.proof-modes{border-radius:9px;background:#f0f1f4;padding:3px;gap:2px;margin-left:auto;flex:none}
+.walk-dialog [hidden]{display:none}
+.walk-dialog button,.story-path button,.pair-trigger{appearance:none;cursor:pointer;border:1px solid #e1e2e6;background:white;color:#343742;border-radius:8px;box-shadow:0 1px 2px #1019290c;padding:7px 12px;min-height:34px;font:500 13px/1.4 system-ui}
+.walk-dialog button:hover,.story-path button:hover,.pair-trigger:hover{background:#f4f5f8}
+.walk-dialog button:disabled{cursor:default;opacity:.38}
+.walk-dialog .proof-modes button{border:0;background:none;min-height:30px;box-shadow:none;border-radius:6px;padding:5px 15px;color:#636670}
+.walk-dialog .proof-modes [aria-pressed=true]{background:#fff;color:#16171b;box-shadow:0 1px 3px #10192921}
+.walk-dialog .proof-close,.proof-actions button{flex:none;width:35px;height:35px;font-size:22px;line-height:1;padding:0 0 3px}
+.proof-media{display:grid;place-items:center;background:#f2f3f6;min-width:0;min-height:0;height:min(71dvh,59vw);overflow:hidden}
+.proof-media>img,.proof-media>video{width:100%;height:100%;min-height:0;object-fit:contain;max-width:none}
+.proof-footer{border-top:1px solid #e6e7ea}
+.proof-summary{min-width:0;max-height:13dvh;overflow:auto;overflow-wrap:anywhere}
+.proof-actions{flex:none;flex-wrap:wrap;justify-content:flex-end;max-width:min(45%,460px);font:13px system-ui;font-variant-numeric:tabular-nums}
+.proof-actions .proof-route{width:auto;max-width:100%;padding:5px 10px;line-height:1.35;font-size:13px;height:auto;overflow-wrap:anywhere;white-space:normal;color:#354cb5;background:#f2f5ff}
+.proof-captions{display:grid;gap:4px}
+.proof-captions p{font-size:13px;line-height:1.6;display:flex;gap:9px;margin:0}
+.proof-captions strong{flex:none;font-weight:580;color:#696e79}
+.proof-captions p:last-child strong{color:#3e51c7}
+.proof-split{position:relative;isolation:isolate;width:100%;height:100%;min-height:0;overflow:hidden;background:#f2f3f6}
+.proof-split>img{position:absolute;inset:0;display:block;width:100%;height:100%;max-width:none;max-height:none;object-fit:contain;pointer-events:none;user-select:none;background:#f2f3f6}
+.proof-split .proof-before{clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+.proof-label{position:absolute;z-index:1;top:10px;background:#10131dcc;color:white;border:1px solid #fff4;border-radius:6px;padding:4px 9px;font:500 12px/1.4 system-ui;pointer-events:none}
+.label-before{left:10px}.label-after{right:10px}
+.proof-divider{position:absolute;z-index:2;inset-block:0;left:clamp(1px,var(--split),calc(100% - 1px));width:44px;transform:translateX(-50%);cursor:ew-resize;touch-action:none;user-select:none;display:grid;place-items:center;outline:none}
+.proof-divider::before{content:"";position:absolute;inset-block:0;width:2px;background:#222530;box-shadow:0 0 0 1px #fff9,0 0 9px #1117}
+.proof-divider span{display:grid;place-items:center;position:relative;width:38px;height:38px;background:#222530;color:white;border:1.5px solid white;border-radius:50%;box-shadow:0 3px 9px #18192233;font:500 21px/1 system-ui;padding-bottom:3px}
+.proof-divider:focus-visible span{outline:3px solid #7188ff;outline-offset:2px}
+.stage-view .proof-split{height:auto;aspect-ratio:16/10;border-radius:9px;border:1px solid #e2e3e9}
+.stage-view .proof-expand{position:absolute;z-index:3;bottom:10px;right:10px;font-size:12px;background:#fff;color:#1f222a;border:1px solid #dedfe5;border-radius:7px;padding:7px 10px;box-shadow:0 2px 8px #1819221a}
+.walk-switch [data-compare]:disabled{opacity:.5;cursor:default}
+.review .story-path{flex-wrap:wrap;padding:10px 0 16px;font-size:13px}
+.story-path button:first-child,.pair-trigger{color:#384eb7;background:#f0f3ff;border-color:#dde3fa}
+.story-path button:first-child:hover,.pair-trigger:hover{background:#e5eaff}
+.review .pair-trigger{margin-left:10px;min-height:30px;padding:4px 9px;font-size:12px}
+.review figure img{cursor:zoom-in}
+@media(max-width:660px){
+ .walk-dialog{width:100vw;max-height:100dvh;border-radius:12px}
+ .proof-bar,.proof-footer{padding:10px 12px;flex-wrap:wrap;gap:9px}
+ .proof-bar strong{font-size:13px;max-width:calc(100% - 50px)}
+ .proof-bar .proof-modes{order:2;flex-basis:100%;justify-content:stretch}
+ .proof-bar .proof-modes button{flex:1}
+ .proof-footer .proof-actions{margin-left:auto;max-width:100%}
+ .proof-media{height:min(60dvh,85vw)}
+ .proof-summary{max-height:17dvh}
+ .proof-label{font-size:11px;padding:2px 6px;top:6px}
+ .review .walk header .walk-switch{min-width:0;max-width:100%}
+ .review .walk header .walk-switch button{padding-inline:10px}
+}
+@media(max-height:530px){
+ .proof-bar,.proof-footer{padding-block:5px}
+ .proof-bar strong,.proof-summary{max-height:10dvh}
+ .proof-media{height:60dvh}
+}
+</style>
+<style>/* The audit uses an inspector. The standalone showcase keeps its storyboard. */
+#walks{margin-top:24px}
+#walks>h2{font-size:14px;font-weight:600;color:#5e626d;margin-bottom:12px}
+.review .walk{padding:0;box-shadow:var(--shadow);border-radius:14px;--walk-dim:var(--muted);--walk-fill:white}
+.review .walk header{padding:18px 22px 0;gap:10px}
+.review .walk h3{font-size:18px;letter-spacing:-.018em;flex:1 1 280px}
+.review .walk-intent{max-width:none;margin:4px 22px 16px;color:var(--muted);font-size:13px}
+.review .walk-gaps{color:#925614;margin:0 22px 12px}
+.review .walk-switch{padding:3px;background:#f2f2f4;border:0;border-radius:9px;gap:1px}
+.review .walk-switch button{color:#60636e;padding:5px 16px;font-size:13px;border-radius:6px;min-height:30px;font-weight:520}
+.review .walk-switch button[aria-pressed=true]{color:#191b21;background:white;box-shadow:0 1px 3px #11121a21,0 0 1px #17181f1f}
+.view-mode,.stage-tools button{cursor:pointer;border:1px solid #e1e2e7;background:white;border-radius:8px;box-shadow:0 1px 2px #171a260b;color:#484c57}
+.view-mode{font-size:13px;padding:6px 12px;min-height:34px}
+.view-mode:hover,.stage-tools button:enabled:hover,.review .walk-switch button:hover{color:#18191e;background:#f8f8fa}
+.review .walk footer{margin:0;min-height:46px;padding:12px 22px;gap:10px;font-size:13px}
+.review .walk footer small{font-size:12px}
+.reader{display:grid;grid-template-columns:clamp(255px,29%,355px) minmax(0,1fr);border-top:1px solid var(--line)}
+.route-list{min-width:0;padding:16px 12px;background:#fcfcfd;border-right:1px solid var(--line)}
+.stage{align-self:start;position:sticky;top:0;min-width:0;display:flex;flex-direction:column;padding:20px 22px}
+.stage-view{display:flex;flex-direction:column;gap:10px}
+.stage-view .walk-action{padding:0;font-size:15px;line-height:22px;min-height:30px;margin-right:148px}
+.stage-view .walk-shot,.stage-view .walk-placeholder{background:#f7f7fa;border:1px solid #e2e3e9;border-radius:9px;box-shadow:0 2px 6px #1517270a;position:relative}
+.stage-view .walk-shot:after{content:"⤢";position:absolute;right:9px;bottom:9px;display:grid;place-items:center;width:28px;height:28px;border-radius:7px;border:1px solid #1717171a;background:#fffffff5;color:var(--ink);font:19px/1 system-ui;box-shadow:var(--shadow)}
+.stage-view .walk-result{font-size:14px;color:#333743;margin-top:4px}
+.stage-view small{font-size:12px;color:var(--muted)}
+.stage-tools{position:absolute;right:22px;top:16px;display:flex;align-items:center;gap:5px}
+.stage-tools span{font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;margin-right:6px}
+.stage-tools button{font:21px/1 system-ui;display:grid;place-items:center;width:30px;height:30px;padding:0 0 3px}
+.stage-tools button:disabled{opacity:.46;cursor:default}
+.review .walk:not(.all-steps) .route-list .walk-lane{display:flex;flex-direction:column;gap:7px}
+.review .walk:not(.all-steps) .route-list .walk-lane>li{display:block;max-width:none;padding:13px 12px 13px 44px;position:relative;border-radius:10px;border:1px solid transparent;scroll-margin-top:var(--scroll)}
+.review .walk:not(.all-steps) .route-list li:target{outline:none}
+.review .walk:not(.all-steps) .route-list li:hover{background:#f2f3f6}
+.review .walk:not(.all-steps) .route-list li.current{background:#eff2ff;border-color:#e1e6ff}
+.review .walk:not(.all-steps) .route-list li::before{content:none}
+.review .walk:not(.all-steps) .route-list .walk-num{inset:0;position:absolute;display:flex;align-items:flex-start;padding:13px 10px;text-decoration:none;color:#696e7b;font:500 12px/22px ui-monospace,monospace;border-radius:10px}
+.review .walk:not(.all-steps) .current .walk-num{color:var(--accent)}
+.review .walk:not(.all-steps) .walk-num:before{content:"";position:absolute;width:26px;height:24px;top:11px;left:5px;border:1px solid #c9cbd580;border-radius:7px}
+.review .walk:not(.all-steps) .current .walk-num:before{border-color:#6074e069}
+.review .walk:not(.all-steps) .route-list [data-capture]{display:block}
+.review .walk[data-active-version=before]:not(.all-steps) .route-list [data-capture=after],
+.review .walk[data-active-version=after]:not(.all-steps) .route-list [data-capture=before],
+.review .walk:not(.all-steps) .route-list :is(.walk-shot,.walk-placeholder,small,.walk-question){display:none}
+.review .walk:not(.all-steps) .route-list .walk-action{font-size:14px;font-weight:600;padding:0}
+.review .walk:not(.all-steps) .route-list .walk-result{font-size:13px;color:#656977;line-height:1.6;margin-top:4px}
+.review .walk:not(.all-steps) .route-list li>a:not(.walk-num){position:relative;margin:7px 0 0;display:inline-block;font-size:12px;line-height:1.65}
+.review .walk:not(.all-steps) .walk-branch{margin-top:12px;padding:12px 0 0}
+.review .walk:not(.all-steps) .walk-branch summary{font-size:13px;line-height:1.65;padding:7px 10px;border-radius:7px}
+.review .walk:not(.all-steps) .walk-branch summary:hover{background:#f1f2f6}
+.review .walk:not(.all-steps) .walk-branch summary span{display:block;font-size:12px;margin:2px 0 0 14px}
+.review .walk:not(.all-steps) .walk-branch[open] summary{margin-bottom:2px}
+.review .all-steps .reader{display:block}
+.review .all-steps .route-list{background:none;border:none;padding:22px}
+.review .all-steps .stage{display:none}
+.review .walk:not(:has(.reader)){padding:16px}
+@container(max-width:740px){
+ .review .walk header{padding:14px 14px 0}
+ .review .walk h3{font-size:16px}
+ .review .walk-intent{margin:8px 14px 12px}
+ .review .walk footer{padding:12px 14px}
+ .reader{display:flex;flex-direction:column}
+ .stage{order:-1;position:relative;width:100%;padding:16px 14px 14px}
+ .stage-view{gap:8px}
+ .stage-tools{right:14px;top:13px}
+ .stage-view .walk-action{font-size:14px}
+ .route-list{border-right:0;border-top:1px solid var(--line);padding:10px}
+ .review .all-steps .route-list{padding:14px}
+ .review .walk:not(.all-steps) .route-list .walk-lane>li{padding-block:11px}
+}
+@container(max-width:480px){
+ .review .walk h3{flex-basis:100%}
+ .review .walk-switch{margin-right:auto}
+ .view-mode{margin-left:auto}
+ .stage-tools{right:12px;top:9px}
+ .stage-view .walk-action{margin-right:132px;min-height:32px;padding-top:1px}
+ .stage-tools span{margin-right:auto}
+ .stage-tools button{width:36px;height:36px}
+
+ .review .walk-switch button{min-height:34px}
+}
+@media print{
+ .reader{display:block}
+ .reader .stage,.view-mode{display:none}
+ .review .walk:not(.all-steps) .route-list .walk-shot{display:block;max-width:480px}
+}
+
+@media(max-width:740px){
+ #walks{margin-top:15px}
+ #walks>h2{position:absolute;clip-path:inset(50%);width:1px;height:1px;overflow:hidden}
+}
+@container(max-width:305px){
+ .stage-tools{position:static;order:-1;margin-bottom:6px}
+ .stage-view .walk-action{margin:0;min-height:0}
+ .review .walk-switch button{padding-inline:11px}
+}
 </style>
 </head>
-<body>
+<body class="review" id="top">
+<aside class="rail">
+  <a class="identity" href="#top"><svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="9" fill="#1c1d22"/><path d="M7 10 17 6l7 3v13l-10 4-7-3Z" fill="#fff"/><path d="m11 12 9-3m-9 7 9-3m-9 7 5-1.7" stroke="#1c1d22" fill="none" stroke-width="1.7" stroke-linecap="round"/></svg>Bruh, Take Notes.</a>
+  <nav aria-label="台账目录"><a href="#walks">用户旅程<span>1</span></a><a href="#overview">总览</a><a href="#entries">证据条目<span>2</span></a><a href="#stories">最终用户故事<span>1</span></a><a href="#controls">输入控件</a><a href="#inventory">走查清单<span>1</span></a></nav>
+  <dl class="metrics" aria-label="走查进度"><div><dt>已复核 / 全部条目</dt><dd>2 / 2</dd></div><div><dt>已验收变更</dt><dd>1</dd></div><div><dt>保留</dt><dd>1</dd></div><div><dt>待处理</dt><dd>0</dd></div><div><dt>已实现待验收</dt><dd>0</dd></div><div><dt>阻塞</dt><dd>0</dd></div><div><dt>通过的用户故事</dt><dd>1</dd></div></dl>
+  <div class="credit"><a href="https://github.com/pandazki/vibe-skills" target="_blank" rel="noreferrer">GitHub ↗</a> · 设计借鉴 <a href="https://www.affectui.com/screens/agent-step-inspector" target="_blank" rel="noreferrer">affectUI ↗</a></div>
+</aside>
 <main>
 <header class="hero">
-  <p>终验通过</p>
-  <h1>周末书店 · 空搜索结果验收</h1>
+  <div class="report-head"><h1>周末书店 · 空搜索结果验收</h1><span class="status passed">终验通过</span></div>
 <dl class="hero-details"><dt>对齐对象</dt><dd>用户没指定，本轮选定<ul><li>本 skill 随附免费样例 free-patterns.html#search</li></ul></dd><dt>构建版本</dt><dd>书目示例 · 在原版上重新应用已知补丁并实跑</dd></dl>
-  <nav aria-label="台账目录"><a href="#walks">用户旅程</a><a href="#overview">总览</a><a href="#entries">证据条目</a><a href="#stories">最终用户故事</a><a href="#inventory">走查清单</a></nav>
-  <dl class="metrics" aria-label="走查进度"><div><dt>已复核 / 全部条目</dt><dd>2 / 2</dd></div><div><dt>已验收变更</dt><dd>1</dd></div><div><dt>保留</dt><dd>1</dd></div><div><dt>待处理</dt><dd>0</dd></div><div><dt>已实现待验收</dt><dd>0</dd></div><div><dt>阻塞</dt><dd>0</dd></div><div><dt>通过的用户故事</dt><dd>1</dd></div></dl>
 
 </header>
-<section id="walks"><h2>用户旅程</h2><article class="walk" id="walk-bookshop" data-active-version="before"><header><h3>记不清书名时怎样继续找？</h3><div class="walk-switch" role="group" aria-label="旅程版本"><button type="button" data-moment="before" aria-pressed="true">改前</button><button type="button" data-moment="after" aria-pressed="false">改后</button></div></header><p class="walk-intent">按书名片段查找，记错时回到完整书架。</p><ol class="walk-lane"><li id="walk-bookshop.all"><a class="walk-num" href="#walk-bookshop.all">01</a><div data-capture="before"><p class="walk-action">打开书目</p><a class="walk-shot" href="evidence/walk-before-all.png" aria-label="放大 · 打开书目"><img loading="lazy" src="evidence/walk-before-all.png" alt="完整书目有三本书。"></a><p class="walk-result">完整书目有三本书。</p><small>实走</small></div><div data-capture="after"><p class="walk-action">打开书目</p><a class="walk-shot" href="evidence/walk-after-all.png" aria-label="放大 · 打开书目"><img loading="lazy" src="evidence/walk-after-all.png" alt="同样三本书，输入框下方有数量。"></a><p class="walk-result">同样三本书，输入框下方有数量。</p><small>实走</small></div><a href="#entry-bookshop-language">保留书名、纸白铅蓝与细点线 →</a></li><li id="walk-bookshop.hit"><a class="walk-num" href="#walk-bookshop.hit">02</a><div data-capture="before"><p class="walk-action">输入「潮」</p><a class="walk-shot" href="evidence/walk-before-hit.png" aria-label="放大 · 输入「潮」"><img loading="lazy" src="evidence/walk-before-hit.png" alt="只显示《潮汐图谱》。"></a><p class="walk-result">只显示《潮汐图谱》。</p><small>实走</small></div><div data-capture="after"><p class="walk-action">输入「潮」</p><a class="walk-shot" href="evidence/walk-after-hit.png" aria-label="放大 · 输入「潮」"><img loading="lazy" src="evidence/walk-after-hit.png" alt="仍只显示这本，并标明找到 1 本。"></a><p class="walk-result">仍只显示这本，并标明找到 1 本。</p><small>实走</small></div><a href="#entry-bookshop-language">保留书名、纸白铅蓝与细点线 →</a></li></ol><details class="walk-branch"><summary>记错书名，尝试用键盘清除<span>↳ 从主线 02</span></summary><ol class="walk-lane"><li id="walk-bookshop.miss"><a class="walk-num" href="#walk-bookshop.miss">01</a><div data-capture="before"><p class="walk-action">将书名改成「月亮」</p><a class="walk-shot" href="evidence/walk-before-miss.png" aria-label="放大 · 将书名改成「月亮」"><img loading="lazy" src="evidence/walk-before-miss.png" alt="列表为空，页脚移到了输入框下方。"></a><p class="walk-result">列表为空，页脚移到了输入框下方。</p><small>实走</small></div><div data-capture="after"><p class="walk-action">将书名改成「月亮」</p><a class="walk-shot" href="evidence/walk-after-miss.png" aria-label="放大 · 将书名改成「月亮」"><img loading="lazy" src="evidence/walk-after-miss.png" alt="查找词仍在，说明无匹配，给出改词建议和清除入口。"></a><p class="walk-result">查找词仍在，说明无匹配，给出改词建议和清除入口。</p><small>实走</small></div><a href="#entry-empty-recovery">搜索不到时说明原因并提供原处恢复 →</a></li><li id="walk-bookshop.enter"><a class="walk-num" href="#walk-bookshop.enter">02</a><div data-capture="before"><p class="walk-action">按 Tab，再按 Enter</p><a class="walk-shot" href="evidence/walk-before-enter.png" aria-label="放大 · 按 Tab，再按 Enter"><img loading="lazy" src="evidence/walk-before-enter.png" alt="焦点离开查找框，原词保留，列表仍为空。"></a><p class="walk-result">焦点离开查找框，原词保留，列表仍为空。</p><small>实走</small></div><div data-capture="after"><p class="walk-action">按 Tab，再按 Enter</p><a class="walk-shot" href="evidence/walk-after-enter.png" aria-label="放大 · 按 Tab，再按 Enter"><img loading="lazy" src="evidence/walk-after-enter.png" alt="清除搜索词，三本书恢复，焦点回到查找框。"></a><p class="walk-result">清除搜索词，三本书恢复，焦点回到查找框。</p><small>实走</small></div><a href="#entry-empty-recovery">搜索不到时说明原因并提供原处恢复 →</a></li></ol></details><details class="walk-branch"><summary>保留已有的原生快捷方式<span>↳ 从主线 02</span></summary><ol class="walk-lane"><li id="walk-bookshop.miss-again"><a class="walk-num" href="#walk-bookshop.miss-again">01</a><div data-capture="before"><p class="walk-action">将书名改成「月亮」</p><a class="walk-shot" href="evidence/walk-before-miss.png" aria-label="放大 · 将书名改成「月亮」"><img loading="lazy" src="evidence/walk-before-miss.png" alt="列表为空，页脚移到了输入框下方。"></a><p class="walk-result">列表为空，页脚移到了输入框下方。</p><small>实走</small></div><div data-capture="after"><p class="walk-action">将书名改成「月亮」</p><a class="walk-shot" href="evidence/walk-after-miss.png" aria-label="放大 · 将书名改成「月亮」"><img loading="lazy" src="evidence/walk-after-miss.png" alt="查找词仍在，说明无匹配，给出改词建议和清除入口。"></a><p class="walk-result">查找词仍在，说明无匹配，给出改词建议和清除入口。</p><small>实走</small></div><a href="#entry-empty-recovery">搜索不到时说明原因并提供原处恢复 →</a></li><li id="walk-bookshop.escape"><a class="walk-num" href="#walk-bookshop.escape">02</a><div data-capture="before"><p class="walk-action">查找框内直接按 Esc</p><a class="walk-shot" href="evidence/walk-before-escape.png" aria-label="放大 · 查找框内直接按 Esc"><img loading="lazy" src="evidence/walk-before-escape.png" alt="浏览器清空原词，三本书恢复。"></a><p class="walk-result">浏览器清空原词，三本书恢复。</p><small>实走</small></div><div data-capture="after"><p class="walk-action">查找框内直接按 Esc</p><a class="walk-shot" href="evidence/walk-after-escape.png" aria-label="放大 · 查找框内直接按 Esc"><img loading="lazy" src="evidence/walk-after-escape.png" alt="保留了同样的原生恢复方式。"></a><p class="walk-result">保留了同样的原生恢复方式。</p><small>实走</small></div><a href="#entry-empty-recovery">搜索不到时说明原因并提供原处恢复 →</a></li></ol></details><footer><small>本地示例 · Chromium 153 · 1000 × 690 · 中文 · 2026-12-15 复走 · original.html → bookshop.html</small><a href="#story-find-book">查看终验故事 →</a></footer></article></section>
+<section id="walks"><h2>用户旅程</h2><article class="walk" id="walk-bookshop" data-active-version="before"><header><h3>记不清书名时怎样继续找？</h3><div class="walk-switch" role="group" aria-label="旅程版本"><button type="button" data-moment="before" aria-pressed="true">改前</button><button type="button" data-moment="after" aria-pressed="false">改后</button></div></header><p class="walk-intent">按书名片段查找，记错时回到完整书架。</p><ol class="walk-lane"><li id="walk-bookshop.all"><a class="walk-num" href="#walk-bookshop.all">01</a><div data-capture="before"><p class="walk-action">打开书目</p><a class="walk-shot" href="evidence/walk-before-all.png" aria-label="放大 · 打开书目"><img loading="lazy" src="evidence/walk-before-all.png" alt="完整书目有三本书。"></a><p class="walk-result">完整书目有三本书。</p><small>实走</small></div><div data-capture="after"><p class="walk-action">打开书目</p><a class="walk-shot" href="evidence/walk-after-all.png" aria-label="放大 · 打开书目"><img loading="lazy" src="evidence/walk-after-all.png" alt="同样三本书，输入框下方有数量。"></a><p class="walk-result">同样三本书，输入框下方有数量。</p><small>实走</small></div><a href="#entry-bookshop-language">保留书名、纸白铅蓝与细点线 →</a></li><li id="walk-bookshop.hit"><a class="walk-num" href="#walk-bookshop.hit">02</a><div data-capture="before"><p class="walk-action">输入「潮」</p><a class="walk-shot" href="evidence/walk-before-hit.png" aria-label="放大 · 输入「潮」"><img loading="lazy" src="evidence/walk-before-hit.png" alt="只显示《潮汐图谱》。"></a><p class="walk-result">只显示《潮汐图谱》。</p><small>实走</small></div><div data-capture="after"><p class="walk-action">输入「潮」</p><a class="walk-shot" href="evidence/walk-after-hit.png" aria-label="放大 · 输入「潮」"><img loading="lazy" src="evidence/walk-after-hit.png" alt="仍只显示这本，并标明找到 1 本。"></a><p class="walk-result">仍只显示这本，并标明找到 1 本。</p><small>实走</small></div><a href="#entry-bookshop-language">保留书名、纸白铅蓝与细点线 →</a></li></ol><details class="walk-branch" data-origin="2"><summary>记错书名，尝试用键盘清除<span>↳ 从主线 02</span></summary><ol class="walk-lane"><li id="walk-bookshop.miss"><a class="walk-num" href="#walk-bookshop.miss">01</a><div data-capture="before"><p class="walk-action">将书名改成「月亮」</p><a class="walk-shot" href="evidence/walk-before-miss.png" aria-label="放大 · 将书名改成「月亮」"><img loading="lazy" src="evidence/walk-before-miss.png" alt="列表为空，页脚移到了输入框下方。"></a><p class="walk-result">列表为空，页脚移到了输入框下方。</p><small>实走</small></div><div data-capture="after"><p class="walk-action">将书名改成「月亮」</p><a class="walk-shot" href="evidence/walk-after-miss.png" aria-label="放大 · 将书名改成「月亮」"><img loading="lazy" src="evidence/walk-after-miss.png" alt="查找词仍在，说明无匹配，给出改词建议和清除入口。"></a><p class="walk-result">查找词仍在，说明无匹配，给出改词建议和清除入口。</p><small>实走</small></div><a href="#entry-empty-recovery">搜索不到时说明原因并提供原处恢复 →</a></li><li id="walk-bookshop.enter"><a class="walk-num" href="#walk-bookshop.enter">02</a><div data-capture="before"><p class="walk-action">按 Tab，再按 Enter</p><a class="walk-shot" href="evidence/walk-before-enter.png" aria-label="放大 · 按 Tab，再按 Enter"><img loading="lazy" src="evidence/walk-before-enter.png" alt="焦点离开查找框，原词保留，列表仍为空。"></a><p class="walk-result">焦点离开查找框，原词保留，列表仍为空。</p><small>实走</small></div><div data-capture="after"><p class="walk-action">按 Tab，再按 Enter</p><a class="walk-shot" href="evidence/walk-after-enter.png" aria-label="放大 · 按 Tab，再按 Enter"><img loading="lazy" src="evidence/walk-after-enter.png" alt="清除搜索词，三本书恢复，焦点回到查找框。"></a><p class="walk-result">清除搜索词，三本书恢复，焦点回到查找框。</p><small>实走</small></div><a href="#entry-empty-recovery">搜索不到时说明原因并提供原处恢复 →</a></li></ol></details><details class="walk-branch" data-origin="2"><summary>保留已有的原生快捷方式<span>↳ 从主线 02</span></summary><ol class="walk-lane"><li id="walk-bookshop.miss-again"><a class="walk-num" href="#walk-bookshop.miss-again">01</a><div data-capture="before"><p class="walk-action">将书名改成「月亮」</p><a class="walk-shot" href="evidence/walk-before-miss.png" aria-label="放大 · 将书名改成「月亮」"><img loading="lazy" src="evidence/walk-before-miss.png" alt="列表为空，页脚移到了输入框下方。"></a><p class="walk-result">列表为空，页脚移到了输入框下方。</p><small>实走</small></div><div data-capture="after"><p class="walk-action">将书名改成「月亮」</p><a class="walk-shot" href="evidence/walk-after-miss.png" aria-label="放大 · 将书名改成「月亮」"><img loading="lazy" src="evidence/walk-after-miss.png" alt="查找词仍在，说明无匹配，给出改词建议和清除入口。"></a><p class="walk-result">查找词仍在，说明无匹配，给出改词建议和清除入口。</p><small>实走</small></div><a href="#entry-empty-recovery">搜索不到时说明原因并提供原处恢复 →</a></li><li id="walk-bookshop.escape"><a class="walk-num" href="#walk-bookshop.escape">02</a><div data-capture="before"><p class="walk-action">查找框内直接按 Esc</p><a class="walk-shot" href="evidence/walk-before-escape.png" aria-label="放大 · 查找框内直接按 Esc"><img loading="lazy" src="evidence/walk-before-escape.png" alt="浏览器清空原词，三本书恢复。"></a><p class="walk-result">浏览器清空原词，三本书恢复。</p><small>实走</small></div><div data-capture="after"><p class="walk-action">查找框内直接按 Esc</p><a class="walk-shot" href="evidence/walk-after-escape.png" aria-label="放大 · 查找框内直接按 Esc"><img loading="lazy" src="evidence/walk-after-escape.png" alt="保留了同样的原生恢复方式。"></a><p class="walk-result">保留了同样的原生恢复方式。</p><small>实走</small></div><a href="#entry-empty-recovery">搜索不到时说明原因并提供原处恢复 →</a></li></ol></details><footer><small>本地示例 · Chromium 153 · 1000 × 690 · 中文 · 2026-12-15 复走 · original.html → bookshop.html</small><a href="#story-find-book">查看终验故事 →</a></footer></article></section>
 <section id="overview" aria-labelledby="overview-title"><h2 id="overview-title">总览</h2><p class="lede">一行是一条差距走过的一圈：对着什么，差在哪，预测什么，实测如何。点条目名看实拍。</p><div class="table-wrap"><table><thead><tr><th scope="col">条目</th><th scope="col">对着什么</th><th scope="col">改前差在哪</th><th scope="col">预测改完会看到什么</th><th scope="col">改后实测</th><th scope="col">进度</th></tr></thead><tbody><tr><th scope="row"><a href="#entry-empty-recovery">搜索不到时说明原因并提供原处恢复</a><span class="entry-id">铅蓝书目 · 全部书目、匹配、无匹配、清除恢复</span></th><td>离线交互样例《搜索与空结果》 · free-patterns.html#search，#search-query 输入天气后，点击 #search-clear</td><td>原版输入“月亮”后仅余空白和页脚，读者没有可见的恢复入口。</td><td>用键盘清除“月亮”后，三本书同时恢复且插入点回查找框；直接输入“潮”应只剩潮汐图谱。</td><td>清除后回到搜索词位置，与参考的恢复落点一致；书目保留原先字色和布局，操作放在无结果说明下方。</td><td><span class="tag accepted">已验收</span></td></tr><tr><th scope="row"><a href="#entry-bookshop-language">保留书名、纸白铅蓝与细点线</a><span class="entry-id">铅蓝书目 · 全部书目、匹配、无匹配、清除恢复</span></th><td>离线交互样例《搜索与空结果》 · free-patterns.html#search，#search-query 输入天气后，点击 #search-clear</td><td class="none">—</td><td>不改 · 书目与空状态属于同一阅读位置，保存纸白、铅蓝和点线，不引入样例里的控制面板容器。</td><td>纸白、铅蓝、衬线书名、双线页眉和细点线均保留；计数说明复用 quiet 文本。</td><td><span class="tag keep">保留</span></td></tr></tbody></table></div></section>
 
 <section id="entries" aria-labelledby="entries-title">
@@ -205,13 +452,13 @@ td:last-child{min-width:104px}
     <div class="filter-field"><label for="surface" id="surface-label">界面与状态</label><select id="surface"><option value="">全部界面与状态</option><option value="catalog">铅蓝书目 · 全部书目、匹配、无匹配、清除恢复</option></select></div>
   </div>
   <p id="visible-count" role="status"></p>
-  <div class="stack"><article class="entry" id="entry-empty-recovery" data-status="accepted" data-case="catalog"><div class="entry-heading"><div><p class="eyebrow">铅蓝书目 · 全部书目、匹配、无匹配、清除恢复</p><h3><a href="#entry-empty-recovery">搜索不到时说明原因并提供原处恢复</a></h3><p class="entry-id">empty-recovery · 版本 2</p></div><div class="entry-state"><ol class="loop" aria-label="对齐进度：已走完"><li class="done">定</li><li class="done">量</li><li class="done">改</li><li class="done">评</li></ol><span class="tag accepted">已验收</span></div></div><div class="comparison with-reference"><div class="evidence reference"><h4>对齐对象</h4><figure><a href="evidence/replay-reference.png" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="evidence/replay-reference.png" width="952" height="342" alt="对齐对象"></a><figcaption><a href="evidence/replay-reference.png" target="_blank" rel="noopener noreferrer">打开原图</a></figcaption></figure><figure><video controls preload="metadata" src="evidence/replay-reference.webm" aria-label="对齐对象"></video><figcaption><a href="evidence/replay-reference.webm" target="_blank" rel="noopener noreferrer">打开录像</a></figcaption></figure></div><div class="evidence"><h4>改前</h4><figure><a href="evidence/replay-before.png" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="evidence/replay-before.png" width="1000" height="690" alt="改前截图"></a><figcaption><a href="evidence/replay-before.png" target="_blank" rel="noopener noreferrer">打开原图</a></figcaption></figure><figure><video controls preload="metadata" src="evidence/replay-before.webm" aria-label="改前录像"></video><figcaption><a href="evidence/replay-before.webm" target="_blank" rel="noopener noreferrer">打开录像</a></figcaption></figure><p class="observation"><strong>差距</strong> 原版输入“月亮”后仅余空白和页脚，读者没有可见的恢复入口。</p></div><div class="evidence"><h4>改后</h4><figure><a href="evidence/replay-after.png" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="evidence/replay-after.png" width="1000" height="690" alt="改后截图"></a><figcaption><a href="evidence/replay-after.png" target="_blank" rel="noopener noreferrer">打开原图</a></figcaption></figure><figure><video controls preload="metadata" src="evidence/replay-after.webm" aria-label="改后录像"></video><figcaption><a href="evidence/replay-after.webm" target="_blank" rel="noopener noreferrer">打开录像</a></figcaption></figure><p class="observation"><strong>再量</strong> 清除后回到搜索词位置，与参考的恢复落点一致；书目保留原先字色和布局，操作放在无结果说明下方。</p></div></div><details class="entry-details" open><summary>这一行怎么走完的</summary><h4>定 · 对着什么</h4><dl><dt>参考原件</dt><dd>离线交互样例《搜索与空结果》</dd><dt>原件定位</dt><dd>free-patterns.html#search，#search-query 输入天气后，点击 #search-clear</dd><dt>参考原文</dt><dd>searchQuery.focus();</dd><dt>亲眼观察到的机制</dt><dd>未匹配时输入框仍显示原词；点击清除后重新列出结果，键盘焦点回到搜索框。</dd></dl><h4>改 · 决定与预测</h4><dl><dt>如何用项目原语实现</dt><dd>保留蓝墨色衬线书目；只在未匹配提示旁加与原正文一致的下划线清除动作。</dd><dt>预测改完会看到什么</dt><dd>用键盘清除“月亮”后，三本书同时恢复且插入点回查找框；直接输入“潮”应只剩潮汐图谱。</dd></dl><h4>评 · 实测与结论</h4><dl><dt>操作步骤</dt><dd><ol><li>输入月亮，确认原词与空结果提示</li><li>Tab 到清除动作，Enter 激活</li><li>确认三本书恢复、焦点回到查找书名</li><li>输入潮确认一条匹配，390px 窄屏复测</li></ol></dd><dt>结论</dt><dd>在原版副本上重放既有改动，验证新协议的实际开工与回读顺序。此凭据只覆盖这次复演。</dd><dt>验收人</dt><dd>协调者 · 复演</dd><dt>验收版本</dt><dd>2</dd><dt>验收结论</dt><dd>键盘从无结果操作回到输入框后，能直接再搜到单本书，原场景中的字体、底色与页首仍连续。</dd></dl></details><details class="history"><summary>历史版本</summary><ol><li><h4>版本 1</h4><p>同条件前后图已亲自打开。原本空白现为安静的文字说明和同色下划线动作；没有新增卡片、图标或浮层。键盘恢复实跑通过，焦点回 filter。</p><dl><dt>验收人</dt><dd>trial_bookshop 浏览器复走</dd><dt>验收版本</dt><dd>1</dd><dt>验收结论</dt><dd>视觉对照通过；键盘恢复实测通过；视频经浏览器播放核对。</dd></dl><div class="comparison"><div class="evidence"><h4>历史版本 · 改前</h4><figure><a href="evidence/before-empty.png" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="evidence/before-empty.png" width="3456" height="1882" alt="改前截图"></a><figcaption><a href="evidence/before-empty.png" target="_blank" rel="noopener noreferrer">打开原图</a></figcaption></figure><figure><video controls preload="metadata" src="evidence/before-keyboard.webm" aria-label="改前录像"></video><figcaption><a href="evidence/before-keyboard.webm" target="_blank" rel="noopener noreferrer">打开录像</a></figcaption></figure></div><div class="evidence"><h4>历史版本 · 改后</h4><figure><a href="evidence/after-empty.png" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="evidence/after-empty.png" width="3456" height="1882" alt="改后截图"></a><figcaption><a href="evidence/after-empty.png" target="_blank" rel="noopener noreferrer">打开原图</a></figcaption></figure><figure><video controls preload="metadata" src="evidence/after-keyboard.webm" aria-label="改后录像"></video><figcaption><a href="evidence/after-keyboard.webm" target="_blank" rel="noopener noreferrer">打开录像</a></figcaption></figure></div></div></li></ol></details></article><article class="entry" id="entry-bookshop-language" data-status="keep" data-case="catalog"><div class="entry-heading"><div><p class="eyebrow">铅蓝书目 · 全部书目、匹配、无匹配、清除恢复</p><h3><a href="#entry-bookshop-language">保留书名、纸白铅蓝与细点线</a></h3><p class="entry-id">bookshop-language · 版本 1</p></div><div class="entry-state"><ol class="loop" aria-label="对齐进度：已走完"><li class="done">定</li><li class="done">量</li><li class="done">改</li><li class="done">评</li></ol><span class="tag keep">保留</span></div></div><div class="comparison"><div class="evidence reference"><h4>对齐对象</h4><figure><a href="evidence/replay-reference.png" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="evidence/replay-reference.png" width="952" height="342" alt="对齐对象"></a><figcaption><a href="evidence/replay-reference.png" target="_blank" rel="noopener noreferrer">打开原图</a></figcaption></figure><figure><video controls preload="metadata" src="evidence/replay-reference.webm" aria-label="对齐对象"></video><figcaption><a href="evidence/replay-reference.webm" target="_blank" rel="noopener noreferrer">打开录像</a></figcaption></figure></div><div class="evidence"><h4>当前界面</h4><figure><a href="evidence/replay-recovered.png" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="evidence/replay-recovered.png" width="1000" height="690" alt="当前界面截图"></a><figcaption><a href="evidence/replay-recovered.png" target="_blank" rel="noopener noreferrer">打开原图</a></figcaption></figure></div></div><details class="entry-details" open><summary>这一行怎么走完的</summary><h4>定 · 对着什么</h4><dl><dt>参考原件</dt><dd>离线交互样例《搜索与空结果》</dd><dt>原件定位</dt><dd>free-patterns.html#search，#search-query 输入天气后，点击 #search-clear</dd><dt>参考原文</dt><dd>searchQuery.focus();</dd><dt>亲眼观察到的机制</dt><dd>未匹配时输入框仍显示原词；点击清除后重新列出结果，键盘焦点回到搜索框。</dd><dt>设计参考</dt><dd>免费交互参考集 · 搜索与空结果（free-patterns.html#search）</dd><dt>选用理由</dt><dd>实际输入通知、天气并清除；借用无匹配说明、编辑原词及清除后返回焦点；保持书店衬线、纸白与铅蓝。</dd></dl><h4>改 · 决定与预测</h4><dl><dt>为什么保留</dt><dd>书目与空状态属于同一阅读位置，保存纸白、铅蓝和点线，不引入样例里的控制面板容器。</dd></dl><h4>评 · 实测与结论</h4><dl><dt>操作步骤</dt><dd><ol><li>查看全部三本书</li><li>与原书目截图对照</li></ol></dd><dt>结论</dt><dd>纸白、铅蓝、衬线书名、双线页眉和细点线均保留；计数说明复用 quiet 文本。</dd><dt>验收人</dt><dd>trial_bookshop</dd><dt>验收版本</dt><dd>1</dd><dt>验收结论</dt><dd>相邻列表与空结果仍是同一书店。</dd></dl></details></article></div>
+  <div class="stack"><article class="entry" id="entry-empty-recovery" data-status="accepted" data-case="catalog"><div class="entry-heading"><div><p class="eyebrow">铅蓝书目 · 全部书目、匹配、无匹配、清除恢复</p><h3><a href="#entry-empty-recovery">搜索不到时说明原因并提供原处恢复</a></h3><p class="entry-id">empty-recovery · 版本 2</p></div><div class="entry-state"><ol class="loop" aria-label="对齐进度：已走完"><li class="done">定</li><li class="done">量</li><li class="done">改</li><li class="done">评</li></ol><span class="tag accepted">已验收</span></div></div><div class="comparison with-reference"><div class="evidence reference"><h4>对齐对象</h4><figure><a href="evidence/replay-reference.png" data-media="image"><img loading="lazy" src="evidence/replay-reference.png" width="952" height="342" alt="对齐对象"></a><figcaption><a href="evidence/replay-reference.png" data-media="image">放大查看</a></figcaption></figure><figure><video controls preload="metadata" src="evidence/replay-reference.webm" aria-label="对齐对象"></video><figcaption><a href="evidence/replay-reference.webm" data-media="video">查看录像</a></figcaption></figure></div><div class="evidence" data-side="before"><h4>改前</h4><figure><a href="evidence/replay-before.png" data-media="image"><img loading="lazy" src="evidence/replay-before.png" width="1000" height="690" alt="改前截图"></a><figcaption><a href="evidence/replay-before.png" data-media="image">放大查看</a></figcaption></figure><figure><video controls preload="metadata" src="evidence/replay-before.webm" aria-label="改前录像"></video><figcaption><a href="evidence/replay-before.webm" data-media="video">查看录像</a></figcaption></figure><p class="observation"><strong>差距</strong> 原版输入“月亮”后仅余空白和页脚，读者没有可见的恢复入口。</p></div><div class="evidence" data-side="after"><h4>改后</h4><figure><a href="evidence/replay-after.png" data-media="image"><img loading="lazy" src="evidence/replay-after.png" width="1000" height="690" alt="改后截图"></a><figcaption><a href="evidence/replay-after.png" data-media="image">放大查看</a></figcaption></figure><figure><video controls preload="metadata" src="evidence/replay-after.webm" aria-label="改后录像"></video><figcaption><a href="evidence/replay-after.webm" data-media="video">查看录像</a></figcaption></figure><p class="observation"><strong>再量</strong> 清除后回到搜索词位置，与参考的恢复落点一致；书目保留原先字色和布局，操作放在无结果说明下方。</p></div></div><details class="entry-details" open><summary>这一行怎么走完的</summary><h4>定 · 对着什么</h4><dl><dt>参考原件</dt><dd>离线交互样例《搜索与空结果》</dd><dt>原件定位</dt><dd>free-patterns.html#search，#search-query 输入天气后，点击 #search-clear</dd><dt>参考原文</dt><dd>searchQuery.focus();</dd><dt>亲眼观察到的机制</dt><dd>未匹配时输入框仍显示原词；点击清除后重新列出结果，键盘焦点回到搜索框。</dd></dl><h4>改 · 决定与预测</h4><dl><dt>如何用项目原语实现</dt><dd>保留蓝墨色衬线书目；只在未匹配提示旁加与原正文一致的下划线清除动作。</dd><dt>预测改完会看到什么</dt><dd>用键盘清除“月亮”后，三本书同时恢复且插入点回查找框；直接输入“潮”应只剩潮汐图谱。</dd></dl><h4>评 · 实测与结论</h4><dl><dt>操作步骤</dt><dd><ol><li>输入月亮，确认原词与空结果提示</li><li>Tab 到清除动作，Enter 激活</li><li>确认三本书恢复、焦点回到查找书名</li><li>输入潮确认一条匹配，390px 窄屏复测</li></ol></dd><dt>结论</dt><dd>在原版副本上重放既有改动，验证新协议的实际开工与回读顺序。此凭据只覆盖这次复演。</dd><dt>验收人</dt><dd>协调者 · 复演</dd><dt>验收版本</dt><dd>2</dd><dt>验收结论</dt><dd>键盘从无结果操作回到输入框后，能直接再搜到单本书，原场景中的字体、底色与页首仍连续。</dd></dl></details><details class="history"><summary>历史版本</summary><ol><li><h4>版本 1</h4><p>同条件前后图已亲自打开。原本空白现为安静的文字说明和同色下划线动作；没有新增卡片、图标或浮层。键盘恢复实跑通过，焦点回 filter。</p><dl><dt>验收人</dt><dd>trial_bookshop 浏览器复走</dd><dt>验收版本</dt><dd>1</dd><dt>验收结论</dt><dd>视觉对照通过；键盘恢复实测通过；视频经浏览器播放核对。</dd></dl><div class="comparison"><div class="evidence" data-side="before"><h4>历史版本 · 改前</h4><figure><a href="evidence/before-empty.png" data-media="image"><img loading="lazy" src="evidence/before-empty.png" width="3456" height="1882" alt="改前截图"></a><figcaption><a href="evidence/before-empty.png" data-media="image">放大查看</a></figcaption></figure><figure><video controls preload="metadata" src="evidence/before-keyboard.webm" aria-label="改前录像"></video><figcaption><a href="evidence/before-keyboard.webm" data-media="video">查看录像</a></figcaption></figure></div><div class="evidence" data-side="after"><h4>历史版本 · 改后</h4><figure><a href="evidence/after-empty.png" data-media="image"><img loading="lazy" src="evidence/after-empty.png" width="3456" height="1882" alt="改后截图"></a><figcaption><a href="evidence/after-empty.png" data-media="image">放大查看</a></figcaption></figure><figure><video controls preload="metadata" src="evidence/after-keyboard.webm" aria-label="改后录像"></video><figcaption><a href="evidence/after-keyboard.webm" data-media="video">查看录像</a></figcaption></figure></div></div></li></ol></details></article><article class="entry" id="entry-bookshop-language" data-status="keep" data-case="catalog"><div class="entry-heading"><div><p class="eyebrow">铅蓝书目 · 全部书目、匹配、无匹配、清除恢复</p><h3><a href="#entry-bookshop-language">保留书名、纸白铅蓝与细点线</a></h3><p class="entry-id">bookshop-language · 版本 1</p></div><div class="entry-state"><ol class="loop" aria-label="对齐进度：已走完"><li class="done">定</li><li class="done">量</li><li class="done">改</li><li class="done">评</li></ol><span class="tag keep">保留</span></div></div><div class="comparison"><div class="evidence reference"><h4>对齐对象</h4><figure><a href="evidence/replay-reference.png" data-media="image"><img loading="lazy" src="evidence/replay-reference.png" width="952" height="342" alt="对齐对象"></a><figcaption><a href="evidence/replay-reference.png" data-media="image">放大查看</a></figcaption></figure><figure><video controls preload="metadata" src="evidence/replay-reference.webm" aria-label="对齐对象"></video><figcaption><a href="evidence/replay-reference.webm" data-media="video">查看录像</a></figcaption></figure></div><div class="evidence" data-side="after"><h4>当前界面</h4><figure><a href="evidence/replay-recovered.png" data-media="image"><img loading="lazy" src="evidence/replay-recovered.png" width="1000" height="690" alt="当前界面截图"></a><figcaption><a href="evidence/replay-recovered.png" data-media="image">放大查看</a></figcaption></figure></div></div><details class="entry-details" open><summary>这一行怎么走完的</summary><h4>定 · 对着什么</h4><dl><dt>参考原件</dt><dd>离线交互样例《搜索与空结果》</dd><dt>原件定位</dt><dd>free-patterns.html#search，#search-query 输入天气后，点击 #search-clear</dd><dt>参考原文</dt><dd>searchQuery.focus();</dd><dt>亲眼观察到的机制</dt><dd>未匹配时输入框仍显示原词；点击清除后重新列出结果，键盘焦点回到搜索框。</dd><dt>设计参考</dt><dd>免费交互参考集 · 搜索与空结果（free-patterns.html#search）</dd><dt>选用理由</dt><dd>实际输入通知、天气并清除；借用无匹配说明、编辑原词及清除后返回焦点；保持书店衬线、纸白与铅蓝。</dd></dl><h4>改 · 决定与预测</h4><dl><dt>为什么保留</dt><dd>书目与空状态属于同一阅读位置，保存纸白、铅蓝和点线，不引入样例里的控制面板容器。</dd></dl><h4>评 · 实测与结论</h4><dl><dt>操作步骤</dt><dd><ol><li>查看全部三本书</li><li>与原书目截图对照</li></ol></dd><dt>结论</dt><dd>纸白、铅蓝、衬线书名、双线页眉和细点线均保留；计数说明复用 quiet 文本。</dd><dt>验收人</dt><dd>trial_bookshop</dd><dt>验收版本</dt><dd>1</dd><dt>验收结论</dt><dd>相邻列表与空结果仍是同一书店。</dd></dl></details></article></div>
 </section>
 <section id="stories" aria-labelledby="stories-title">
   <h2 id="stories-title">最终用户故事</h2>
-  <div class="stack"><article class="entry" id="story-find-book"><div class="entry-heading"><h3><a href="#story-find-book">记错书名后重新回到书架</a></h3><span class="tag passed">通过</span></div><dl><dt>操作步骤</dt><dd><ol><li>打开书目页</li><li>输入月亮</li><li>读空结果建议</li><li>键盘清除恢复全部书目</li><li>输入潮找到潮汐图谱</li></ol></dd><dt>期望</dt><dd>原词可改、明确无匹配、清除恢复三本并保留输入焦点</dd><dt>实测</dt><dd>复演在 1000×690 的 Chromium 用键盘完成清除，读到三本，直接输入“潮”只见潮汐图谱。</dd><dt>关联条目</dt><dd><ul><li><a href="#entry-empty-recovery">搜索不到时说明原因并提供原处恢复</a></li><li><a href="#entry-bookshop-language">保留书名、纸白铅蓝与细点线</a></li></ul></dd></dl><div class="comparison"><figure><a href="evidence/replay-after.png" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="evidence/replay-after.png" width="1000" height="690" alt="终验记录"></a><figcaption><a href="evidence/replay-after.png" target="_blank" rel="noopener noreferrer">打开原图</a></figcaption></figure><figure><video controls preload="metadata" src="evidence/replay-after.webm" aria-label="终验记录"></video><figcaption><a href="evidence/replay-after.webm" target="_blank" rel="noopener noreferrer">打开录像</a></figcaption></figure><figure><a href="evidence/replay-recovered.png" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="evidence/replay-recovered.png" width="1000" height="690" alt="终验记录"></a><figcaption><a href="evidence/replay-recovered.png" target="_blank" rel="noopener noreferrer">打开原图</a></figcaption></figure></div></article></div>
+  <div class="stack"><article class="entry" id="story-find-book"><div class="entry-heading"><h3><a href="#story-find-book">记错书名后重新回到书架</a></h3><span class="tag passed">通过</span></div><dl><dt>操作步骤</dt><dd><ol><li>打开书目页</li><li>输入月亮</li><li>读空结果建议</li><li>键盘清除恢复全部书目</li><li>输入潮找到潮汐图谱</li></ol></dd><dt>期望</dt><dd>原词可改、明确无匹配、清除恢复三本并保留输入焦点</dd><dt>实测</dt><dd>复演在 1000×690 的 Chromium 用键盘完成清除，读到三本，直接输入“潮”只见潮汐图谱。</dd><dt>关联条目</dt><dd><ul><li><a href="#entry-empty-recovery">搜索不到时说明原因并提供原处恢复</a></li><li><a href="#entry-bookshop-language">保留书名、纸白铅蓝与细点线</a></li></ul></dd></dl><div class="comparison"><figure><a href="evidence/replay-after.png" data-media="image"><img loading="lazy" src="evidence/replay-after.png" width="1000" height="690" alt="终验记录"></a><figcaption><a href="evidence/replay-after.png" data-media="image">放大查看</a></figcaption></figure><figure><video controls preload="metadata" src="evidence/replay-after.webm" aria-label="终验记录"></video><figcaption><a href="evidence/replay-after.webm" data-media="video">查看录像</a></figcaption></figure><figure><a href="evidence/replay-recovered.png" data-media="image"><img loading="lazy" src="evidence/replay-recovered.png" width="1000" height="690" alt="终验记录"></a><figcaption><a href="evidence/replay-recovered.png" data-media="image">放大查看</a></figcaption></figure></div></article></div>
 </section>
-<section id="controls"><h2>输入控件状态</h2><p class="lede">控件点进去以后还是不是同一个产品：每组的静止、聚焦和实际作用状态。</p><article class="entry"><h3>Chromium 760 × 590</h3><p>打开书目并输入未收录的书名</p><details><summary>铅蓝书目的行内输入与查找参考的恢复焦点</summary><div class="comparison"><div><strong>rest</strong><p>输入框沿用铅蓝细线与纸底。</p><figure><a href="evidence/filter-rest.png" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="evidence/filter-rest.png" width="760" height="590" alt="rest"></a><figcaption><a href="evidence/filter-rest.png" target="_blank" rel="noopener noreferrer">打开原图</a></figcaption></figure></div><div><strong>focus</strong><p>Tab 到达时出现向外留白的铅蓝焦点线。</p><figure><a href="evidence/filter-focus.png" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="evidence/filter-focus.png" width="760" height="590" alt="focus"></a><figcaption><a href="evidence/filter-focus.png" target="_blank" rel="noopener noreferrer">打开原图</a></figcaption></figure></div><div><strong>editing</strong><p>查找月亮后焦点仍在原框，未匹配状态下方有清除入口。</p><figure><a href="evidence/filter-editing.png" target="_blank" rel="noopener noreferrer"><img loading="lazy" src="evidence/filter-editing.png" width="760" height="590" alt="editing"></a><figcaption><a href="evidence/filter-editing.png" target="_blank" rel="noopener noreferrer">打开原图</a></figcaption></figure></div></div></details></article></section>
+<section id="controls"><h2>输入控件状态</h2><p class="lede">控件点进去以后还是不是同一个产品：每组的静止、聚焦和实际作用状态。</p><article class="entry"><h3>Chromium 760 × 590</h3><p>打开书目并输入未收录的书名</p><details><summary>铅蓝书目的行内输入与查找参考的恢复焦点</summary><div class="comparison"><div><strong>rest</strong><p>输入框沿用铅蓝细线与纸底。</p><figure><a href="evidence/filter-rest.png" data-media="image"><img loading="lazy" src="evidence/filter-rest.png" width="760" height="590" alt="rest"></a><figcaption><a href="evidence/filter-rest.png" data-media="image">放大查看</a></figcaption></figure></div><div><strong>focus</strong><p>Tab 到达时出现向外留白的铅蓝焦点线。</p><figure><a href="evidence/filter-focus.png" data-media="image"><img loading="lazy" src="evidence/filter-focus.png" width="760" height="590" alt="focus"></a><figcaption><a href="evidence/filter-focus.png" data-media="image">放大查看</a></figcaption></figure></div><div><strong>editing</strong><p>查找月亮后焦点仍在原框，未匹配状态下方有清除入口。</p><figure><a href="evidence/filter-editing.png" data-media="image"><img loading="lazy" src="evidence/filter-editing.png" width="760" height="590" alt="editing"></a><figcaption><a href="evidence/filter-editing.png" data-media="image">放大查看</a></figcaption></figure></div></div></details></article></section>
 
 <section id="inventory" aria-labelledby="inventory-title">
   <h2 id="inventory-title">走查清单</h2>
@@ -422,46 +669,557 @@ td:last-child{min-width:104px}
   reveal(location.hash);
 })();
 </script>
-<script>(() => {
-  const zoom = document.createElement("dialog");
-  zoom.className = "walk-dialog";
-  zoom.innerHTML = '<div><span></span><button type="button">×</button></div>';
-  zoom.querySelector("button").ariaLabel = document.documentElement.lang.startsWith("zh") ? "关闭实拍" : "Close screenshot";
-  zoom.addEventListener("click", e => {
-    if (e.target === zoom || e.target.closest("button")) zoom.close();
+<script>// Enhance an already readable, self-contained report. All links work without this script.
+(() => {
+  const icons = {
+    walks:"M6 8v8a3 3 0 1 0 3 3h6a3 3 0 1 0 3-3V8m-3-3a3 3 0 1 0 6 0 3 3 0 1 0-6 0ZM3 5a3 3 0 1 0 6 0 3 3 0 1 0-6 0Z",
+    overview:"M3 4h7v7H3zM14 4h7v7h-7zM3 15h7v5H3zM14 15h7v5h-7z",
+    product:"m12 3 10 5-10 5L2 8zM2 12l10 5 10-5M2 16l10 5 10-5",
+    "page-study":"M3 5h18v14H3zM3 9h18M9 9v10",
+    entries:"M3 5h18v14H3zM4 17l5-6 5 5 3-3 4 4M15 9a1 1 0 1 1-2 0 1 1 0 1 1 2 0Z",
+    stories:"M20 11a8.5 8.5 0 1 0-14 6.5L4 21l6-1.7A8.5 8.5 0 0 0 20 11ZM8 11l2.5 2.5L15 9",
+    controls:"M3 7h4m4 0h10M3 17h10m4 0h4M7 7a2 2 0 1 0 4 0 2 2 0 1 0-4 0ZM13 17a2 2 0 1 0 4 0 2 2 0 1 0-4 0Z",
+    continuity:"M3 5h7v14H3zM14 5h7v14h-7z",
+    "coverage-sources":"M10 13a4 4 0 0 0 6 0l4-4a4 4 0 0 0-6-6l-2 2M14 11a4 4 0 0 0-6 0l-4 4a4 4 0 0 0 6 6l2-2",
+    inventory:"m3 6 2 2 3-4M11 6h10M3 12l2 2 3-4m3 2h10M3 18l2 2 3-4m3 2h10"
+  };
+  // Keep the full URL accessible without wrapping long reference lists above the task.
+  document.querySelectorAll('.hero .hero-details a').forEach(link => {
+    if (!['www.affectui.com','affectui.com'].includes(link.hostname)) return;
+    const slug = link.pathname.split('/').filter(Boolean).pop();
+    if (!slug) return;
+    link.title = link.href;
+    link.textContent = slug.split('-').map(word => word.charAt(0).toUpperCase() + word.slice(1)).join(' ') + ' ↗';
   });
-  zoom.addEventListener("close", () => zoom.querySelector("img")?.remove());
-  document.body.append(zoom);
-  document.querySelectorAll(".walk").forEach(walk => {
-    walk.addEventListener("click", e => {
-      const button = e.target.closest("[data-moment]");
-      if (button) {
-        walk.dataset.activeVersion = button.dataset.moment;
-        walk.querySelectorAll("[data-moment]").forEach(b => b.setAttribute("aria-pressed", String(b === button)));
-      }
-      const link = e.target.closest(".walk-shot");
-      if (!link || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
-      e.preventDefault();
-      const caption = link.querySelector("img").alt;
-      zoom.querySelector("span").textContent = caption;
-      zoom.setAttribute("aria-label", caption);
-      const full = new Image();
-      full.alt = caption;
-      full.src = link.href;
-      zoom.append(full);
-      zoom.showModal();
+  const links = [...document.querySelectorAll('.rail nav a')];
+  const sections = links.map(link => {
+    const path = icons[link.hash.slice(1)];
+    if (path) link.insertAdjacentHTML('afterbegin', '<svg aria-hidden="true" viewBox="0 0 24 24"><path d="' + path + '"/></svg>');
+    return document.getElementById(link.hash.slice(1));
+  });
+  const home = document.createElement('a');
+  home.className = 'back-to-top';
+  home.href = '#top';
+  home.textContent = '↑ 目录';
+  home.hidden = true;
+  document.body.append(home);
+  let selected, queued = false;
+  function markSection() {
+    queued = false;
+    home.hidden = scrollY < innerHeight * .8;
+    let index = 0;
+    sections.forEach((section, n) => {
+      if (section && section.getBoundingClientRect().top <= 85) index = n;
     });
+    if (index === selected) return;
+    links[selected]?.removeAttribute('aria-current');
+    links[index]?.setAttribute('aria-current','location');
+    selected = index;
+  }
+  addEventListener('scroll', () => {
+    if (!queued) requestAnimationFrame(markSection);
+    queued = true;
+  }, {passive:true});
+  markSection();
+  const stats = document.querySelector('.metrics');
+  if (stats) {
+    const pair = stats.querySelector('dd').textContent.split('/').map(Number);
+    const bar = document.createElement('progress');
+    bar.max = pair[1] || 1;
+    bar.value = pair[0];
+    bar.setAttribute('aria-label', '已复核占比');
+    stats.firstElementChild.append(bar);
+    stats.querySelectorAll('dd').forEach(dd => { if (dd.textContent === '0') dd.dataset.zero = ''; });
+  }
+
+  document.querySelectorAll('.walk').forEach(walk => {
+    const steps = [...walk.querySelectorAll('.walk-lane > li')];
+    if (!steps.length) return;
+    const panel = document.createElement('div');
+    panel.className = 'reader';
+    panel.innerHTML = '<div class="route-list"></div><div class="stage"><div class="stage-view" aria-live="polite"></div><div class="stage-tools"><span></span><button type="button" aria-label="上一步">‹</button><button type="button" aria-label="下一步">›</button></div></div>';
+    const list = panel.querySelector('.route-list');
+    const view = panel.querySelector('.stage-view');
+    const [prev,next] = panel.querySelectorAll('.stage-tools button');
+    const counter = panel.querySelector('.stage-tools span');
+    const all = document.createElement('button');
+    all.className = 'view-mode';
+    all.type = 'button';
+    all.textContent = '全部步骤';
+    all.setAttribute('aria-pressed','false');
+    walk.querySelector('header').append(all);
+    walk.querySelector('footer').before(panel);
+    list.append(...walk.querySelectorAll(':scope > .walk-lane, :scope > .walk-branch'));
+    let current;
+    function select(step) {
+      if (!step) return;
+      current?.classList.remove('current');
+      current?.querySelector('.walk-num')?.removeAttribute('aria-current');
+      current = step;
+      step.classList.add('current');
+      const number = step.querySelector('.walk-num');
+      number.setAttribute('aria-current','step');
+      const capture = step.querySelector('[data-capture="'+ walk.dataset.activeVersion +'"]');
+      view.replaceChildren();
+      if (capture) {
+        for (const node of capture.children) view.append(node.cloneNode(true));
+      }
+      const question = step.querySelector('.walk-question');
+      if (question) view.append(question.cloneNode(true));
+      const lane = step.parentElement;
+      const siblings = Array.from(lane.children);
+      const index = siblings.indexOf(step);
+      const branch = !!step.closest('details');
+      counter.textContent = (branch ? '分支 ' : '主线 ') + (index + 1) + ' / ' + siblings.length;
+      prev.disabled = index === 0;
+      next.disabled = index === siblings.length - 1;
+      walk.classList.toggle('on-branch', branch);
+      const shot = view.querySelector('img');
+      if (shot) shot.loading = 'eager';
+      walk.dispatchEvent(new CustomEvent('walkstep', {detail:{step}}));
+      for (const item of steps) {
+        const action = item.querySelector('[data-capture="'+ walk.dataset.activeVersion +'"] .walk-action');
+        item.querySelector('.walk-num').setAttribute('aria-label', '查看步骤 · ' + (action?.textContent || '未验证'));
+      }
+    }
+    function show(step) {
+      if (!step) return;
+      const detail = step.closest('details');
+      if (detail) detail.open = true;
+      select(step);
+    }
+    function activate(step) {
+      show(step);
+      if (walk.classList.contains('all-steps')) return;
+      if (getComputedStyle(panel).flexDirection === 'column') {
+        // Leave the version switch within reach, even when opening a long branch.
+        walk.scrollIntoView({block:'start'});
+      } else if (step.getBoundingClientRect().bottom > innerHeight || step.getBoundingClientRect().top < 0) {
+        step.scrollIntoView({block:'nearest'});
+      }
+    }
+    function navigate(step) {
+      activate(step);
+      history.replaceState(null,'','#' + step.id);
+    }
+    prev.onclick = () => navigate(current.previousElementSibling);
+    next.onclick = () => navigate(current.nextElementSibling);
+    all.onclick = () => {
+      const expanded = walk.classList.toggle('all-steps');
+      all.textContent = expanded ? '单步查看' : '全部步骤';
+      all.setAttribute('aria-pressed', String(expanded));
+    };
+    list.addEventListener('click', e => {
+      const link = e.target.closest('.walk-num');
+      if (!link || walk.classList.contains('all-steps') || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+      e.preventDefault();
+      navigate(link.closest('li'));
+    });
+    list.querySelectorAll('details').forEach(branch => {
+      branch.addEventListener('toggle', () => {
+        if (branch.open && !branch.contains(current)) activate(branch.querySelector('li'));
+        if (!branch.open && branch.contains(current)) {
+          const origin = Number(branch.dataset.origin);
+          select(steps[origin - 1] || steps[0]);
+          if (branch.querySelector('li:target')) history.replaceState(null,'','#' + current.id);
+        }
+      });
+    });
+    function followHash() {
+      const step = document.getElementById(location.hash.slice(1));
+      if (!steps.includes(step)) return;
+      show(step);
+      if (getComputedStyle(panel).flexDirection === 'column' && !walk.classList.contains('all-steps')) {
+        requestAnimationFrame(() => walk.scrollIntoView({block:'start'}));
+      }
+    }
+    walk.addEventListener('walkversion', event => {
+      const step = event.detail?.step;
+      if (steps.includes(step)) show(step);
+      else select(current);
+    });
+    addEventListener('hashchange', followHash);
+    select(steps[0]);
+    followHash();
   });
-  function reveal() {
-    if (!location.hash.startsWith("#walk-")) return;
-    const target = document.getElementById(location.hash.slice(1));
-    const branch = target?.closest("details");
-    if (branch) {
-      branch.open = true;
-      target.scrollIntoView({block: "center"});
+})();
+</script>
+<script>(() => {
+  const zh = document.documentElement.lang.startsWith('zh');
+  const label = (cn, en) => zh ? cn : en;
+  const text = (el, selector) => el?.querySelector(selector)?.textContent.trim() || '';
+  const names = {before:label('改前','Before'), compare:label('对比','Compare'), after:label('改后','After')};
+  const button = (caption, action, cls='') => {
+    const el = document.createElement('button');
+    el.type = 'button';
+    el.textContent = caption;
+    el.className = cls;
+    el.onclick = action;
+    return el;
+  };
+  const splitLabel = n => names.before + ' ' + n + '% · ' + names.after + ' ' + (100-n) + '%';
+
+  // Clip a second, equally scaled image. The handle never resizes either capture.
+  function comparison(pair, split, onMove) {
+    const box = document.createElement('div');
+    box.className = 'proof-split';
+    for (const side of ['after','before']) {
+      const image = new Image();
+      image.alt = names[side] + ' · ' + pair[side].caption;
+      image.draggable = false;
+      image.src = pair[side].src;
+      image.className = 'proof-' + side;
+      box.append(image);
+      const mark = document.createElement('span');
+      mark.className = 'proof-label label-' + side;
+      mark.textContent = names[side];
+      box.append(mark);
+    }
+    const handle = document.createElement('div');
+    handle.className = 'proof-divider';
+    handle.tabIndex = 0;
+    handle.setAttribute('role','slider');
+    handle.setAttribute('aria-label',label('拖动对比改前和改后','Drag to compare before and after'));
+    handle.setAttribute('aria-valuemin','0');
+    handle.setAttribute('aria-valuemax','100');
+    handle.innerHTML = '<span aria-hidden="true">‹ ›</span>';
+    box.append(handle);
+    function slide(value) {
+      split = Math.max(0, Math.min(100, Math.round(value)));
+      box.style.setProperty('--split', split + '%');
+      handle.setAttribute('aria-valuenow', String(split));
+      handle.setAttribute('aria-valuetext', splitLabel(split));
+      onMove(split);
+    }
+    let offset = 0;
+    handle.onpointerdown = event => {
+      if (!event.isPrimary || event.button !== 0) return;
+      const rect = box.getBoundingClientRect();
+      offset = event.clientX - rect.left - rect.width * split / 100;
+      handle.setPointerCapture(event.pointerId);
+      handle.focus({preventScroll:true});
+      event.preventDefault();
+    };
+    handle.onpointermove = event => {
+      if (!handle.hasPointerCapture(event.pointerId)) return;
+      const rect = box.getBoundingClientRect();
+      if (rect.width) slide(100 * (event.clientX - rect.left - offset) / rect.width);
+    };
+    handle.onkeydown = event => {
+      const delta = event.shiftKey ? 10 : 1;
+      const destinations = {ArrowLeft:split-delta, ArrowRight:split+delta, ArrowDown:split-delta,
+        ArrowUp:split+delta, Home:0, End:100};
+      if (Object.hasOwn(destinations,event.key)) {
+        event.preventDefault();
+        slide(destinations[event.key]);
+      }
+    };
+    slide(split);
+    return box;
+  }
+
+  function fromStep(step) {
+    const walk = step.closest('.walk');
+    const item = {step,walk,title:text(walk,'h3')};
+    for (const side of ['before','after']) {
+      const part = step.querySelector('[data-capture="'+side+'"]');
+      if (!part) continue;
+      const link = part.querySelector('.walk-shot');
+      item[side] = {src:link?.href, action:text(part,'.walk-action'), caption:text(part,'.walk-result')};
+    }
+    return item;
+  }
+  const paired = item => !!(item.before?.src && item.after?.src);
+  const trail = step => [...step.parentElement.children].map(fromStep);
+  function version(walk, side, step) {
+    if (side !== 'compare') walk.dataset.activeVersion = side;
+    walk.classList.toggle('comparing', side === 'compare');
+    walk.querySelectorAll('header [data-moment]').forEach(b => {
+      b.setAttribute('aria-pressed',String(walk.dataset.activeVersion === b.dataset.moment));
+    });
+    walk.dispatchEvent(new CustomEvent('walkversion', {detail:{step}}));
+  }
+  function refresh(walk, step) {
+    const item = fromStep(step);
+    const compare = walk.querySelector('[data-compare]');
+    if (compare) compare.disabled = !paired(item);
+    if (!paired(item)) walk.classList.remove('comparing');
+    const show = walk.classList.contains('comparing');
+    walk.querySelectorAll('header [data-moment]').forEach(b => {
+      b.setAttribute('aria-pressed',String(!show && walk.dataset.activeVersion === b.dataset.moment));
+    });
+    compare?.setAttribute('aria-pressed', String(show));
+    if (!show) return;
+    const view = walk.querySelector('.stage-view');
+    const link = view.querySelector('.walk-shot');
+    if (!link) return;
+    const box = comparison(item, Number(walk.dataset.split || 50), value => {walk.dataset.split = value;});
+    link.replaceWith(box);
+    link.className = 'proof-expand';
+    link.textContent = label('放大对比 ↗','Enlarge ↗');
+    link.ariaLabel = label('放大对比','Enlarge comparison');
+    box.append(link);
+    view.querySelector('.walk-result').replaceWith(captions(item));
+  }
+  function captions(item) {
+    const el = document.createElement('div');
+    el.className = 'proof-captions';
+    for (const side of ['before','after']) {
+      const line = document.createElement('p');
+      const tag = document.createElement('strong');
+      tag.textContent = names[side];
+      const action = item[side].action;
+      line.append(tag, (action ? action + ' · ' : '') + item[side].caption);
+      el.append(line);
+    }
+    return el;
+  }
+
+  // The same reader handles a walk, a pair of captures, a story gallery or a lone recording.
+  const zoom = document.createElement('dialog');
+  zoom.className = 'walk-dialog';
+  zoom.innerHTML = '<div class="proof-bar"><strong></strong><div class="proof-modes"></div><button type="button" class="proof-close">×</button></div><div class="proof-media"></div><div class="proof-footer"><div class="proof-summary" aria-live="polite"></div><div class="proof-actions"></div></div>';
+  const modes = zoom.querySelector('.proof-modes');
+  const media = zoom.querySelector('.proof-media');
+  const summary = zoom.querySelector('.proof-summary');
+  const actions = zoom.querySelector('.proof-actions');
+  const close = zoom.querySelector('.proof-close');
+  close.ariaLabel = label('关闭实拍','Close screenshot');
+  close.onclick = () => zoom.close();
+  zoom.onclick = event => {if (event.target === zoom) zoom.close();};
+  document.body.append(zoom);
+  let items, position, mode, trigger, originWalk, split;
+  const tabs = Object.keys(names).map(side => {
+    const btn = button(names[side], () => {mode = side; paint();});
+    btn.dataset.moment = side;
+    modes.append(btn);
+    return btn;
+  });
+  const back = button('‹', () => move(-1));
+  const forward = button('›', () => move(1));
+  back.ariaLabel = label('上一步','Previous');
+  forward.ariaLabel = label('下一步','Next');
+  const counter = document.createElement('span');
+  actions.append(back,counter,forward);
+  function move(delta) {
+    if (items[position+delta]) {position += delta; paint();}
+  }
+  zoom.onkeydown = event => {
+    if (event.target.closest('[role="slider"], video')) return;
+    if (event.key === 'ArrowLeft' || event.key === 'ArrowRight') {
+      event.preventDefault();
+      move(event.key === 'ArrowLeft' ? -1 : 1);
+    }
+  };
+  function paint() {
+    const item = items[position];
+    const isPair = paired(item);
+    if (!isPair) mode = item.before?.src ? 'before' : item.after?.src ? 'after' : 'before';
+    const shot = item[mode];
+    const branch = item.step?.closest('details');
+    const prefix = branch ? label('分支','Branch') : label('主线','Main');
+    const title = item.step ? prefix + ' · ' + (mode === 'compare' ? item.title : shot?.action || item.title) : item.title;
+    zoom.querySelector('.proof-bar strong').textContent = title;
+    zoom.setAttribute('aria-label',title);
+    modes.hidden = !isPair;
+    tabs.forEach(b => b.setAttribute('aria-pressed',String(b.dataset.moment === mode)));
+    media.replaceChildren();
+    summary.replaceChildren();
+    if (mode === 'compare') {
+      media.append(comparison(item,split,n => {split=n;}));
+      summary.append(captions(item));
+    } else if (shot?.src) {
+      const node = document.createElement(shot.video ? 'video' : 'img');
+      if (shot.video) {node.controls=true; node.playsInline=true;}
+      else node.alt = shot.caption;
+      node.src = shot.src;
+      media.append(node);
+      summary.textContent = shot.caption;
+    } else {
+      media.textContent = label('这一步没有实拍','No capture for this step');
+      summary.textContent = shot?.caption || '';
+    }
+    // Offer a detour at the step it branches from, then return to the same main step.
+    actions.querySelectorAll('.proof-route').forEach(b => b.remove());
+    if (item.step) {
+      const detour = (name, target) => {
+        if (!target) return;
+        const link = button(name, () => {
+          const detail = target.closest('details');
+          if (detail && originWalk) detail.open = true;
+          items = trail(target);
+          position = items.findIndex(row => row.step === target);
+          paint();
+          close.focus({preventScroll:true});
+        }, 'proof-route');
+        actions.insertBefore(link,back);
+      };
+      if (branch) {
+        const origin = Number(branch.dataset.origin);
+        detour(label('↰ 回到主线 ','↰ Main step ') + origin, item.walk.querySelector('.walk-lane')?.children[origin-1]);
+      } else {
+        item.walk.querySelectorAll('.walk-branch').forEach(fork => {
+          if (Number(fork.dataset.origin) === position + 1) {
+            detour('↳ ' + fork.querySelector('summary').firstChild.textContent, fork.querySelector('li'));
+          }
+        });
+      }
+    }
+    actions.hidden = items.length < 2 && !actions.querySelector('.proof-route');
+    back.hidden = forward.hidden = counter.hidden = items.length < 2;
+    back.disabled = !position;
+    forward.disabled = position + 1 === items.length;
+    counter.textContent = (position+1)+' / '+items.length;
+    if (item.walk && originWalk) {
+      item.walk.dataset.split = String(split);
+      version(item.walk,mode,item.step);
     }
   }
-  addEventListener("hashchange", reveal);
+  function open(el, sequence, index=0, initial='before') {
+    if (!sequence[index]) return;
+    trigger = el;
+    originWalk = el.closest('.walk');
+    items = sequence;
+    position = index;
+    mode = initial;
+    split = Number(el.closest('.walk')?.dataset.split || 50);
+    paint();
+    zoom.showModal();
+  }
+  zoom.addEventListener('close', () => {
+    if (zoom.open) return;
+    const item = items[position];
+    media.replaceChildren();
+    let restore = trigger;
+    if (item.walk && originWalk) {
+      if (item.walk.classList.contains('comparing')) {
+        item.walk.dataset.split = String(split);
+        version(item.walk,'compare',item.step);
+      }
+      const parent = item.walk.querySelector('.stage-view') && !item.walk.classList.contains('all-steps')
+        ? item.walk.querySelector('.stage-view') : item.step.querySelector('[data-capture="'+item.walk.dataset.activeVersion+'"]');
+      restore = parent?.querySelector('.proof-expand,.walk-shot') || item.step.querySelector('.walk-num');
+    }
+    restore?.focus({preventScroll:true});
+    items = trigger = originWalk = null;
+  });
+  const walks = [...document.querySelectorAll('.walk')];
+  for (const walk of walks) {
+    const control = walk.querySelector('.walk-switch');
+    const stage = walk.querySelector('.stage-view');
+    if (stage && control) {
+      const compare = button(names.compare, () => {
+        if (walk.classList.contains('all-steps')) walk.querySelector('.view-mode').click();
+        version(walk,'compare');
+      });
+      compare.dataset.compare = '';
+      control.lastElementChild.before(compare);
+      walk.addEventListener('walkstep', e => refresh(walk,e.detail.step));
+      refresh(walk,walk.querySelector('li.current'));
+      walk.querySelector('.view-mode').addEventListener('click', () => {
+        if (walk.classList.contains('all-steps')) version(walk, walk.dataset.activeVersion);
+      });
+    }
+    walk.addEventListener('click', event => {
+      const selected = event.target.closest('[data-moment]');
+      if (selected) {
+        version(walk,selected.dataset.moment);
+      }
+      const link = event.target.closest('.walk-shot,.proof-expand');
+      if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+      event.preventDefault();
+      const step = link.closest('li') || walk.querySelector('li.current');
+      const sequence = trail(step);
+      open(link,sequence,sequence.findIndex(i=>i.step===step),link.classList.contains('proof-expand')?'compare':walk.dataset.activeVersion);
+    });
+  }
+
+  // Pair only explicit before/after states. Never use references or adjacent story images as substitutes.
+  const pairs = new WeakMap();
+  const storyWalks = new Map();
+  for (const walk of walks) {
+    const storyLink = walk.querySelector('footer a[href^="#story-"]');
+    const story = storyLink && document.getElementById(storyLink.hash.slice(1));
+    if (!story) continue;
+    if (!storyWalks.has(story)) storyWalks.set(story,[]);
+    storyWalks.get(story).push(walk);
+    const routes = document.createElement('div');
+    routes.className = 'story-path';
+    const main = walk.querySelector('.walk-lane > li');
+    if (!main) continue;
+    const start = button('复走主线 · '+trail(main).length+' 步', () => {
+      const seq = trail(main);
+      open(start,seq,0,paired(seq[0])?'compare':'before');
+    });
+    routes.append(start);
+    for (const branch of walk.querySelectorAll('.walk-branch')) {
+      const step = branch.querySelector('li');
+      if (!step) continue;
+      const fork = button('↳ '+branch.querySelector('summary').firstChild.textContent, () => {
+        const seq=trail(step);
+        open(fork,seq,0,paired(seq[0])?'compare':'before');
+      });
+      routes.append(fork);
+    }
+    const link = document.createElement('a');
+    link.href = '#'+walk.id;
+    link.textContent = '查看用户旅程 →';
+    routes.append(link);
+    story.querySelector('.entry-heading').after(routes);
+  }
+  for (const group of document.querySelectorAll('.comparison')) {
+    const from = group.querySelector(':scope > [data-side=before] figure a img,:scope > figure a img[alt="整页改前"]');
+    const to = group.querySelector(':scope > [data-side=after] figure a img,:scope > figure a img[alt="整页改后"]');
+    if (!from || !to) continue;
+    const evidence = img => ({src:img.src,caption:text(img.closest('.evidence'),'.observation')||img.alt});
+    const item = {title:text(group.closest('article'),'h3'),before:evidence(from),after:evidence(to)};
+    pairs.set(from.closest('figure'),{item,side:'before'});
+    pairs.set(to.closest('figure'),{item,side:'after'});
+    const compare = button('拖动对比',()=>open(compare,[item],0,'compare'),'pair-trigger');
+    to.closest('figure').querySelector('figcaption').append(compare);
+  }
+
+  document.addEventListener('click', event => {
+    const link = event.target.closest('a[data-media]');
+    if (!link || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+    event.preventDefault();
+    const figure = link.closest('figure');
+    const pair = pairs.get(figure);
+    if (pair) return open(link,[pair.item],0,pair.side);
+    const story = link.closest('[id^="story-"]');
+    const matches = [];
+    for (const walk of storyWalks.get(story) || []) {
+      for (const step of walk.querySelectorAll('.walk-lane > li')) {
+        const item = fromStep(step);
+        for (const side of ['before','after']) {
+          if (item[side]?.src === link.href) matches.push({step,side});
+        }
+      }
+    }
+    if (matches.length === 1) {
+      const {step,side} = matches[0];
+      const seq = trail(step);
+      return open(link,seq,seq.findIndex(item => item.step===step),side);
+    }
+    const group = link.closest('.comparison');
+    const gallery = group ? [...group.querySelectorAll('figure figcaption a[data-media]')] : [link];
+    const sequence = gallery.map(a => {
+      const video = a.dataset.media==='video';
+      const caption = a.closest('figure')?.querySelector('img')?.alt || a.textContent;
+      return {title:text(a.closest('article'),'h3') || caption,before:{video,src:a.href,caption}};
+    });
+    open(link, sequence, Math.max(0,gallery.findIndex(a => a.href===link.href)));
+  });
+  function reveal() {
+    if (!location.hash.startsWith('#walk-')) return;
+    const target = document.getElementById(location.hash.slice(1));
+    const branch = target?.closest('details');
+    if (branch) {
+      branch.open = true;
+      target.scrollIntoView({block:'center'});
+    }
+  }
+  addEventListener('hashchange', reveal);
   reveal();
 })();
 </script>
